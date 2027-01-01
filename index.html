@@ -4837,7 +4837,7 @@ function resolveInBattleMath(selected, correct) {
               if (item.rarity === 'legendary') borderStyle = "border-color: #f6ad55; box-shadow: 0 0 8px #f6ad55;";
 
               // If the item has a GitHub image, use it!
-              if (item.image && item.image.startsWith('http')) {
+              if (item.image && /^(https?:|\/)/.test(item.image)) {
                   content = `<img src="${item.image}" class="equip-img" style="width:100%; height:100%; object-fit:contain;">`;
               } else {
                   content = item.image || icon;
@@ -5374,7 +5374,7 @@ function renderInventory(isEgg) {
             cat.i.map(item => {
                 // VISUAL LOGIC: Check for Image URL first, else Emoji
                 let visual = item.icon || '📦';
-                if (item.image && item.image.startsWith('http')) {
+                if (item.image && /^(https?:|\/)/.test(item.image)) {
                     visual = `<img src="${item.image}" style="width:50px; height:50px; object-fit:contain; filter:drop-shadow(0 2px 5px rgba(0,0,0,0.2));">`;
                 } else {
                     visual = `<div style="font-size:30px;">${visual}</div>`;
@@ -6604,7 +6604,7 @@ function renderJournalContent() {
     content.innerHTML = html;
 }
     function updateStatsDisplay() { document.getElementById('bp-display').innerText = gameState.brainPoints; document.getElementById('stamina-display').innerText = gameState.stamina; }
-    function createProjectile(v, s, e) { const p = document.createElement('div'); p.className = 'projectile'; if (v && v.startsWith('http')) p.innerHTML = `<img src="${v}">`; else p.innerText = v; const sr = s.getBoundingClientRect(); const er = e.getBoundingClientRect(); p.style.left = (sr.left + sr.width/2 - 75) + 'px'; p.style.top = (sr.top + sr.height/2 - 75) + 'px'; document.body.appendChild(p); const a = p.animate([ { transform: 'translate(0,0) scale(0.5)', opacity: 1 }, { transform: `translate(${er.left+er.width/2 - (sr.left+sr.width/2)}px, ${er.top+er.height/2 - (sr.top+sr.height/2)}px) scale(1.2)`, opacity: 0 } ], { duration: 600 }); a.onfinish = () => p.remove(); }
+    function createProjectile(v, s, e) { const p = document.createElement('div'); p.className = 'projectile'; if (v && /^(https?:|\/)/.test(v)) p.innerHTML = `<img src="${v}">`; else p.innerText = v; const sr = s.getBoundingClientRect(); const er = e.getBoundingClientRect(); p.style.left = (sr.left + sr.width/2 - 75) + 'px'; p.style.top = (sr.top + sr.height/2 - 75) + 'px'; document.body.appendChild(p); const a = p.animate([ { transform: 'translate(0,0) scale(0.5)', opacity: 1 }, { transform: `translate(${er.left+er.width/2 - (sr.left+sr.width/2)}px, ${er.top+er.height/2 - (sr.top+sr.height/2)}px) scale(1.2)`, opacity: 0 } ], { duration: 600 }); a.onfinish = () => p.remove(); }
     function showToast(m, t) { const d = document.createElement('div'); d.className = 'toast ' + t; d.innerText = m; document.body.appendChild(d); setTimeout(()=>d.remove(), 3000); }
     // ==========================================
 // OPTIMIZATION #1: BATCH SAVING (Fixes Write Limit)
@@ -6769,7 +6769,7 @@ function claimQuestReward(id, amount) {
 
     async function loadQuest(fileUrl) {
         let url = fileUrl;
-        if (!url.startsWith('http')) url = getGhUrl(url);
+        if (!/^(https?:|\/)/.test(url)) url = getGhUrl(url);
         
         console.log("Loading quest:", url);
 
@@ -6918,7 +6918,7 @@ function claimQuestReward(id, amount) {
             advCtx.ellipse(nx+20, ny+35, 10, 5, 0, 0, Math.PI*2); advCtx.fill(); 
 
             // Sprite
-            if (n.sprite && n.sprite.startsWith('http')) { 
+            if (n.sprite && /^(https?:|\/)/.test(n.sprite)) { 
                 const img = new Image(); img.src = n.sprite; 
                 advCtx.drawImage(img, nx, ny, TILE_SIZE, TILE_SIZE); 
             } else { 
@@ -8436,7 +8436,7 @@ async function handleRaidVictory() {
     if (serverData.rewardUrl) {
         try {
             let url = serverData.rewardUrl;
-            if (!url.startsWith('http')) {
+            if (!/^(https?:|\/)/.test(url)) {
                 if(url.startsWith('/')) url = url.substring(1);
                 url = `https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/${url}`;
             }
@@ -10059,7 +10059,7 @@ async function initExamMode() {
     if(!confirm("⚠️ START EXAM?\n\nYou cannot pause or exit.\nProgress saves automatically.\n\nClick OK to begin.")) return;
 
     let url = gameState.assignedExam;
-    if (!url.startsWith('http')) url = `https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/${url}`;
+    if (!/^(https?:|\/)/.test(url)) url = `https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/${url}`;
 
     try {
         const res = await fetch(url);
@@ -10703,7 +10703,7 @@ function openEquipMenu(slotType) {
             div.style.cssText = `padding: 12px; border-radius: 12px; cursor: default; text-align: left; position: relative; margin-bottom:10px; border: 2px solid #e2e8f0; background: white;`;
             
             let visual = item.image || (item.type === 'weapon' ? '🗡️' : '🛡️');
-            let visualHtml = visual.startsWith('http') ? `<img src="${visual}" style="width:40px; height:40px; object-fit:contain; margin-right:10px;">` : `<div style="font-size:24px; margin-right:10px;">${visual}</div>`;
+            let visualHtml = /^(https?:|\/)/.test(visual) ? `<img src="${visual}" style="width:40px; height:40px; object-fit:contain; margin-right:10px;">` : `<div style="font-size:24px; margin-right:10px;">${visual}</div>`;
 
             // --- 🖼️ THE PET OWNER BADGE ---
             let ownerBadgeHtml = "";
@@ -11097,8 +11097,8 @@ function getPetEquipmentStats(pet) {
             const ox = (x * LAND_SCALE) - (size / 2) + centerOffset;
             const oy = (y * LAND_SCALE) - (size / 2) + centerOffset;
             const oz = (z * LAND_SCALE) + 20; 
-            const getStyle = (val) => val && val.toString().startsWith('http') ? `url('${val}')` : val;
-            const bgProps = (val) => val && val.toString().startsWith('http') ? 'background-size: cover; background-repeat: no-repeat;' : '';
+            const getStyle = (val) => val && /^(https?:|\/)/.test(val.toString()) ? `url('${val}')` : val;
+            const bgProps = (val) => val && /^(https?:|\/)/.test(val.toString()) ? 'background-size: cover; background-repeat: no-repeat;' : '';
 
             html += `<div class="voxel-cube" style="transform: translate3d(${ox}px, ${oy}px, ${oz}px)">
                 <div class="face face-top" style="background:${getStyle(b.top)}; ${bgProps(b.top)}" onclick="clickVoxel(${x},${y},${z}, 'top', event)"></div>
@@ -11148,7 +11148,7 @@ function getPetEquipmentStats(pet) {
         
         let iconDisplay = "";
         const tex = b.icon || b.top; 
-        if (tex && tex.toString().startsWith('http')) {
+        if (tex && /^(https?:|\/)/.test(tex.toString())) {
             iconDisplay = `<img src="${tex}" style="width:30px; height:30px; object-fit:cover; border-radius:4px; pointer-events:none;">`;
         } else {
             iconDisplay = `<div style="font-size:24px;">${b.icon || '📦'}</div>`;
@@ -11562,7 +11562,7 @@ function showLootReveal(item) {
     desc.innerHTML = `<span style="color:#48bb78; font-weight:bold;">${bonus}</span><br>Permanent Equipment Added to Hub`;
 
     // 3. Setup Visual
-    if (item.image && item.image.startsWith('http')) {
+    if (item.image && /^(https?:|\/)/.test(item.image)) {
         container.innerHTML = `<img src="${item.image}" class="reveal-image">`;
     } else {
         container.innerHTML = `<div style="font-size:100px; margin: 20px 0;">${item.image || '🗡️'}</div>`;

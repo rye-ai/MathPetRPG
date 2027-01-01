@@ -155,7 +155,7 @@
     shoot(who, image, power) {
       this.lunge(who); const from = this.center(who), to = this.center(who === 'player' ? 'enemy' : 'player'), col = colorOf(this.moveEl);
       const mat = new THREE.SpriteMaterial({ map: this.soft, color: col, transparent: true, depthWrite: false }), sp = new THREE.Sprite(mat); this.scene.add(sp); let tex;
-      if (image && /^(http|sprite|\.)/.test(image)) loadImage(image).then(i => { tex = new THREE.Texture(i); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true; mat.map = tex; mat.color.set(0xffffff); mat.needsUpdate = true; }).catch(() => {});
+      if (image && /^(http|sprite|\.|\/)/.test(image)) loadImage(image).then(i => { tex = new THREE.Texture(i); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true; mat.map = tex; mat.color.set(0xffffff); mat.needsUpdate = true; }).catch(() => {});
       const size = power ? 2.3 : 1.5;
       this.tween(470, k => { const q = k * k * (3 - 2 * k); sp.position.lerpVectors(from, to, q); sp.position.y += Math.sin(q * Math.PI) * 1.1; sp.position.z += Math.sin(q * Math.PI) * 1.4; sp.scale.setScalar(size * (0.5 + q * 0.6)); mat.rotation = -q * 5; this.flash.color.set(col); this.flash.position.copy(sp.position); this.flash.intensity = 30; for (let i = 0; i < (power ? 4 : 2); i++) this.spark(sp.position.x, sp.position.y, sp.position.z, (Math.random() - 0.5), (Math.random() - 0.5), 0, col, 0.45); },
         () => { this.scene.remove(sp); mat.dispose(); if (tex) tex.dispose(); });
