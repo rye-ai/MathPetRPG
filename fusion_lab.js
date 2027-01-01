@@ -58,17 +58,19 @@ function renderLabUI() {
                     : `<div class="fusion-empty-pod" onclick="showToast('Select a pet from the list!', 'info')">+</div>`}
             </div>
 
+        </div>
+
+        <div class="fusion-panel">
             <div class="fusion-action-zone">
                 ${recipe ? `<div class="fusion-price-tag">MUTATION COST: 🧠 ${recipe.cost} BP</div>` : ''}
-                <br>
-                <button class="gacha-btn" style="width:260px; font-size:18px; opacity:${canFuse?1:0.5}; box-shadow: 0 0 25px rgba(99, 179, 237, 0.4);" 
+                <button class="gacha-btn" style="width:min(300px,100%); font-size:18px; opacity:${canFuse?1:0.5}; box-shadow: 0 0 25px rgba(99, 179, 237, 0.4);" 
                     ${canFuse?'':'disabled'} onclick="executeMutation()">
-                    ${canFuse ? '⚡ BEGIN FUSION ⚡' : 'INSUFFICIENT BP'}
+                    ${canFuse ? '⚡ BEGIN FUSION ⚡' : (!selectedSlot1 || !selectedSlot2) ? 'PICK 2 PETS' : !recipe ? 'NO MATCH, TRY ANOTHER PAIR' : 'NOT ENOUGH BP'}
                 </button>
             </div>
 
-            <div style="position:absolute; bottom:0; width:100%; padding:15px; background:linear-gradient(transparent, rgba(0,0,0,0.9)); pointer-events:auto;">
-                <p style="font-size:11px; color:#63b3ed; margin-bottom:5px; font-weight:bold; text-shadow: 1px 1px 2px black;">ELIGIBLE CANDIDATES (EVO 3):</p>
+            <div class="fusion-candidates">
+                <p style="font-size:13px; color:#90cdf4; margin-bottom:5px; font-weight:bold; text-shadow: 1px 1px 2px black;">ELIGIBLE CANDIDATES (EVO 3):</p>
                 <div class="fusion-pet-list">${renderCandidateList()}</div>
             </div>
         </div>`;
@@ -110,15 +112,15 @@ function renderCandidateList() {
 
     // Error message if the player doesn't have anyone eligible
     if (candidates.length === 0) {
-        return "<p style='text-align:center; color:gray; font-size:11px; width:100%;'>No candidates found.<br>(Need Stage 3 or Level 10 Apin/Catalysts)</p>";
+        return "<p style='grid-column:1/-1; text-align:center; color:#cbd5e0; font-size:14px; width:100%;'>No candidates found.<br>(Need Stage 3 or Level 10 Apin/Catalysts)</p>";
     }
 
     // Draw the list of eligible pets
     return candidates.map(p => `
         <div class="pet-card" onclick="selectForFusion('${p.id}')" style="background: rgba(255,255,255,0.1); border: 1px solid #63b3ed; padding:5px;">
             <img src="${p.image}" style="width:35px; height:35px; object-fit:contain;">
-            <div style="font-size:8px; color:white; font-weight:bold; overflow:hidden;">${p.name}</div>
-            <div style="font-size:7px; color:#63b3ed;">Lvl ${p.level}</div>
+            <div style="font-size:12px; color:white; font-weight:bold; overflow:hidden;">${p.name}</div>
+            <div style="font-size:12px; color:#90cdf4;">Lvl ${p.level}</div>
         </div>`).join('');
 }
 
