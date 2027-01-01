@@ -2,7 +2,7 @@
 <html lang="en">
  <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Math Pet Adventure RPG (Pro Edition)</title>
   
   <!-- 1. LOAD FIREBASE LIBRARIES (DUAL CORE) -->
@@ -1358,7 +1358,8 @@ body {
 .quest-card.complete .quest-progress-fill { background: #48bb78; }
 
   </style>
-  </head>
+   <link rel="stylesheet" href="layout.css">
+ </head>
  <body><!-- Login Screen -->
   <div class="login-overlay" id="login-overlay">
    <div class="login-box">
@@ -1629,7 +1630,7 @@ body {
                            <input type="checkbox" id="select-all-students" onchange="toggleAllStudents(this.checked)" style="margin-right:8px; transform:scale(1.2);">
                            <span>My Students</span>
                        </label>
-                       <div>
+                       <div style="display:flex; gap:6px;">
                            <button class="action-btn blue" style="width:auto; padding:5px 10px; font-size:12px; margin-top:-2px;" onclick="loadStudentList()">Refresh</button>
                            <button class="action-btn" style="width:auto; padding:5px 10px; font-size:12px; margin-top:-2px; background:#d69e2e; margin-left:5px;" onclick="claimLegacyStudents()">⚠️ Claim Old</button>
                        </div>
@@ -1849,33 +1850,40 @@ body {
   <!-- We add an ID and force it to be hidden initially -->
 <div class="game-container" id="main-game-ui" style="display: none;">
    <header class="header">
-    <div class="player-info"><span style="font-size: 24px; margin-right: 5px;">👤</span><div><div style="font-weight: bold; font-size: 16px;" id="display-name">Player</div><div style="font-size: 12px; color: #718096;" id="display-grade">Grade: -</div><button class="lb-rank-btn" onclick="toggleLeaderboard(true)" title="Math Leaderboard">
-    <span>🏆</span>
-    <span class="lb-text-label">Math Leaderboard</span>
-</button>
-<button class="lb-rank-btn" onclick="toggleQuestBoard(true)" style="background:#fff5f5; border-color:#f56565; color:#c53030; position:relative;">
-    <span>🎯</span>
-    <span class="lb-text-label">Daily Quests</span>
-    <div id="quest-notif-dot" style="display:none; position:absolute; top:-5px; right:-5px; width:12px; height:12px; background:red; border-radius:50%; border:2px solid white;"></div>
-</button>
-<button class="logout-btn" onclick="logout()">Logout</button></div>
-    <div class="stats-container"><button id="mute-btn" onclick="toggleAudio()" style="background:none; border:none; font-size:24px; cursor:pointer;" title="Mute/Unmute">🔊</button>
-    <button onclick="toggleFullscreen()" style="background:none; border:none; font-size:24px; cursor:pointer; margin-right:10px;" title="Fullscreen">⛶</button>
-    <div class="stamina-display">⚡ <span id="stamina-display">100</span>/100</div><div class="currency-display">🧠 <span id="bp-display">0</span> BP</div></div>
+    <div class="hdr-id"><span style="font-size:24px;">👤</span><div><div id="display-name">Player</div><div id="display-grade">Grade: -</div></div></div>
+    <button class="hdr-btn hdr-quests" onclick="toggleQuestBoard(true)" title="Daily Quests" aria-label="Daily Quests">
+        <span>🎯</span><span class="lbl">Daily Quests</span>
+        <div id="quest-notif-dot" style="display:none; position:absolute; top:-5px; right:-5px; width:12px; height:12px; background:red; border-radius:50%; border:2px solid white;"></div>
+    </button>
+    <div class="hdr-actions" id="hdr-actions">
+        <button class="lb-rank-btn" onclick="toggleLeaderboard(true)" title="Math Leaderboard" aria-label="Math Leaderboard"><span>🏆</span><span class="lbl">Math Leaderboard</span></button>
+        <button class="hdr-plain" onclick="toggleAudio()" title="Sound on or off" aria-label="Sound on or off"><span id="mute-btn">🔊</span><span class="lbl">Sound</span></button>
+        <button class="hdr-plain" onclick="toggleFullscreen()" title="Fullscreen" aria-label="Fullscreen"><span>⛶</span><span class="lbl">Fullscreen</span></button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    <div class="stats-container">
+        <div class="stamina-display">⚡ <span id="stamina-display">100</span><span class="st-max">/100</span></div>
+        <div class="currency-display">🧠 <span id="bp-display">0</span> BP</div>
+    </div>
+    <button class="hdr-btn hdr-plain" id="hdr-menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
    </header>
    <nav class="tabs">
-       <button class="tab active" data-tab="study" onclick="switchTab('study')">📚 Study</button> 
-       <button class="tab" data-tab="hub" onclick="switchTab('hub')">🏠 Pet Hub</button> 
-       <button class="tab" data-tab="shop" onclick="switchTab('shop')">🛒 Shop</button> 
-       <button class="tab" data-tab="wilds" onclick="switchTab('wilds')">🌲 Wilds</button>
-       <button class="tab adventure-tab" data-tab="adventure" onclick="switchTab('adventure')">🌟 Adventure</button>
-       <button class="tab" data-tab="build" onclick="switchTab('build')">🏰 Build</button>
-       <button class="tab" data-tab="tools" onclick="switchTab('tools')">🛠️ Tools</button>
-       <button class="tab" data-tab="tower" onclick="switchTab('tower')">🗼 Tower</button>
-       <button class="tab" data-tab="fusion" onclick="switchTab('fusion')">🧪 Lab</button>
-       <button class="tab" data-tab="arcade" onclick="switchTab('arcade')">🕹️ Arcade</button>
+       <button class="tab active" data-tab="study" onclick="switchTab('study')"><span class="ti">📚</span>Study</button>
+       <button class="tab" data-tab="hub" onclick="switchTab('hub')"><span class="ti">🏠</span>Pet Hub</button>
+       <button class="tab" data-tab="wilds" onclick="switchTab('wilds')"><span class="ti">🌲</span>Wilds</button>
+       <button class="tab" data-tab="shop" onclick="switchTab('shop')"><span class="ti">🛒</span>Shop</button>
+       <div class="tab-extra">
+           <button class="tab adventure-tab" data-tab="adventure" onclick="switchTab('adventure')"><span class="ti">🌟</span>Adventure</button>
+           <button class="tab" data-tab="build" onclick="switchTab('build')"><span class="ti">🏰</span>Build</button>
+           <button class="tab" data-tab="tools" onclick="switchTab('tools')"><span class="ti">🛠️</span>Tools</button>
+           <button class="tab" data-tab="tower" onclick="switchTab('tower')"><span class="ti">🗼</span>Tower</button>
+           <button class="tab" data-tab="fusion" onclick="switchTab('fusion')"><span class="ti">🧪</span>Lab</button>
+           <button class="tab" data-tab="arcade" onclick="switchTab('arcade')"><span class="ti">🕹️</span>Arcade</button>
+       </div>
+       <button class="tab tab-more" id="tab-more" type="button" aria-expanded="false"><span class="ti">➕</span>More</button>
    </nav>
    <!-- PRO UI: ADVENTURE HUD & JOURNAL -->
+   <div class="hud-row">
    <div class="adventure-hud" id="adv-hud">
        <div class="hud-pill">
            <span id="hud-pet-icon">🐾</span>
@@ -1890,6 +1898,7 @@ body {
    </div>
 
    <div class="journal-btn" id="journal-trigger" onclick="toggleJournal()">📜</div>
+   </div>
 
    <div class="journal-panel" id="journal-panel">
        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
@@ -4387,7 +4396,7 @@ function claimQuestReward(id, amount) {
             }
             
             gameState.currentQuestion = q; 
-            document.getElementById('question-visual-container').innerHTML = q.qVisualHTML || ''; 
+            document.getElementById('question-visual-container').innerHTML = (q.qVisualHTML && q.qVisualHTML !== q.q) ? q.qVisualHTML : ''; 
             document.getElementById('question-text').innerHTML = q.q; 
             document.getElementById('feedback').innerText = ''; 
             document.getElementById('input-mode-container').style.display = 'none'; 
@@ -12405,7 +12414,7 @@ function towerRenderStage() {
     stage.innerHTML = '';
     // FIXED PERCENTAGES FOR YOUR BACKGROUND (32% is center-left, 58% is center-right)
     const pSlots = [[25,40,'row-top'], [15,40,'row-top'], [0,40,'row-top'], [30,50,'row-bottom'], [20,50,'row-bottom'], [5,50,'row-bottom']];
-    const eSlots = [[50,40,'row-top'], [65,40,'row-top'], [80,40,'row-top'], [60,50,'row-bottom'], [75,50,'row-bottom'], [90,50,'row-bottom']];
+    const eSlots = [[50,40,'row-top'], [65,40,'row-top'], [80,40,'row-top'], [56,50,'row-bottom'], [70,50,'row-bottom'], [84,50,'row-bottom']];
 
     towerBattleState.playerTeam.forEach((p, i) => {
         const div = document.createElement('div');
@@ -12970,5 +12979,6 @@ async function syncGradeLevelLibrary() {
 <script src="vendor/three.min.js" defer></script>
 <script src="battle3d.js" defer></script>
 <script src="math-strike.js" defer></script>
+<script src="layout.js" defer></script>
 </body>
  </html>

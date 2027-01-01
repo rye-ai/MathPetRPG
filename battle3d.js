@@ -144,7 +144,8 @@
       const w = this.arena.clientWidth || 1, h = this.arena.clientHeight || 1, a = w / h; if (w === this.w && h === this.h && !this.dirty) { /* same size */ }
       this.w = w; this.h = h; this.r.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.quality < 1 ? 0.75 : 1.5)); this.r.setSize(w, h, false);
       const maxH = Math.tan(23.5 * Math.PI / 180) * (16 / 9) * 0.93; this.cam.aspect = a; this.cam.fov = Math.min(40, 2 * Math.atan(maxH / a) * 180 / Math.PI); this.cam.updateProjectionMatrix();
-      const half = Math.tan(this.cam.fov * Math.PI / 360) * this.home.z, x = Math.min(3.5, half * a * 0.53), fit = Math.min(1, half * a / 5.2, half / 3.4);
+      const half = Math.tan(this.cam.fov * Math.PI / 360) * this.home.z; this.aim = Math.min(2.2, half * 0.78); // look lower on wide, short screens so feet stay in view
+      const x = Math.min(3.5, half * a * 0.53), fit = Math.min(1, half * a / 5.2, half / 3.4);
       for (const s of [this.f.player, this.f.enemy]) { s.x = s.dir * x; s.z = s.dir > 0 ? -0.6 : 0.5; s.fit = fit; }
     }
     tween(ms, fn, done) { this.tw.push({ t: 0, ms, fn, done }); }
@@ -184,7 +185,7 @@
       this.flash.intensity *= Math.pow(0.0008, dt); this.punch *= Math.pow(0.04, dt); this.shake *= Math.pow(0.003, dt); this.lx += (this.px - this.lx) * 3 * dt; this.ly += (this.py - this.ly) * 3 * dt;
       const m = calm ? 0 : 1, j = () => (Math.random() - 0.5) * this.shake;
       this.cam.position.set(this.home.x + m * (Math.sin(t * 0.35) * 0.45 + this.lx * 0.45) + j(), this.home.y + m * (Math.sin(t * 0.5) * 0.08 - this.ly * 0.12) + j(), this.home.z - this.punch * 0.7);
-      this.cam.lookAt(this.cam.position.x * 0.35, 2.2 + (this.cam.position.y - 2.2) * 0.4, 0); this.r.render(this.scene, this.cam);
+      this.cam.lookAt(this.cam.position.x * 0.35, this.aim + (this.cam.position.y - 2.2) * 0.4, 0); this.r.render(this.scene, this.cam);
     }
   }
 

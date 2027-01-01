@@ -189,3 +189,21 @@
     pointer-events: none;
 }
 /* --- FUSION_CSS_END --- */
+
+/* --- LAYOUT: picture on top (or left), controls in their own panel --- */
+#fusion-lab-root { flex-direction: column; justify-content: flex-start; overflow-y: auto; background: #0b1220; border-radius: 12px; }
+.fusion-stage { flex: none; width: min(100%, calc((100vh - 360px) * 16 / 9)); min-width: min(100%, 320px); max-width: none; max-height: none; }
+.fusion-panel { width: 100%; max-width: 760px; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; margin: 0 auto; }
+.fusion-action-zone { position: static; transform: none; }
+.fusion-pet-list { max-height: none; }
+.fusion-pet-sprite { width: 26cqw; height: 26cqw; max-width: 210px; max-height: 210px; }
+.fusion-stage { container-type: inline-size; }
+.fusion-empty-pod { width: 20cqw; max-width: 140px; }
+.energy-sphere { width: 15cqw; height: 15cqw; max-width: 110px; max-height: 110px; }
+.lab-header { top: 2cqw; }
+.lab-header h2 { display: inline-block; padding: 4px 16px; border-radius: 20px; background: rgba(5, 12, 26, .8); font-size: clamp(16px, 4cqw, 24px) !important; }
+@media (max-height: 480px) and (min-width: 560px), (max-height: 760px) and (min-width: 900px) {
+  #fusion-lab-root { flex-direction: row; overflow: hidden; }
+  .fusion-stage { width: 56%; min-width: 0; }
+  .fusion-panel { flex: 1; min-width: 0; height: 100%; overflow-y: auto; margin: 0; justify-content: safe center; }
+}
