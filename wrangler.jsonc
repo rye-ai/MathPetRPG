@@ -1,0 +1,7 @@
+{
+  // Cloudflare hosting settings. "name" becomes part of the web address.
+  "name": "lessonmath",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node tools/build-cloudflare.mjs" },
+  "assets": { "directory": "./dist" }
+}
