@@ -227,7 +227,7 @@
 {
 "q": "What is the expanded form of 115?",
 "qVisualHTML": "",
-"a": "100 + 10 + 5"
+"a": "100 + 10 + 5", "options": ["100 + 10 + 5", "100 + 1 + 5", "100 + 50 + 1", "10 + 10 + 5"]
 },
 {
 "q": "Which digit is in the hundreds place of 349?",
