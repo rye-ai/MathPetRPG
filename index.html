@@ -2757,7 +2757,7 @@ let currentBuyingItem = null;
     let MONSTER_TYPES = [
       { id: 'Bugja', emoji: '👾', image: 'https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/5.png', imageStyle: 'blend-multiply', name: 'Bugja', hp: 30, damage: 8, xp: 15, element: 'grass' },
       { id: 'Plup', emoji: '👹', image: 'https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/3.png', imageStyle: 'blend-multiply', name: 'Plup', hp: 35, damage: 10, xp: 20, element: 'fire' },
-      { id: 'Jap', emoji: '🦇', image: 'https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/1.png', imageStyle: 'blend-multiply', name: 'Jap', hp: 25, damage: 7, xp: 15, element: 'wind' },
+      { id: 'Jap', emoji: '🦇', image: 'https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/1.png', imageStyle: 'blend-multiply', name: 'Emberwing', hp: 25, damage: 7, xp: 15, element: 'wind' },
       { id: 'Sap', emoji: '🐍', image: 'https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/4.png', imageStyle: 'blend-multiply', name: 'Sap', hp: 28, damage: 9, xp: 18, element: 'earth' },
       { id: 'Slimax', emoji: '🕷️', image: 'https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/2.png', imageStyle: 'blend-multiply', name: 'Slimax', hp: 32, damage: 8, xp: 18, element: 'water' }
     ];
@@ -2958,6 +2958,7 @@ function adjustPetHP(pet, amount) {
             return { q: htmlQ, qVisualHTML: htmlQ, text: q, a: a, options: MathEngine.generateDistractors(a, type) };
         },
         generateDistractors: (answer, type) => {
+            if (!Number.isFinite(answer)) return []; // a word answer would loop forever here
             let opts = new Set([answer]);
             let range = Math.max(5, Math.ceil(answer * 0.5)); 
             while(opts.size < 4) {
@@ -4417,6 +4418,8 @@ function claimQuestReward(id, amount) {
         // Emergency fallback to random numbers if library fails
         q = MathEngine.generate(gameState.grade || "1");
     }
+    // Some questions have no answer choices in the file, so make them here (this used to freeze the battle)
+    const focusOptions = q.options || MathEngine.generateDistractors(parseFloat(q.a));
 
     const overlay = document.getElementById('tower-math-popup');
     const content = document.getElementById('tower-math-content');
@@ -4425,9 +4428,9 @@ function claimQuestReward(id, amount) {
     content.innerHTML = `
         <div class="tower-command-box" style="border-color:#5a67d8; color:#2d3748; background:white; padding:20px; border-radius:15px; border:4px solid #5a67d8; text-align:center;">
             <div style="font-weight:bold; color:#5a67d8; margin-bottom:10px;">🧠 FOCUSING...</div>
-            <div style="font-size:32px; font-weight:bold; margin-bottom:20px;">${q.qVisualHTML || q.q}</div>
+            <div style="font-size:32px; font-weight:bold; margin-bottom:20px;">${q.qVisualHTML && q.qVisualHTML !== q.q ? `<div style="font-size:22px;">${q.q}</div>${q.qVisualHTML}` : q.q}</div>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                ${q.options.map(opt => `<button class="mcq-btn" style="min-height:60px; font-size:22px;" onclick="resolveInBattleMath('${opt}', '${q.a}')">${opt}</button>`).join('')}
+                ${focusOptions.map(opt => `<button class="mcq-btn" style="min-height:60px; font-size:22px;" onclick="resolveInBattleMath('${opt}', '${q.a}')">${opt}</button>`).join('')}
             </div>
             <button class="action-btn red" style="margin-top:15px; padding:5px; font-size:12px;" onclick="document.getElementById('tower-math-popup').style.display='none'">Cancel</button>
         </div>
@@ -6048,7 +6051,7 @@ function getScaledEnemy(baseEnemyTemplate, playerLevel) {
 
             // Calculate damage with potential 20% Boost
             let masteryMult = synergyActive ? 1.2 : 1.0;
-            let rawDmg = (move.damage + (pet.level * 2) + gear.dmg) * masteryMult;
+            let rawDmg = (move.damage + (pet.level * 2) + gear.dmg) * masteryMult * (window.mathStrikeMult || 1);
             
             if (synergyActive) {
                 showFloatingText(pVis.parentElement, "✨ SYNERGY!", "heal");
@@ -9196,7 +9199,7 @@ window.openRaidMathPopup = function(moveId) {
             const sourceQ = window.gameState.activeQuestionPool[randIndex];
             if (sourceQ && typeof sourceQ === 'object') {
                 qData = {
-                    text: sourceQ.qVisualHTML || sourceQ.q || "Solve:",
+                    text: (sourceQ.qVisualHTML ? `<div>${sourceQ.q || ''}</div>${sourceQ.qVisualHTML}` : sourceQ.q) || "Solve:",
                     a: sourceQ.a,
                     options: sourceQ.options
                 };
@@ -9332,7 +9335,7 @@ function launchRaidQuiz(moveId) {
         if (gameState.activeQuestionPool && gameState.activeQuestionPool.length > 0) {
             const randIndex = Math.floor(Math.random() * gameState.activeQuestionPool.length);
             const sourceQ = gameState.activeQuestionPool[randIndex];
-            qData = { text: sourceQ.qVisualHTML || sourceQ.q || "Solve:", a: sourceQ.a, options: sourceQ.options };
+            qData = { text: (sourceQ.qVisualHTML ? `<div>${sourceQ.q || ''}</div>${sourceQ.qVisualHTML}` : sourceQ.q) || "Solve:", a: sourceQ.a, options: sourceQ.options };
         }
     } catch(e) {}
 
@@ -12436,9 +12439,9 @@ function towerStartFocus() {
     content.innerHTML = `
         <div class="tower-command-box" style="border-color:#f6e05e; color:#2d3748; background:white; padding:20px; border-radius:15px; border:4px solid #f6e05e;">
             <div style="text-align:center; font-weight:bold; color:#d97706;">⚡ TOWER FOCUS ⚡</div>
-            <div style="font-size:32px; text-align:center; margin:20px 0; font-weight:bold;">${q.qVisualHTML || q.q}</div>
+            <div style="font-size:32px; text-align:center; margin:20px 0; font-weight:bold;">${q.qVisualHTML && q.qVisualHTML !== q.q ? `<div style="font-size:22px;">${q.q}</div>${q.qVisualHTML}` : q.q}</div>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                ${q.options.map(opt => `<button class="mcq-btn" style="min-height:60px; font-size:22px;" onclick="towerResolveFocus('${opt}', '${q.a}')">${opt}</button>`).join('')}
+                ${(q.options || MathEngine.generateDistractors(parseFloat(q.a))).map(opt => `<button class="mcq-btn" style="min-height:60px; font-size:22px;" onclick="towerResolveFocus('${opt}', '${q.a}')">${opt}</button>`).join('')}
             </div>
         </div>`;
 }
@@ -12963,5 +12966,9 @@ async function syncGradeLevelLibrary() {
 </div>
 <!-- The external Fusion Lab logic -->
 <script src="fusion_lab.js"></script>
+<!-- 3D battle stage + math-powered attacks -->
+<script src="vendor/three.min.js" defer></script>
+<script src="battle3d.js" defer></script>
+<script src="math-strike.js" defer></script>
 </body>
  </html>
