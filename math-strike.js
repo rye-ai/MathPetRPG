@@ -34,7 +34,7 @@
   }
   /* Questions a student missed are saved with the game and come back on other days until answered right. */
   const keyOf = q => { let h = 7; for (const c of String(q.q) + '|' + q.a) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; return h.toString(36); };
-  function note(q, ok) { if (!q) return; const k = keyOf(q), list = (Array.isArray(gameState.reviewMath) ? gameState.reviewMath : []).filter(x => x !== k); if (!ok) list.push(k); gameState.reviewMath = list.slice(-30); }
+  function note(q, ok) { if (!q) return; if (window.Skills) Skills.note(q, ok); const k = keyOf(q), list = (Array.isArray(gameState.reviewMath) ? gameState.reviewMath : []).filter(x => x !== k); if (!ok) list.push(k); gameState.reviewMath = list.slice(-30); }
   function old() { const list = gameState.reviewMath; if (!Array.isArray(list) || !list.length || turn % 4) return null; const want = new Set(list); for (const pool of [gameState.activeQuestionPool, gameState.gradeMasterPool]) for (const q of pool || []) if (!recent.includes(q) && want.has(keyOf(q))) { const p = prepare(q); if (p) { p.again = true; recent.push(q); return p; } } return null; }
   /* Reads a question out loud */
   function speak(html) { if (!('speechSynthesis' in window)) return; const d = document.createElement('div'); d.innerHTML = html; const t = d.textContent.replace(/_{2,}/g, ' blank ').replace(/[×✕]/g, ' times ').replace(/÷/g, ' divided by ').replace(/(\d)\s*[-−–]\s*(?=\d)/g, '$1 minus ').replace(/\+/g, ' plus ').replace(/=/g, ' equals '); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = 0.9; speechSynthesis.speak(u); }
