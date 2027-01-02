@@ -77,7 +77,7 @@
       const m = new THREE.Mesh(geo, mat); m.position.y = 0.5 - relief.foot; group.add(m); mats.push(mat); geos.push(geo);
     }
     group.scale.set(mirror ? -size : size, size, size);
-    return { group, mats, anim, legs: relief.legs, free() { geos.forEach(g => g.dispose()); mats.forEach(m => m.dispose()); tex.dispose(); } };
+    return { group, mats, anim, legs: relief.legs, foot: relief.foot, free() { geos.forEach(g => g.dispose()); mats.forEach(m => m.dispose()); tex.dispose(); } };
   }
 
   window.PetMesh = { build: buildPet, load: loadImage, emoji: emojiImage }; // the 3D world uses the same rounded pets
