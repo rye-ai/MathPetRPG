@@ -11032,7 +11032,7 @@ function getPetEquipmentStats(pet) {
     function initBuilder() {
         // Ensure data exists (migration for old saves)
         if (!gameState.builder) {
-            gameState.builder = { landSize: 6, voxels: {}, inventory: { 'grass': 10 } };
+            gameState.builder = { landSize: 6, voxels: {}, inventory: {} };
         }
         
         renderBuilderScene();
@@ -12112,7 +12112,7 @@ function renderTowerLobby() {
             totalMissingHP += (petInInventory.maxHP - petInInventory.hp);
         }
     });
-    const healCost = Math.ceil(totalMissingHP * 2); // 2 BP per 1 HP
+    const healCost = Math.ceil(Math.max(0, totalMissingHP)); // 1 BP per 1 HP, the same as on the home screen
     // ----------------------------------------------------------
 
     // ... (rest of your lobby.innerHTML code) ...
@@ -12364,7 +12364,7 @@ async function towerHealFullTeam() {
         if(p) totalMissingHP += (p.maxHP - p.hp);
     });
 
-    const finalCost = Math.ceil(totalMissingHP * 2);
+    const finalCost = Math.ceil(Math.max(0, totalMissingHP));
 
     if (finalCost <= 0) return showToast("Squad is already full health!", "info");
 
@@ -12975,6 +12975,7 @@ async function syncGradeLevelLibrary() {
 <script src="academy.js" defer></script>
 <script src="tabs-plus.js" defer></script>
 <script src="season.js" defer></script>
+<script src="care.js" defer></script>
 <script src="admin-hub.js" defer></script>
 <script src="buildworld.js" defer></script>
 <script src="home-live.js" defer></script>
