@@ -27,7 +27,7 @@ let files = 0;
 // download_url stays the GitHub address on purpose: lessons teachers already assigned are saved under it.
 // Lists of question and test files, so the game never has to ask GitHub (which limits how often a school can ask)
 for (const top of ['questions', 'tests']) for (const g of fs.readdirSync(top)) {
-  const dir = `${top}/${g}`; if (!fs.statSync(dir).isDirectory()) continue;
+  const dir = `${top}/${g}`; if (!fs.statSync(dir).isDirectory() || !g.startsWith('grade_')) continue;
   const list = fs.readdirSync(dir).map(name => ({ name, type: 'file', path: `${dir}/${name}`, download_url: RAW + [top, g, name].map(encodeURIComponent).join('/') }));
   fs.mkdirSync(`${out}/folder-lists/${top}`, { recursive: true }); fs.writeFileSync(`${out}/folder-lists/${dir}.json`, JSON.stringify(list));
 }
