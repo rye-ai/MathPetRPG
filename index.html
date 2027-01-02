@@ -4065,6 +4065,7 @@ async function launchArcadeGame(docId) {
 // --- STUDY HUB HTML HANDSHAKE ---
 window.addEventListener('message', (e) => {
     // Check if the message is from one of our lessons
+    if (window.SmartLock && SmartLock.owns(e.source)) return; // the Smart Score lock keeps its own score
     if (e.data && e.data.type === 'STUDY_RESULT') {
         if (e.data.success) {
             // ✅ CORRECT ANSWER inside HTML lesson
@@ -4095,7 +4096,7 @@ window.addEventListener('message', (e) => {
 
 window.addEventListener('message', (e) => {
     // THE NEW BOUNCER: Let in Tool Scores OR Arcade Rewards
-    if (!e.data || !activeToolId) return;
+    if (!e.data || !activeToolId || window.SmartLock && SmartLock.owns(e.source)) return;
 
     // --- BRANCH A: MATH TOOL SCORE ---
     if (e.data.type === 'TOOL_SCORE') {
@@ -12938,6 +12939,7 @@ async function syncGradeLevelLibrary() {
 <script src="tabs-plus.js" defer></script>
 <script src="season.js" defer></script>
 <script src="care.js" defer></script>
+<script src="smart-lock.js" defer></script>
 <script src="admin-hub.js" defer></script>
 <script src="buildworld.js" defer></script>
 <script src="home-live.js" defer></script>
