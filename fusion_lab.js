@@ -36,7 +36,7 @@ function renderLabUI() {
         
         <div class="fusion-stage">
             <div class="lab-header">
-                <h2 style="color:#63b3ed; text-shadow: 0 0 15px #000; font-weight:900; letter-spacing:2px; font-size:24px;">🧬 MUTATION CENTER</h2>
+                <h2 style="color:#63b3ed; text-shadow: 0 0 15px #000; font-weight:900; letter-spacing:2px; font-size:24px;">Mutation Center</h2>
             </div>
 
             <!-- Slot A -->
@@ -62,15 +62,15 @@ function renderLabUI() {
 
         <div class="fusion-panel">
             <div class="fusion-action-zone">
-                ${recipe ? `<div class="fusion-price-tag">MUTATION COST: 🧠 ${recipe.cost} BP</div>` : ''}
+                ${recipe ? `<div class="fusion-price-tag">Cost: ${recipe.cost} BP</div>` : ''}
                 <button class="gacha-btn" style="width:min(300px,100%); font-size:18px; opacity:${canFuse?1:0.5}; box-shadow: 0 0 25px rgba(99, 179, 237, 0.4);" 
                     ${canFuse?'':'disabled'} onclick="executeMutation()">
-                    ${canFuse ? '⚡ BEGIN FUSION ⚡' : (!selectedSlot1 || !selectedSlot2) ? 'PICK 2 PETS' : !recipe ? 'NO MATCH, TRY ANOTHER PAIR' : 'NOT ENOUGH BP'}
+                    ${canFuse ? 'Start fusion!' : (!selectedSlot1 || !selectedSlot2) ? 'Pick 2 pets' : !recipe ? 'These two do not match' : 'Not enough BP'}
                 </button>
             </div>
 
             <div class="fusion-candidates">
-                <p style="font-size:13px; color:#90cdf4; margin-bottom:5px; font-weight:bold; text-shadow: 1px 1px 2px black;">ELIGIBLE CANDIDATES (EVO 3):</p>
+                <p style="font-size:13px; color:#90cdf4; margin-bottom:5px; font-weight:bold; text-shadow: 1px 1px 2px black;">Pets ready to fuse</p>
                 <div class="fusion-pet-list">${renderCandidateList()}</div>
             </div>
         </div>`;
@@ -112,7 +112,7 @@ function renderCandidateList() {
 
     // Error message if the player doesn't have anyone eligible
     if (candidates.length === 0) {
-        return "<p style='grid-column:1/-1; text-align:center; color:#cbd5e0; font-size:14px; width:100%;'>No candidates found.<br>(Need Stage 3 or Level 10 Apin/Catalysts)</p>";
+        return "<p style='grid-column:1/-1; text-align:center; color:#cbd5e0; font-size:14px; width:100%;'>No pets are ready yet.<br>Evolve a pet two times and it can fuse here.</p>";
     }
 
     // Draw the list of eligible pets
@@ -160,9 +160,10 @@ async function executeMutation() {
         return;
     }
     
-    if (!confirm(`Warning: ${selectedSlot1.name} and ${selectedSlot2.name} will be consumed to create a Legend. Proceed?`)) return;
+    if (!(window.GameAsk ? await GameAsk('Fuse these two pets?', `${selectedSlot1.name} and ${selectedSlot2.name} will become one new mutant pet. You will not have the two old pets anymore.`, 'Fuse them!', 'Keep them', [selectedSlot1.image, selectedSlot2.image]) : confirm(`Warning: ${selectedSlot1.name} and ${selectedSlot2.name} will be consumed to create a Legend. Proceed?`))) return;
 
     isFusing = true;
+    const show3D = !!window.Show3D, parents = [{ ...selectedSlot1 }, { ...selectedSlot2 }];
     const podA = document.querySelector('#pod-a img');
     const podB = document.querySelector('#pod-b img');
     const flash = document.getElementById('lab-flash');
@@ -170,6 +171,7 @@ async function executeMutation() {
 
     // 1. Energy Charge
     actionZone.style.opacity = '0';
+    if (!show3D) {
     if(podA) podA.classList.add('charging');
     if(podB) podB.classList.add('charging-flipped');
     soundManager.playSFX('attack');
@@ -191,6 +193,7 @@ async function executeMutation() {
     // 3. The Nova Flash
     flash.classList.add('nova-active');
     soundManager.playSFX('gacha');
+    }
 
     // 🛡️ ARCHITECT GUARD 2: Unequip items automatically so they aren't lost
     [selectedSlot1, selectedSlot2].forEach(p => { p.equipment = {}; });
@@ -236,6 +239,8 @@ async function executeMutation() {
     // Force Cloud Save immediately
     saveGame(true);
 
+    const finished = () => { isFusing = false; selectedSlot1 = null; selectedSlot2 = null; switchTab('hub'); };
+    if (show3D && await Show3D.fuse(parents[0], parents[1], newPet)) return finished();
     await new Promise(r => setTimeout(r, 500));
     
     // 5. Final Reward (THIS is where the pet is revealed!)
@@ -243,12 +248,7 @@ async function executeMutation() {
         "LEGENDARY MUTATION COMPLETE!", 
         `The DNA has stabilized into ${newPet.name}!`, 
         `<img src="${newPet.image}" style="width:180px; filter:drop-shadow(0 0 30px gold);">`, 
-        () => {
-            isFusing = false;
-            selectedSlot1 = null; 
-            selectedSlot2 = null; 
-            switchTab('hub');
-        }
+        finished
     );
 }
 /* --- FUSION_JS_END --- */

@@ -5449,15 +5449,15 @@ function startGachaAnimation(pulls) {
     const baseItem = findShopItem(id);
     if (gameState.brainPoints < baseItem.price) return showToast("Not enough BP", "error");
 
-    adjustBP(-baseItem.price);
-
     if (type === 'power') {
         const p = gameState.pets.find(pet => pet.id === gameState.currentPetId);
         if (p.powers.includes(id)) return showToast("Already known!", "info");
-        if (p.powers.length >= 4) { openReplaceModal(baseItem); return; }
+        if (p.powers.length >= 4) { openReplaceModal(baseItem); return; } // pays when the move is chosen
+        adjustBP(-baseItem.price);
         p.powers.push(id);
     } 
     else if (type === 'equipment') {
+        adjustBP(-baseItem.price);
         const roll = Math.random();
         let pool, rarityName;
         
@@ -12988,10 +12988,14 @@ async function syncGradeLevelLibrary() {
 <script src="battle-fx.js" defer></script>
 <script src="battle3d.js" defer></script>
 <script src="math-strike.js" defer></script>
+<script src="world3d-surface.js" defer></script>
 <script src="world3d-scene.js" defer></script>
 <script src="layout.js" defer></script>
 <script src="home.js" defer></script>
 <script src="world3d.js" defer></script>
+<script src="spectacle.js" defer></script>
+<script src="quests3d.js" defer></script>
+<script src="polish.js" defer></script>
 <script src="home-live.js" defer></script>
 </body>
  </html>
