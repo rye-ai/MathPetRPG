@@ -90,9 +90,9 @@
   { "id": "f_jaxire", "name": "Roxire", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/22.png", "baseHP": 400, "rarity": "epic", "element": ["fire", "normal"] },
   { "id": "f_romzilla", "name": "Razilla", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/24.png", "baseHP": 400, "rarity": "epic", "element": ["electric", "normal"] },
   { "id": "f_onesy", "name": "Cinesy", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/4.png", "baseHP": 400, "rarity": "epic", "element": ["wind", "normal"] },
-  { "id": "f_olabear", "name": "Angbear", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/13.png", "baseHP": 500, "legendary": "epic", "element": ["light", "normal"] },
+  { "id": "f_olabear", "name": "Angbear", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/13.png", "baseHP": 500, "rarity": "epic", "element": ["light", "normal"] },
   { "id": "f_groochy", "name": "Genchoo", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/27.png", "baseHP": 500, "rarity": "epic", "element": ["grass", "ice"] },
-  { "id": "f_rudolf", "name": "Angdolf", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/29.png", "baseHP": 500, "rarity": "epic", "legendary": ["light", "ice"] },
-  { "id": "f_mike", "name": "Angmike", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/31.png", "baseHP": 500, "rarity": "epic", "legendary": ["light", "wind"] },
+  { "id": "f_rudolf", "name": "Angdolf", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/29.png", "baseHP": 500, "rarity": "epic", "element": ["light", "ice"] },
+  { "id": "f_mike", "name": "Angmike", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/31.png", "baseHP": 500, "rarity": "epic", "element": ["light", "wind"] },
   { "id": "f_raygon", "name": "Angray", "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/1.png", "baseHP": 500, "rarity": "legendary", "element": ["light", "wind"] }
 ]
