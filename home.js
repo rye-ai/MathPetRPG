@@ -24,21 +24,22 @@
   };
   /* x, y = where the building stands (percent of the map), w = width */
   const SPOTS = [
-    { id: 'study', art: 'academy', name: 'Academy', sub: 'Study math', x: 30.5, y: 78.5, w: 16.8 },
-    { id: 'hub', art: 'pethub', name: 'Pet House', sub: 'Your pets', x: 15.5, y: 54, w: 13 },
-    { id: 'tower', art: 'tower', name: 'Infinity Tower', sub: 'Climb floors', x: 57, y: 47, w: 10 },
-    { id: 'tools', art: 'tools', name: 'Math Workshop', sub: 'Practice tools', x: 31, y: 38.5, w: 10.5 },
-    { id: 'build', art: 'build', name: 'Builder Land', sub: 'Build a world', x: 45, y: 58, w: 11.5 },
-    { id: 'shop', art: 'shop', name: 'Shop', sub: 'Eggs and powers', x: 51.5, y: 86, w: 12.5 },
-    { id: 'lab', go: 'fusion', art: 'lab', name: 'Fusion Lab', sub: 'Mix pets', x: 13, y: 85, w: 13 },
-    { id: 'arcade', art: 'arcade', name: 'Arcade', sub: 'Win prizes', x: 69.5, y: 73, w: 14, raft: true },
-    { id: 'wilds', name: 'Wild Cave', sub: 'Explore and battle', x: 89, y: 58, w: 15, cave: true }
+    { id: 'tower', art: 'tower', name: 'Infinity Tower', x: 30.75, y: 24.54, w: 6.48, air: true },
+    { id: 'tools', art: 'tools', name: 'Math Workshop', x: 16.47, y: 41.90, w: 9.34 },
+    { id: 'build', art: 'build', name: 'Builder Land', x: 50.80, y: 44.68, w: 9.77 },
+    { id: 'study', art: 'academy', name: 'Academy', x: 39.65, y: 53.47, w: 13.40 },
+    { id: 'arcade', art: 'arcade', name: 'Arcade', x: 69.63, y: 59.26, w: 10.21 },
+    { id: 'hub', art: 'pethub', name: 'Pet House', x: 23.28, y: 66.44, w: 10.43 },
+    { id: 'shop', art: 'shop', name: 'Shop', x: 38.44, y: 80.79, w: 11.20 },
+    { id: 'lab', go: 'fusion', art: 'lab', name: 'Fusion Lab', x: 14.94, y: 85.19, w: 11.31 },
+    { id: 'wilds', name: 'Wild Cave', x: 88.19, y: 54.40, w: 12.96, cave: true }
   ];
   const TITLES = { study: 'Academy', hub: 'Pet House', shop: 'Shop', wilds: 'The Wilds', adventure: 'Quest Board', build: 'Builder Land', tools: 'Math Workshop', tower: 'Infinity Tower', fusion: 'Fusion Lab', arcade: 'Arcade' };
   const home = document.getElementById('screen-home'), main = document.getElementById('main-game-ui'), $ = id => document.getElementById(id);
 
-  home.innerHTML = `<div class="map-view" id="map-view"><div class="map"><div class="sky-cloud c1"></div><div class="sky-cloud c2"></div><div class="smoke"><i></i><i></i><i></i></div><div class="glints">${Array.from({ length: 14 }, (_, i) => `<i style="left:${44 + (i * 37) % 48}%;top:${66 + (i * 23) % 30}%;animation-delay:${-i * 0.7}s"></i>`).join('')}</div>
-    ${SPOTS.map(s => `<button type="button" class="spot ${s.cave ? 'cave' : ''} ${s.raft ? 'raft' : ''}" id="spot-${s.id}" data-go="${s.go || s.id}" style="left:${s.x}%;top:${s.y}%;width:${s.w}%;z-index:${Math.round(s.y)}">${s.cave ? '<span class="portal"></span>' : `<span class="bld">${ART[s.art] ? `<img src="${ART[s.art]}" alt="">` : DRAW[s.art]}</span>`}<span class="sign"><b>${s.name}</b><small>${s.sub}</small></span><em class="bang" hidden>!</em></button>`).join('')}
+  home.innerHTML = `<div class="map-view" id="map-view"><div class="map"><canvas id="island-live" aria-hidden="true"></canvas><div class="motes">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 29) % 70 + 3}%;top:${(i * 17) % 60 + 30}%;animation-delay:${-i * 1.3}s"></i>`).join('')}</div>
+    ${SPOTS.map(s => `<button type="button" class="spot ${s.cave ? 'cave' : ''} ${s.air ? 'air' : ''}" id="spot-${s.id}" data-go="${s.go || s.id}" aria-label="${s.name}" style="left:${s.x}%;top:${s.y}%;width:${s.w}%;z-index:${Math.round(s.y)}">${s.cave ? '' : `<span class="ground"></span><span class="bld">${ART[s.art] ? `<img src="${ART[s.art]}" alt="">` : DRAW[s.art]}</span>`}<em class="bang" hidden>!</em></button>`).join('')}
+    ${SPOTS.map(s => `<span class="tag" id="tag-${s.id}" style="left:${s.x}%;top:${s.y - (s.cave ? 4 : 0)}%">${s.name}</span>`).join('')}
     <button type="button" class="walker" id="walker" aria-label="Your pet"></button></div></div>
     <div class="plate" id="plate"></div>
     <div class="dock"><button type="button" onclick="toggleQuestBoard(true)">${ICON.quests}<span>Quests</span><em class="bang" id="dock-quest" hidden>!</em></button><button type="button" onclick="toggleLeaderboard(true)">${ICON.ranks}<span>Ranks</span></button><button type="button" onclick="showMailbox()">${ICON.mail}<span>Mail</span><em class="bang" id="dock-mail" hidden>!</em></button></div>
