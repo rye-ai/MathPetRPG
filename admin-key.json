@@ -1,1 +1,5 @@
-{"old": "2f1987bf98c09d2f5d2a23a6ae29fa53b9aec8f07ed1330bd439122f5a1a2c2c"}
+{
+  "salt": "84703f8e79b3203afa07883ee08597f9",
+  "rounds": 400000,
+  "hash": "92d1edd7ebdcad6d430c54fc414fac0991a57c1be24d07f0ed3ad05747ea6a54"
+}
