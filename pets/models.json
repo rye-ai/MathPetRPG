@@ -1,3 +1,11 @@
 {
-  "sprite/mons/custom/c_pandabolt_1.png": { "file": "models/c_pandabolt_1.glb" }
+  "sprite/mons/custom/c_pandabolt_1.png": {
+    "file": "models/c_pandabolt_1.glb"
+  },
+  "sprite/mons/custom/c_pandabolt_2.png": {
+    "file": "models/c_pandabolt_2.glb"
+  },
+  "sprite/mons/custom/c_pandabolt_3.png": {
+    "file": "models/c_pandabolt_3.glb"
+  }
 }

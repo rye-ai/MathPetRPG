@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id), LIVES = {"meadow": ["grass", "wind", "normal", "water"], "forest": ["grass", "shadow", "earth"], "coast": ["water", "wind", "electric"], "frost": ["ice", "water", "wind"], "ember": ["fire", "earth", "shadow"], "starlight": ["light", "shadow", "electric", "ice"], "candy": ["light", "normal", "fire"], "reef": ["water", "ice"], "moon": ["electric", "light", "shadow"], "desert": ["fire", "earth", "light"], "jungle": ["grass", "wind", "earth"], "maple": ["wind", "earth", "fire"], "blossom": ["grass", "light", "wind", "normal"], "swamp": ["water", "shadow", "grass"], "pumpkin": ["shadow", "fire", "ice"], "cloud": ["wind", "light", "electric"]}, MB = 1048576;
-  let X, items = [], old = new Map(), kit = null;
+  let X, items = [], old = new Map(), all = [], kit = null;
   const say = (t, ok) => { $('bsay').textContent = t; $('bsay').className = 'say ' + (ok ? 'ok' : 'bad'); }, key = n => n.toLowerCase().replace(/[^a-z0-9]/g, '');
   const tools = () => kit || (kit = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/maker-kit.min.js'; s.onload = ok; s.onerror = () => { kit = null; no(new Error('Could not load the 3D tools. Check your internet.')); }; document.head.append(s); }));
   /* checks a model and makes it small enough for school computers */
@@ -37,7 +37,7 @@
   }
   async function start(x) {
     X = x; const d = $('bulk'); $('bulkf').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) take(f); }; d.ondragover = e => { e.preventDefault(); d.classList.add('over'); }; d.ondragleave = () => d.classList.remove('over'); d.ondrop = e => { e.preventDefault(); d.classList.remove('over'); const f = [...e.dataTransfer.files]; if (f.length) take(f); }; $('addall').onclick = add; $('clearall').onclick = () => { items = []; draw(); say(''); };
-    const j = u => fetch(u, { cache: 'no-store' }).then(r => r.json()).catch(() => []), reg = await j('registry.json'), put = e => { const b = e.base || e; if (b.name && b.image) old.set(key(b.name), [b.image, ...(e.evolutions || []).map(v => v.image)]); }; for (const l of await Promise.all([j('pets/inside_pets.json'), ...(reg.pets || []).map(f => j('pets/' + f)), ...(reg.enemies || []).map(f => j('enemies/' + f))])) [].concat(l).forEach(put);
+    const j = u => fetch(u, { cache: 'no-store' }).then(r => r.json()).catch(() => []), reg = await j('registry.json'), put = (e, f) => { const b = e.base || e; if (b.name && b.image && !old.has(key(b.name))) all.push({ id: b.id, name: b.name, group: b.monster || !b.id || /^enemies/.test(f) ? 'Monsters' : /mutated/.test(f) ? 'Fusion pets' : 'Pets', images: [b.image, ...(e.evolutions || []).map(v => v.image)], file: f }); if (b.name && b.image) old.set(key(b.name), [b.image, ...(e.evolutions || []).map(v => v.image)]); }; const files = ['pets/inside_pets.json', ...(reg.pets || []).map(f => 'pets/' + f), ...(reg.enemies || []).map(f => 'enemies/' + f)], got = await Promise.all(files.map(j)); got.forEach((l, i) => [].concat(l).forEach(e => e && put(e, files[i])));
   }
-  window.Batch = { start, model, snap, guess, land, smaller, get items() { return items; }, parse };
+  window.Batch = { get all() { return all; }, start, model, snap, guess, land, smaller, get items() { return items; }, parse };
 })();
