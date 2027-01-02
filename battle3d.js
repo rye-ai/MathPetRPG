@@ -80,6 +80,8 @@
     return { group, mats, free() { geos.forEach(g => g.dispose()); mats.forEach(m => m.dispose()); tex.dispose(); } };
   }
 
+  window.PetMesh = { build: buildPet, load: loadImage, emoji: emojiImage }; // the 3D world uses the same rounded pets
+
   class Stage {
     constructor(arena) {
       this.arena = arena;
