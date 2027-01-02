@@ -31,15 +31,15 @@
   function ground(d, time, rock, sand) {
     const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 }); m.envMapIntensity = 0.75;
     m.onBeforeCompile = s => {
-      Object.assign(s.uniforms, { tx: { value: layers() }, wt: time, cP: { value: new THREE.Color(d.path) }, cR: { value: rock }, cS: { value: sand }, hot: { value: d.lava ? 1 : 0 }, ice: { value: d.id === 'frost' ? 1 : 0 }, cl: { value: d.stars || d.lava ? 0.25 : 0.42 } });
+      Object.assign(s.uniforms, { tx: { value: layers() }, wt: time, cP: { value: new THREE.Color(d.path) }, cR: { value: rock }, cS: { value: sand }, hot: { value: d.lava ? 1 : 0 }, moist: { value: d.dry ? 0 : 1 }, ice: { value: d.id === 'frost' ? 1 : 0 }, cl: { value: d.stars || d.lava ? 0.25 : 0.42 } });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 mixw;varying vec4 vW;varying vec3 wP,wN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nwP=position;wN=normal;vW=mixw;');
-      s.fragmentShader = FINISH(s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD + 'varying vec4 vW;uniform vec3 cP,cR,cS;uniform float hot,ice,cl;').replace('#include <color_fragment>', `
+      s.fragmentShader = FINISH(s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD + 'varying vec4 vW;uniform vec3 cP,cR,cS;uniform float hot,ice,cl,moist;').replace('#include <color_fragment>', `
         vec3 bn=normalize(wN);vec2 q=wP.xz;
         vec4 t0=mix(texture(tx,vec3(q*.34,0.)),texture(tx,vec3(q.yx*.11+.37,0.)),.38),t1=mix(texture(tx,vec3(q*.27,1.)),texture(tx,vec3(q.yx*.09,1.)),.3),t2=tri(2.,.16,bn),t3=texture(tx,vec3(q*.23,3.));
         vec4 w=vec4(max(0.,1.-vW.x-vW.y-vW.z),vW.xyz),h=w+vec4(t0.a,t1.a,t2.a,t3.a)*.55*step(vec4(.01),w);float top=max(max(h.x,h.y),max(h.z,h.w))-.2;h=max(h-top,0.)*step(vec4(.01),w);h/=h.x+h.y+h.z+h.w;
         vec4 t=t0*h.x+t1*h.y+t2*h.z+t3*h.w;vec3 base=vColor*h.x+cP*h.y+cR*h.z+cS*h.w;
         float big=nn(q*.05)*.6+nn(q*.17)*.4;base=mix(base,vec3(dot(base,vec3(.3,.59,.11))),.12);base*=(.42+t.b*1.35)*(.84+big*.34);gR=dot(h,vec4(.93,.9,.74,mix(.86,.5,ice)));
-        float wet=(1.-hot)*(1.-smoothstep(.12,.62,wP.y+t.a*.16))*(1.-ice*.6);base*=1.-wet*.42;gR=mix(gR,.22,wet);
+        float wet=moist*(1.-hot)*(1.-smoothstep(.12,.62,wP.y+t.a*.16))*(1.-ice*.6);base*=1.-wet*.42;gR=mix(gR,.22,wet);
         gO=vW.w*(.62+.38*smoothstep(.1,.6,t.a));${cloud}base*=1.-cs*cl;diffuseColor.rgb=base;
         gN=normalize(bn+vec3(t.r-.5,0.,t.g-.5)*vec3(1.9)*(1.-wet*.6));`).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=hot*vec3(1.,.24,.03)*(1.-smoothstep(.05,.6,wP.y))*.38;totalEmissiveRadiance+=ice*step(.9975,hh(floor(wP.xz*26.)))*.5;'));
     };
