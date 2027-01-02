@@ -9547,48 +9547,6 @@ async function registerNewTeacher() {
     showToast(`Registered Teacher: ${user}`, "success");
 }
 
-// 2. LOGIN TEACHER (Updated to fix Split Screen)
-async function loginTeacher() {
-    const user = document.getElementById('teacher-username').value.trim();
-    const pass = document.getElementById('teacher-pass').value.trim();
-
-    if (!user || !pass) return showToast("Enter credentials", "error");
-
-    // --- 1. CHECK IF ADMIN ---
-    const ADMIN_HASH = "3691308f2a4c2f6983f2880d32e29c84e17067c9c043232c4cb72960e81726a4"; 
-    const inputHash = await sha256(pass);
-
-    if (user.toLowerCase() === "admin" && inputHash === ADMIN_HASH) {
-        // Show Admin Dashboard
-        document.getElementById('teacher-dashboard-screen').style.display = 'none'; // Hide teacher one
-        document.getElementById('admin-dashboard-screen').style.display = 'block';
-        document.getElementById('login-overlay').style.display = 'none';
-        document.getElementById('main-game-ui').style.display = 'none'; 
-        
-        loadAdminData(); // New function to load teacher list
-        return showToast("Welcome, Headmaster.", "success");
-    }
-
-    // --- 2. CHECK IF REGULAR TEACHER ---
-    const docRef = window.fbase.doc(window.db, "teachers", user);
-    const docSnap = await window.fbase.getDoc(docRef);
-
-    if (docSnap.exists() && inputHash === docSnap.data().passwordHash) {
-        // Existing Teacher Logic
-        currentLoggedTeacher = user;
-        document.getElementById('teacher-dashboard-screen').style.display = 'block';
-        document.getElementById('login-overlay').style.display = 'none';
-        document.getElementById('main-game-ui').style.display = 'none'; 
-        
-        document.getElementById('teacher-username').value = "";
-        document.getElementById('teacher-pass').value = "";
-        document.querySelector('#teacher-dashboard-screen h1').innerText = `👨‍🏫 Class: ${user}`;
-        loadStudentList(); 
-        showToast("Welcome back!", "success");
-    } else {
-        showToast("Invalid Credentials", "error");
-    }
-}
 // ===============================================
 // MIGRATION TOOL: CLAIM OLD STUDENTS
 // ===============================================
@@ -9781,6 +9739,17 @@ async function teacherEndRaid() {
 // ===============================================
 
 // 1. RE-ADD THE HASHING HELPER (Crucial for Admin Login)
+// The admin password is set on admin-password.html. Only a scrambled form is kept, in admin-key.json
+async function checkAdminPassword(pass) {
+    const r = await fetch('admin-key.json', { cache: 'no-store' }); if (!r.ok) throw new Error('The password could not be checked. Try again.');
+    const k = await r.json(); if (k.hash) return await slowHash(pass, k.salt, k.rounds) === k.hash;
+    return !!k.old && await sha256(pass) === k.old;
+}
+async function slowHash(pass, salt, rounds) {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: rounds }, key, 256);
+    return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
 async function sha256(message) {
     const msgBuffer = new TextEncoder().encode(message);
     const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
@@ -9790,7 +9759,6 @@ async function sha256(message) {
 
 // 2. REPLACEMENT LOGIN FUNCTION (With Debugging)
 // 2. LOGIN TEACHER (Bulletproof Version)
-// 2. LOGIN TEACHER (Fixed Hash for "1030")
 window.loginTeacher = async function() {
     console.log("🔑 Login button clicked...");
 
@@ -9808,18 +9776,12 @@ window.loginTeacher = async function() {
 
     if (!user || !pass) return showToast("Enter credentials", "error");
 
-    // --- ADMIN CONFIGURATION ---
-    // User: "admin"
-    // Password: "1030"
-    // This hash matches the one in your error logs exactly:
-    const ADMIN_HASH = "2f1987bf98c09d2f5d2a23a6ae29fa53b9aec8f07ed1330bd439122f5a1a2c2c"; 
     
     try {
         const inputHash = await sha256(pass);
-        console.log("Input Hash:", inputHash);
 
         // 1. ADMIN CHECK
-        if (userLower === "admin" && inputHash === ADMIN_HASH) {
+        if (userLower === "admin" && await checkAdminPassword(pass)) {
             console.log("✅ Admin Credentials Verified");
             
             // Switch to Admin Dashboard
