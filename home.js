@@ -49,9 +49,10 @@
     const pet = gameState.pets.find(p => p.id === gameState.currentPetId) || gameState.pets[0]; if (!pet) return; const pic = p => p.isHatched === false ? '<span class="egg">🥚</span>' : p.image ? `<img src="${esc(p.image)}" alt="">` : `<span class="egg">${esc(p.emoji || '🐾')}</span>`;
     const xp = Math.max(0, Math.min(100, (pet.xp || 0) / (pet.maxXp || 100) * 100)), hp = Math.max(0, Math.min(100, pet.hp / (pet.maxHP || 1) * 100));
     $('plate').innerHTML = `<button type="button" class="face" aria-label="Open Pet House">${pic(pet)}<b>${Number(pet.level) || 1}</b></button><div class="who"><strong>${esc(gameState.playerName)}</strong><small>Grade ${esc(gameState.grade || '-')}<i class="nrg"> · ⚡${Math.round(gameState.stamina || 0)}</i></small><div class="bar hp"><i style="width:${hp}%"></i></div><div class="bar xp"><i style="width:${xp}%"></i></div></div>`; $('plate').querySelector('.face').onclick = () => switchTab('hub');
-    $('walker').innerHTML = `<span class="say"></span>${pic(pet)}`; $('walker').querySelector('.say').textContent = talk(pet);
+    $('walker').innerHTML = `<span class="say"></span>${pic(pet)}`; $('walker').querySelector('.say').textContent = talk(pet); requestAnimationFrame(nudge);
     const team = (gameState.team || []).map(id => gameState.pets.find(p => p.id === id)).filter(Boolean).slice(0, 6); $('squad-bar').innerHTML = Array.from({ length: 6 }, (_, i) => { const p = team[i]; return p ? `<button type="button" class="mate ${p.hp <= 0 ? 'out' : ''} r-${esc(p.rarity)}" data-id="${esc(p.id)}" aria-label="${esc(p.name)}">${pic(p)}<b>${Number(p.level) || 1}</b></button>` : '<button type="button" class="mate empty" aria-label="Add a pet">+</button>'; }).join('');
     $('squad-bar').querySelectorAll('.mate').forEach(b => { b.onclick = () => { if (b.dataset.id) { const p = gameState.pets.find(x => String(x.id) === b.dataset.id); if (p) gameState.currentPetId = p.id; } switchTab('hub'); }; });
+    if (window.Care) Care.squad();
     const exam = $('active-exam-card'); document.querySelector('#spot-study .bang').hidden = !(gameState.assignedExam && exam && exam.style.display !== 'none');
     $('dock-quest').hidden = $('quest-notif-dot').style.display === 'none'; $('dock-mail').hidden = !(gameState.notifications && gameState.notifications.length);
   }
@@ -70,7 +71,8 @@
 
   const oldSwitch = window.switchTab;
   window.switchTab = function (t) { const r = oldSwitch.apply(this, arguments); document.body.dataset.screen = t; $('screen-title').textContent = TITLES[t] || ''; if (t === 'home') { $('adv-hud').style.display = $('journal-trigger').style.display = 'none'; refresh(); if (!view.dataset.set) { view.dataset.set = 1; center(); } } return r; };
-  function center() { const m = view.firstElementChild, s = $('spot-study'); view.scrollLeft = (s.offsetLeft + s.offsetWidth * 0.1) - view.clientWidth / 2; view.scrollTop = (m.offsetHeight - view.clientHeight) * 0.75; }
+  function nudge() { const w = $('walker').querySelector('.say'); if (!w) return; w.style.marginLeft = ''; const r = w.getBoundingClientRect(); if (r.left < 8 && r.right > 40) w.style.marginLeft = 8 - r.left + 'px'; }
+  function center() { const m = view.firstElementChild, s = $('spot-study'); view.scrollLeft = (s.offsetLeft + s.offsetWidth * 0.1) - view.clientWidth / 2; view.scrollTop = (m.offsetHeight - view.clientHeight) * 0.75; nudge(); }
   addEventListener('resize', () => { if (document.body.dataset.screen === 'home') center(); });
   window.goHome = () => { switchTab('home'); };
   const shown = id => { const e = $(id); return e && e.offsetParent !== null; };
