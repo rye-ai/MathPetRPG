@@ -1936,7 +1936,8 @@ body {
             <div style="font-size:50px; animation: subtleFloat 2s infinite;">📚</div>
             <div style="font-weight:bold; color:#5a67d8; margin-top:10px;">Loading Magic Lesson...</div>
         </div>
-        <iframe id="study-lesson-frame" style="width:100%; height:100%; border:none;" sandbox="allow-scripts allow-same-origin"></iframe>
+        <iframe id="study-lesson-frame" style="width:100%; height:100%; border:none;" sandbox="allow-scripts"></iframe>
+        <button type="button" id="lesson-next-btn" onclick="generateNextQuestion()">Next question</button>
     </div>
 
     <!-- 1. THE EXAM INTERFACE (Lockdown) -->
@@ -4360,15 +4361,12 @@ function claimQuestReward(id, amount) {
             const frame = document.getElementById('study-lesson-frame');
             
             // Set the source. When it loads, hide the overlay
-            frame.src = randomUrl;
-            frame.onload = () => {
-                document.getElementById('lesson-loader-overlay').style.display = 'none';
-            };
+            openLessonPage(frame, randomUrl);
         } else {
             // MODE: CLASSIC JSON
             document.getElementById('html-lesson-wrapper').style.display = 'none';
             document.getElementById('classic-quiz-ui').style.display = 'block';
-            document.getElementById('study-lesson-frame').src = ""; // Clear memory
+            document.getElementById('study-lesson-frame').removeAttribute('srcdoc'); // Clear memory
 
             let q;
             if (!hasQuestions) { 
@@ -4386,9 +4384,9 @@ function claimQuestReward(id, amount) {
             c.style.display = 'grid'; 
             c.innerHTML = ''; 
             
-            const options = q.options || MathEngine.generateDistractors(parseFloat(q.a));
+            const options = mixChoices(q.options || MathEngine.generateDistractors(parseFloat(q.a)));
             options.forEach(opt => { 
-                const b = document.createElement('div'); 
+                const b = document.createElement('button'); b.type = 'button'; 
                 b.className = 'mcq-btn'; 
                 b.innerText = opt; 
                 b.onclick = () => checkAnswer(opt); 
@@ -4421,7 +4419,7 @@ function claimQuestReward(id, amount) {
             <div style="font-weight:bold; color:#5a67d8; margin-bottom:10px;">🧠 FOCUSING...</div>
             <div style="font-size:32px; font-weight:bold; margin-bottom:20px;">${q.qVisualHTML && q.qVisualHTML !== q.q ? `<div style="font-size:22px;">${q.q}</div>${q.qVisualHTML}` : q.q}</div>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                ${focusOptions.map(opt => `<button class="mcq-btn" style="min-height:60px; font-size:22px;" onclick="resolveInBattleMath('${opt}', '${q.a}')">${opt}</button>`).join('')}
+                ${focusOptions.map(opt => `<button class="mcq-btn" style="min-height:60px; font-size:22px;" data-o="${escAttr(opt)}" data-a="${escAttr(q.a)}" onclick="resolveInBattleMath(this.dataset.o, this.dataset.a)">${escAttr(opt)}</button>`).join('')}
             </div>
             <button class="action-btn red" style="margin-top:15px; padding:5px; font-size:12px;" onclick="document.getElementById('tower-math-popup').style.display='none'">Cancel</button>
         </div>
@@ -5230,7 +5228,7 @@ function renderInventory(isEgg) {
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%;">
-                ${q.options.map(opt => `<button class="mcq-btn" style="min-height:50px; font-size:18px;" onclick="handleEvoAnswer('${opt}', '${q.a}')">${opt}</button>`).join('')}
+                ${q.options.map(opt => `<button class="mcq-btn" style="min-height:50px; font-size:18px;" data-o="${escAttr(opt)}" data-a="${escAttr(q.a)}" onclick="handleEvoAnswer(this.dataset.o, this.dataset.a)">${escAttr(opt)}</button>`).join('')}
             </div>
         `;
     }
@@ -6438,7 +6436,7 @@ if(qmMult > 1) showToast(`BONUS EVENT: ${qmMult}x Rewards!`, "success");
     function switchTab(t) {
         const studyFrame = document.getElementById('study-lesson-frame');
     if (t !== 'study' && studyFrame) {
-        studyFrame.src = ""; // Stops any background music/processes from the lesson
+        studyFrame.removeAttribute('srcdoc'); studyFrame.src = "about:blank"; // Stops any background music/processes from the lesson
     }
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); 
     document.querySelectorAll('.tab').forEach(b => b.classList.remove('active')); 
@@ -7678,7 +7676,7 @@ async function repairStudentWallet(username, mathCorrect) {
         
         d.innerHTML=''; 
         if(files.length > 0) {
-            files.filter(f => f.name.endsWith('.json')).forEach(f => {
+            files.filter(f => /\.(json|html)$/.test(f.name)).forEach(f => {
                 d.innerHTML += `<label style="display:block; margin:5px 0;"><input type="checkbox" value="${f.download_url}"> ${f.name}</label>`;
             });
         } else {
@@ -8608,13 +8606,13 @@ window.prepareRaidAttack = function(moveId) {
     let qData = null;
 
     try {
-        if (window.gameState && window.gameState.activeQuestionPool && window.gameState.activeQuestionPool.length > 0) {
-            const randIndex = Math.floor(Math.random() * window.gameState.activeQuestionPool.length);
-            const sourceQ = window.gameState.activeQuestionPool[randIndex];
+        if (gameState && gameState.activeQuestionPool && gameState.activeQuestionPool.length > 0) {
+            const randIndex = Math.floor(Math.random() * gameState.activeQuestionPool.length);
+            const sourceQ = gameState.activeQuestionPool[randIndex];
             
             if (sourceQ && typeof sourceQ === 'object') {
                 qData = {
-                    text: sourceQ.qVisualHTML || sourceQ.q || "Solve this problem:",
+                    text: (sourceQ.qVisualHTML && sourceQ.qVisualHTML !== sourceQ.q ? `<div>${sourceQ.q || ''}</div>${sourceQ.qVisualHTML}` : sourceQ.q) || "Solve this problem:",
                     a: sourceQ.a,
                     options: sourceQ.options
                 };
@@ -8627,7 +8625,7 @@ window.prepareRaidAttack = function(moveId) {
     // Fallback
     if (!qData) {
         if (typeof MathEngine !== 'undefined') {
-            qData = MathEngine.generate(window.gameState.grade || '1');
+            qData = MathEngine.generate(gameState.grade || '1');
         } else {
             qData = { text: "5 + 5 = ?", a: 10, options: [5, 10, 15, 20] };
         }
@@ -9185,9 +9183,9 @@ window.openRaidMathPopup = function(moveId) {
     
     // Check Assigned Topics
     try {
-        if (window.gameState && window.gameState.activeQuestionPool && window.gameState.activeQuestionPool.length > 0) {
-            const randIndex = Math.floor(Math.random() * window.gameState.activeQuestionPool.length);
-            const sourceQ = window.gameState.activeQuestionPool[randIndex];
+        if (gameState && gameState.activeQuestionPool && gameState.activeQuestionPool.length > 0) {
+            const randIndex = Math.floor(Math.random() * gameState.activeQuestionPool.length);
+            const sourceQ = gameState.activeQuestionPool[randIndex];
             if (sourceQ && typeof sourceQ === 'object') {
                 qData = {
                     text: (sourceQ.qVisualHTML ? `<div>${sourceQ.q || ''}</div>${sourceQ.qVisualHTML}` : sourceQ.q) || "Solve:",
@@ -9200,7 +9198,7 @@ window.openRaidMathPopup = function(moveId) {
 
     // Fallback to Grade Math
     if (!qData) {
-        qData = MathEngine.generate(window.gameState.grade || '1');
+        qData = MathEngine.generate(gameState.grade || '1');
     }
 
     const answer = qData.a;
@@ -10956,7 +10954,7 @@ function getPetEquipmentStats(pet) {
                 <div style="font-size:24px; font-weight:bold; margin-bottom:20px;">Question ${qCount+1}</div>
                 <div style="font-size:30px; margin-bottom:30px;">${q.text || q.q}</div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; width:100%; max-width:500px;">
-                    ${q.options.map(opt => `<button class="mcq-btn" onclick="checkEvoAnswer('${opt}', '${q.a}')">${opt}</button>`).join('')}
+                    ${q.options.map(opt => `<button class="mcq-btn" data-o="${escAttr(opt)}" data-a="${escAttr(q.a)}" onclick="checkEvoAnswer(this.dataset.o, this.dataset.a)">${escAttr(opt)}</button>`).join('')}
                 </div>
             `;
             qCount++;
@@ -11449,7 +11447,7 @@ function triggerBuildQuiz() {
     const qGrid = document.getElementById('build-quiz-options');
     
     // Ensure we handle text properly
-    qText.innerHTML = q.qVisualHTML || q.q || q.text;
+    qText.innerHTML = q.qVisualHTML && q.qVisualHTML !== q.q ? `<div>${q.q || ''}</div>${q.qVisualHTML}` : (q.q || q.text);
     qGrid.innerHTML = '';
 
     // 3. Generate Options
@@ -12431,7 +12429,7 @@ function towerStartFocus() {
             <div style="text-align:center; font-weight:bold; color:#d97706;">⚡ TOWER FOCUS ⚡</div>
             <div style="font-size:32px; text-align:center; margin:20px 0; font-weight:bold;">${q.qVisualHTML && q.qVisualHTML !== q.q ? `<div style="font-size:22px;">${q.q}</div>${q.qVisualHTML}` : q.q}</div>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                ${(q.options || MathEngine.generateDistractors(parseFloat(q.a))).map(opt => `<button class="mcq-btn" style="min-height:60px; font-size:22px;" onclick="towerResolveFocus('${opt}', '${q.a}')">${opt}</button>`).join('')}
+                ${(q.options || MathEngine.generateDistractors(parseFloat(q.a))).map(opt => `<button class="mcq-btn" style="min-height:60px; font-size:22px;" data-o="${escAttr(opt)}" data-a="${escAttr(q.a)}" onclick="towerResolveFocus(this.dataset.o, this.dataset.a)">${escAttr(opt)}</button>`).join('')}
             </div>
         </div>`;
 }
@@ -12973,6 +12971,9 @@ async function syncGradeLevelLibrary() {
 <script src="quests3d.js" defer></script>
 <script src="polish.js" defer></script>
 <script src="staff.js" defer></script>
+<script src="lesson-maker.js" defer></script>
+<script src="academy.js" defer></script>
+<script src="tabs-plus.js" defer></script>
 <script src="buildworld.js" defer></script>
 <script src="home-live.js" defer></script>
 </body>
