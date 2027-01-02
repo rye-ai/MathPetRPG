@@ -3128,7 +3128,7 @@ function compressState(state) {
     let compressed = {};
     for (let key in state) {
         // ARCHITECT FIX: Exclude Teacher-controlled fields from the student's personal bundle
-        if (['activeQuestionPool', 'battleState', 'currentQuestion', 'questBattleActive', 'pendingQuestRewardData', 'selectedTopics', 'assignedExam'].includes(key)) continue;
+        if (['activeQuestionPool', 'battleState', 'currentQuestion', 'questBattleActive', 'pendingQuestRewardData', 'selectedTopics', 'assignedExam', 'gradeMasterPool', 'activeLessonPool'].includes(key)) continue;
         
         const shortKey = SAVE_KEYS[key] || key;
         let value = state[key];
@@ -3439,7 +3439,7 @@ function saveGame(forceFirebase = false) {
     if (!gameState.playerName) return;
 
     // 1. Instant Local Backup
-    localStorage.setItem('math_rpg_' + gameState.playerName, JSON.stringify(gameState));
+    localStorage.setItem('math_rpg_' + gameState.playerName, JSON.stringify(gameState, (k, v) => k === 'gradeMasterPool' ? undefined : v)); // the question library is loaded fresh, so it is not saved
     
     // 2. Mark as Changed
     hasUnsavedChanges = true;
@@ -3722,6 +3722,7 @@ function repairSaveData() {
                     const res = await fetch(val); 
                     if (res.ok) { 
                         const q = await res.json(); 
+                        if (window.Skills) Skills.tag(q, val);
                         if (Array.isArray(q)) gameState.activeQuestionPool = gameState.activeQuestionPool.concat(q); 
                     } 
                 } catch (err) { console.warn("Failed to load JSON topic:", val); } 
@@ -4508,10 +4509,7 @@ function resolveInBattleMath(selected, correct) {
                 RelicEngine.updateUI();
             }
             if (gameState.teacherId) {
-                const bRef = window.fbase.doc(window.db, "class_stats", `beacon_${gameState.teacherId}`);
-                window.fbase.updateDoc(bRef, { totalEnergy: window.fbase.increment(1) }).catch(() => {
-                    window.fbase.setDoc(bRef, { totalEnergy: 1, teacherId: gameState.teacherId });
-                });
+                if (window.addClassEnergy) addClassEnergy(1); // sent together with the other class progress
             }
             
             // COMBO LOGIC
@@ -12851,6 +12849,7 @@ async function syncGradeLevelLibrary() {
                 const res = await fetch(file.download_url);
                 if (res.ok) {
                     const data = await res.json();
+                    if (window.Skills) Skills.tag(data, file.download_url);
                     if (Array.isArray(data)) {
                         gameState.gradeMasterPool = gameState.gradeMasterPool.concat(data);
                     }
@@ -12941,6 +12940,9 @@ async function syncGradeLevelLibrary() {
 <script src="care.js" defer></script>
 <script src="smart-lock.js" defer></script>
 <script src="tower-fight.js" defer></script>
+<script src="skills.js" defer></script>
+<script src="class-quest.js" defer></script>
+<script src="pet-love.js" defer></script>
 <script src="event-cave.js" defer></script>
 <script src="admin-hub.js" defer></script>
 <script src="buildworld.js" defer></script>
