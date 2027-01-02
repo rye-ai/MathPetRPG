@@ -1,410 +1,5462 @@
 {
-  "events": [
+ "events": [
+  {
+   "id": "first_steps",
+   "title": "The Lost Numbers",
+   "story": "The numbers of Sunny Meadow have blown away! Help the meadow pets bring them home.",
+   "picture": "KatieDro",
+   "steps": [
     {
-      "id": "first_steps",
-      "title": "The Lost Numbers",
-      "story": "The numbers of Sunny Meadow have blown away! Help the meadow pets bring them home.",
-      "picture": "KatieDro",
-      "steps": [
-        {
-          "land": "meadow",
-          "who": {
-            "name": "KatieDro",
-            "pet": "KatieDro"
-          },
-          "say": [
-            "Hello, explorer! A big wind blew our number stones away.",
-            "Can you find 5 of them in the grass?"
-          ],
-          "task": {
-            "type": "collect",
-            "count": 5,
-            "item": "🔢",
-            "name": "number stones"
-          },
-          "thanks": "You found them all! Now we need to put them in order."
-        },
-        {
-          "land": "meadow",
-          "who": {
-            "name": "KingBear",
-            "pet": "KingBear"
-          },
-          "say": [
-            "I can only count with my paws!",
-            "Will you solve 3 problems for me?"
-          ],
-          "task": {
-            "type": "solve",
-            "count": 3
-          },
-          "thanks": "Wow, you are quick! One last job."
-        },
-        {
-          "land": "meadow",
-          "who": {
-            "name": "Kaylight",
-            "pet": "Kaylight"
-          },
-          "say": [
-            "Wild pets are hiding our numbers.",
-            "Win 2 battles and they will give them back."
-          ],
-          "task": {
-            "type": "beat",
-            "count": 2
-          },
-          "thanks": "The meadow can count again. You are our hero!"
-        }
-      ],
-      "reward": {
-        "bp": 200,
-        "item": "health_potion",
-        "itemCount": 2
-      }
+     "land": "meadow",
+     "who": {
+      "name": "KatieDro",
+      "pet": "KatieDro"
+     },
+     "say": [
+      "Hello, explorer! A big wind blew our number stones away.",
+      "Can you find 5 of them in the grass?"
+     ],
+     "task": {
+      "type": "collect",
+      "count": 5,
+      "item": "🔢",
+      "name": "number stones"
+     },
+     "thanks": "You found them all! Now we need to put them in order."
     },
     {
-      "id": "grand_tour",
-      "title": "The Grand World Tour",
-      "story": "A bright star lantern broke into pieces! Visit all 10 new lands and light it again.",
-      "picture": "Parolboar",
-      "steps": [
-        {
-          "land": "candy",
-          "who": {
-            "name": "Kaylight",
-            "pet": "Kaylight"
-          },
-          "say": [
-            "Oh no! Our star lantern broke and its lights flew away.",
-            "Help me find 5 sweet lights in the candy grass!"
-          ],
-          "task": {
-            "type": "collect",
-            "count": 5,
-            "item": "🍬",
-            "name": "sweet lights"
-          },
-          "thanks": "Yum! One part of the star glows again."
-        },
-        {
-          "land": "reef",
-          "who": {
-            "name": "CaidICE",
-            "pet": "CaidICE"
-          },
-          "say": [
-            "Blub! Some lights sank to the sea floor.",
-            "Can you bring me 5 shining pearls?"
-          ],
-          "task": {
-            "type": "collect",
-            "count": 5,
-            "item": "🫧",
-            "name": "shining pearls"
-          },
-          "thanks": "They sparkle like stars! Next stop: the Moon!"
-        },
-        {
-          "land": "moon",
-          "who": {
-            "name": "Foxy",
-            "pet": "Foxy"
-          },
-          "say": [
-            "3, 2, 1... Our rocket has no power.",
-            "Solve 4 problems to launch it!"
-          ],
-          "task": {
-            "type": "solve",
-            "count": 4
-          },
-          "thanks": "Blast off! I can see a light in the desert."
-        },
-        {
-          "land": "desert",
-          "who": {
-            "name": "CaraBrown",
-            "pet": "CaraBrown"
-          },
-          "say": [
-            "It is hot here! The sand hid the next lights.",
-            "Please dig up 5 gold coins."
-          ],
-          "task": {
-            "type": "collect",
-            "count": 5,
-            "item": "🪙",
-            "name": "gold coins"
-          },
-          "thanks": "Shiny! The jungle is calling you."
-        },
-        {
-          "land": "jungle",
-          "who": {
-            "name": "Blackbear",
-            "pet": "Blackbear"
-          },
-          "say": [
-            "The old temple is guarded.",
-            "Win 2 battles to open the door!"
-          ],
-          "task": {
-            "type": "beat",
-            "count": 2
-          },
-          "thanks": "You did it! The door is open."
-        },
-        {
-          "land": "maple",
-          "who": {
-            "name": "KingBear",
-            "pet": "KingBear"
-          },
-          "say": [
-            "The wind blew my leaves everywhere.",
-            "Find 6 red leaves for the lantern."
-          ],
-          "task": {
-            "type": "collect",
-            "count": 6,
-            "item": "🍁",
-            "name": "red leaves"
-          },
-          "thanks": "Beautiful! They make a warm light."
-        },
-        {
-          "land": "blossom",
-          "who": {
-            "name": "Dave",
-            "pet": "Dave"
-          },
-          "say": [
-            "Welcome to the garden!",
-            "Solve 4 problems to make the trees bloom."
-          ],
-          "task": {
-            "type": "solve",
-            "count": 4
-          },
-          "thanks": "Look at all the pink flowers!"
-        },
-        {
-          "land": "swamp",
-          "who": {
-            "name": "Lily",
-            "pet": "Lily"
-          },
-          "say": [
-            "Shh... Wild pets took the next light.",
-            "Try to catch 1 wild pet, and it will show you the way."
-          ],
-          "task": {
-            "type": "catch",
-            "count": 1
-          },
-          "thanks": "Your new friend found it!"
-        },
-        {
-          "land": "pumpkin",
-          "who": {
-            "name": "Noahsaur",
-            "pet": "Noahsaur"
-          },
-          "say": [
-            "It is so dark here!",
-            "Find 6 candles to light the path."
-          ],
-          "task": {
-            "type": "collect",
-            "count": 6,
-            "item": "🕯️",
-            "name": "candles"
-          },
-          "thanks": "Now everyone can see. Only one light is left!"
-        },
-        {
-          "land": "cloud",
-          "who": {
-            "name": "Oxy",
-            "pet": "Oxy"
-          },
-          "say": [
-            "You came all the way up here!",
-            "Solve 5 problems and the star will shine again!"
-          ],
-          "task": {
-            "type": "solve",
-            "count": 5
-          },
-          "thanks": "The star lantern is alive! Parolboar wants to join you."
-        }
-      ],
-      "reward": {
-        "bp": 1000,
-        "pet": "Parolboar"
-      }
+     "land": "meadow",
+     "who": {
+      "name": "KingBear",
+      "pet": "KingBear"
+     },
+     "say": [
+      "I can only count with my paws!",
+      "Will you solve 3 problems for me?"
+     ],
+     "task": {
+      "type": "solve",
+      "count": 10
+     },
+     "thanks": "Wow, you are quick! One last job."
     },
     {
-      "id": "luxosaur_3d",
-      "title": "Luxosaur Chronicles",
-      "story": "Travel through time and across all six lands to find the ancient Dinosaur of Light!",
-      "picture": "Luxosaur",
-      "steps": [
-        {
-          "land": "meadow",
-          "who": {
-            "name": "Dr. Chronos",
-            "emoji": "👨‍🔬"
-          },
-          "say": [
-            "The time engine is cold!",
-            "Solve 3 problems to warm it up."
-          ],
-          "task": {
-            "type": "solve",
-            "count": 3
-          },
-          "thanks": "It is humming! Go to Whisper Forest. A rift has opened there."
-        },
-        {
-          "land": "forest",
-          "who": {
-            "name": "Rift Shadow",
-            "emoji": "🌑"
-          },
-          "say": [
-            "The rift is leaking shadow crystals.",
-            "Gather 5 of them before they spread!"
-          ],
-          "task": {
-            "type": "collect",
-            "count": 5,
-            "item": "🔮",
-            "name": "shadow crystals"
-          },
-          "thanks": "The rift is steady. Cold air is coming from Frost Peaks."
-        },
-        {
-          "land": "frost",
-          "who": {
-            "name": "Ice Mammoth",
-            "emoji": "🦣"
-          },
-          "say": [
-            "The path is frozen!",
-            "Solve 4 problems to melt the ice."
-          ],
-          "task": {
-            "type": "solve",
-            "count": 4
-          },
-          "thanks": "Drip, drip! The ice is gone. Follow the water to Coral Coast."
-        },
-        {
-          "land": "coast",
-          "who": {
-            "name": "Ancient Swamper",
-            "emoji": "🐊"
-          },
-          "say": [
-            "Dinosaur eggs washed up on my beach.",
-            "Find 6 eggs for me and I will let you pass."
-          ],
-          "task": {
-            "type": "collect",
-            "count": 6,
-            "item": "🥚",
-            "name": "dinosaur eggs"
-          },
-          "thanks": "All safe! One egg feels warm. Take it to Ember Crater."
-        },
-        {
-          "land": "ember",
-          "who": {
-            "name": "Magma Guardian",
-            "emoji": "🔥"
-          },
-          "say": [
-            "Only the strong may cross the crater.",
-            "Win 3 battles to show me."
-          ],
-          "task": {
-            "type": "beat",
-            "count": 3
-          },
-          "thanks": "You are strong and brave. The light is waiting in Starlight Ruins."
-        },
-        {
-          "land": "starlight",
-          "who": {
-            "name": "Ancient Guardian",
-            "emoji": "💀"
-          },
-          "say": [
-            "I have waited for ages...",
-            "Answer 5 questions and wake the Dinosaur of Light!"
-          ],
-          "task": {
-            "type": "solve",
-            "count": 5
-          },
-          "thanks": "The light returns! Luxosaur chooses you."
-        }
-      ],
-      "reward": {
-        "bp": 500,
-        "pet": "Luxosaur"
-      }
-    },
-    {
-      "id": "new_year_2027",
-      "title": "New Year Star Party",
-      "story": "The New Year stars fell from the sky! Catch them before the party ends.",
-      "picture": "Pilandoc",
-      "start": "2027-01-01",
-      "end": "2027-01-17",
-      "steps": [
-        {
-          "land": "starlight",
-          "who": {
-            "name": "Pilandoc",
-            "pet": "Pilandoc"
-          },
-          "say": [
-            "Happy New Year, explorer!",
-            "The party stars fell down. Please catch 8 of them."
-          ],
-          "task": {
-            "type": "collect",
-            "count": 8,
-            "item": "🌟",
-            "name": "party stars"
-          },
-          "thanks": "They still sparkle! Now help me count down to midnight."
-        },
-        {
-          "land": "starlight",
-          "who": {
-            "name": "Pilandoc",
-            "pet": "Pilandoc"
-          },
-          "say": [
-            "5, 4, 3, 2, 1...",
-            "Solve 5 problems to light the fireworks!"
-          ],
-          "task": {
-            "type": "solve",
-            "count": 5
-          },
-          "thanks": "BOOM! What a beautiful sky. Happy New Year!"
-        }
-      ],
-      "reward": {
-        "bp": 300,
-        "item": "stamina_potion",
-        "itemCount": 3
-      }
+     "land": "meadow",
+     "who": {
+      "name": "Kaylight",
+      "pet": "Kaylight"
+     },
+     "say": [
+      "Wild pets are hiding our numbers.",
+      "Win 2 battles and they will give them back."
+     ],
+     "task": {
+      "type": "beat",
+      "count": 2
+     },
+     "thanks": "The meadow can count again. You are our hero!"
     }
-  ]
+   ],
+   "reward": {
+    "bp": 200,
+    "item": "health_potion",
+    "itemCount": 2
+   }
+  },
+  {
+   "id": "grand_tour",
+   "title": "The Grand World Tour",
+   "story": "A bright star lantern broke into pieces! Visit all 10 new lands and light it again.",
+   "picture": "Parolboar",
+   "steps": [
+    {
+     "land": "candy",
+     "who": {
+      "name": "Kaylight",
+      "pet": "Kaylight"
+     },
+     "say": [
+      "Oh no! Our star lantern broke and its lights flew away.",
+      "Help me find 5 sweet lights in the candy grass!"
+     ],
+     "task": {
+      "type": "collect",
+      "count": 5,
+      "item": "🍬",
+      "name": "sweet lights"
+     },
+     "thanks": "Yum! One part of the star glows again."
+    },
+    {
+     "land": "reef",
+     "who": {
+      "name": "CaidICE",
+      "pet": "CaidICE"
+     },
+     "say": [
+      "Blub! Some lights sank to the sea floor.",
+      "Can you bring me 5 shining pearls?"
+     ],
+     "task": {
+      "type": "collect",
+      "count": 5,
+      "item": "🫧",
+      "name": "shining pearls"
+     },
+     "thanks": "They sparkle like stars! Next stop: the Moon!"
+    },
+    {
+     "land": "moon",
+     "who": {
+      "name": "Foxy",
+      "pet": "Foxy"
+     },
+     "say": [
+      "3, 2, 1... Our rocket has no power.",
+      "Solve 4 problems to launch it!"
+     ],
+     "task": {
+      "type": "solve",
+      "count": 10
+     },
+     "thanks": "Blast off! I can see a light in the desert."
+    },
+    {
+     "land": "desert",
+     "who": {
+      "name": "CaraBrown",
+      "pet": "CaraBrown"
+     },
+     "say": [
+      "It is hot here! The sand hid the next lights.",
+      "Please dig up 5 gold coins."
+     ],
+     "task": {
+      "type": "collect",
+      "count": 5,
+      "item": "🪙",
+      "name": "gold coins"
+     },
+     "thanks": "Shiny! The jungle is calling you."
+    },
+    {
+     "land": "jungle",
+     "who": {
+      "name": "Blackbear",
+      "pet": "Blackbear"
+     },
+     "say": [
+      "The old temple is guarded.",
+      "Win 2 battles to open the door!"
+     ],
+     "task": {
+      "type": "beat",
+      "count": 2
+     },
+     "thanks": "You did it! The door is open."
+    },
+    {
+     "land": "maple",
+     "who": {
+      "name": "KingBear",
+      "pet": "KingBear"
+     },
+     "say": [
+      "The wind blew my leaves everywhere.",
+      "Find 6 red leaves for the lantern."
+     ],
+     "task": {
+      "type": "collect",
+      "count": 6,
+      "item": "🍁",
+      "name": "red leaves"
+     },
+     "thanks": "Beautiful! They make a warm light."
+    },
+    {
+     "land": "blossom",
+     "who": {
+      "name": "Dave",
+      "pet": "Dave"
+     },
+     "say": [
+      "Welcome to the garden!",
+      "Solve 4 problems to make the trees bloom."
+     ],
+     "task": {
+      "type": "solve",
+      "count": 10
+     },
+     "thanks": "Look at all the pink flowers!"
+    },
+    {
+     "land": "swamp",
+     "who": {
+      "name": "Lily",
+      "pet": "Lily"
+     },
+     "say": [
+      "Shh... Wild pets took the next light.",
+      "Try to catch 1 wild pet, and it will show you the way."
+     ],
+     "task": {
+      "type": "catch",
+      "count": 1
+     },
+     "thanks": "Your new friend found it!"
+    },
+    {
+     "land": "pumpkin",
+     "who": {
+      "name": "Noahsaur",
+      "pet": "Noahsaur"
+     },
+     "say": [
+      "It is so dark here!",
+      "Find 6 candles to light the path."
+     ],
+     "task": {
+      "type": "collect",
+      "count": 6,
+      "item": "🕯️",
+      "name": "candles"
+     },
+     "thanks": "Now everyone can see. Only one light is left!"
+    },
+    {
+     "land": "cloud",
+     "who": {
+      "name": "Oxy",
+      "pet": "Oxy"
+     },
+     "say": [
+      "You came all the way up here!",
+      "Solve 5 problems and the star will shine again!"
+     ],
+     "task": {
+      "type": "solve",
+      "count": 10
+     },
+     "thanks": "The star lantern is alive! Parolboar wants to join you."
+    }
+   ],
+   "reward": {
+    "bp": 1000,
+    "pet": "Parolboar"
+   }
+  },
+  {
+   "id": "luxosaur_3d",
+   "title": "Luxosaur Chronicles",
+   "story": "Travel through time and across all six lands to find the ancient Dinosaur of Light!",
+   "picture": "Luxosaur",
+   "steps": [
+    {
+     "land": "meadow",
+     "who": {
+      "name": "Dr. Chronos",
+      "emoji": "👨‍🔬"
+     },
+     "say": [
+      "The time engine is cold!",
+      "Solve 3 problems to warm it up."
+     ],
+     "task": {
+      "type": "solve",
+      "count": 10
+     },
+     "thanks": "It is humming! Go to Whisper Forest. A rift has opened there."
+    },
+    {
+     "land": "forest",
+     "who": {
+      "name": "Rift Shadow",
+      "emoji": "🌑"
+     },
+     "say": [
+      "The rift is leaking shadow crystals.",
+      "Gather 5 of them before they spread!"
+     ],
+     "task": {
+      "type": "collect",
+      "count": 5,
+      "item": "🔮",
+      "name": "shadow crystals"
+     },
+     "thanks": "The rift is steady. Cold air is coming from Frost Peaks."
+    },
+    {
+     "land": "frost",
+     "who": {
+      "name": "Ice Mammoth",
+      "emoji": "🦣"
+     },
+     "say": [
+      "The path is frozen!",
+      "Solve 4 problems to melt the ice."
+     ],
+     "task": {
+      "type": "solve",
+      "count": 10
+     },
+     "thanks": "Drip, drip! The ice is gone. Follow the water to Coral Coast."
+    },
+    {
+     "land": "coast",
+     "who": {
+      "name": "Ancient Swamper",
+      "emoji": "🐊"
+     },
+     "say": [
+      "Dinosaur eggs washed up on my beach.",
+      "Find 6 eggs for me and I will let you pass."
+     ],
+     "task": {
+      "type": "collect",
+      "count": 6,
+      "item": "🥚",
+      "name": "dinosaur eggs"
+     },
+     "thanks": "All safe! One egg feels warm. Take it to Ember Crater."
+    },
+    {
+     "land": "ember",
+     "who": {
+      "name": "Magma Guardian",
+      "emoji": "🔥"
+     },
+     "say": [
+      "Only the strong may cross the crater.",
+      "Win 3 battles to show me."
+     ],
+     "task": {
+      "type": "beat",
+      "count": 3
+     },
+     "thanks": "You are strong and brave. The light is waiting in Starlight Ruins."
+    },
+    {
+     "land": "starlight",
+     "who": {
+      "name": "Ancient Guardian",
+      "emoji": "💀"
+     },
+     "say": [
+      "I have waited for ages...",
+      "Answer 5 questions and wake the Dinosaur of Light!"
+     ],
+     "task": {
+      "type": "solve",
+      "count": 10
+     },
+     "thanks": "The light returns! Luxosaur chooses you."
+    }
+   ],
+   "reward": {
+    "bp": 500,
+    "pet": "Luxosaur"
+   }
+  },
+  {
+   "id": "new_year_2027",
+   "title": "New Year Star Party",
+   "story": "The New Year stars fell from the sky! Help Pilandoc catch them all before the party ends.",
+   "picture": "Pilandoc",
+   "start": "2027-01-01",
+   "end": "2027-01-17",
+   "glyphs": [
+    "🌟",
+    "🎉",
+    "🎆"
+   ],
+   "mood": "night",
+   "after": "partynight",
+   "decor": [
+    "stars",
+    "lanterns"
+   ],
+   "chapters": [
+    {
+     "title": "The stars fell down",
+     "mood": "mist",
+     "scene": [
+      "It was almost midnight. Everyone looked up and waited for the New Year.",
+      "Then... swoosh! A gray fog blew by, and all the stars fell down.",
+      "\"Oh no!\" said Pilandoc. \"We can't start a new year without stars!\""
+     ],
+     "fact": "January 1 is New Year's Day. It is the first day of the calendar year.",
+     "end": "Tomorrow, we light the party lanterns."
+    },
+    {
+     "title": "The dark lanterns",
+     "mood": "night",
+     "scene": [
+      "The party is at the old ruins. But it is very dark there.",
+      "Every lantern went out.",
+      "\"I will hold the match,\" said Pilandoc. \"You do the thinking!\""
+     ],
+     "fact": "There are 12 months and 365 days in most years.",
+     "end": "Tomorrow, our guests arrive."
+    },
+    {
+     "title": "Guests from everywhere",
+     "mood": "sunset",
+     "scene": [
+      "Knock, knock! The guests are here, and they came from far away.",
+      "Each one has a different way to welcome the New Year.",
+      "But they all want the same thing: good friends and a good start."
+     ],
+     "fact": "People all over the world welcome the New Year, but not at the same time.",
+     "end": "Tomorrow, we make promises for the New Year."
+    },
+    {
+     "title": "My New Year goal",
+     "mood": "dawn",
+     "scene": [
+      "Pilandoc has a box. It says: GOALS.",
+      "\"A goal is something you want to get better at,\" he said.",
+      "\"I want to jump higher. What do YOU want to learn this year?\""
+     ],
+     "fact": "A goal is easier to reach when you take one small step every day.",
+     "end": "Tomorrow is the big countdown!"
+    },
+    {
+     "title": "The big countdown",
+     "mood": "partynight",
+     "scene": [
+      "All the stars are back. All the friends are here.",
+      "The sky is holding its breath.",
+      "\"Ready?\" said Pilandoc. \"Help me count down to the New Year!\""
+     ],
+     "fact": "Keep your goal in a place where you can see it every day."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "starlight",
+     "who": {
+      "name": "Pilandoc",
+      "pet": "Pilandoc",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Happy New Year, explorer!",
+      "The party stars fell down. Please catch 6 of them."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🌟",
+      "one": "party star",
+      "name": "party stars"
+     },
+     "thanks": "They still sparkle!"
+    },
+    {
+     "c": 1,
+     "land": "starlight",
+     "who": {
+      "name": "Pilandoc",
+      "pet": "Pilandoc",
+      "emoji": "🦌"
+     },
+     "say": [
+      "We need 3 tall ladders to put the stars back."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🪜",
+      "label": "Star ladder",
+      "name": "star ladders",
+      "verb": "Fix"
+     },
+     "thanks": "Up, up, up they go!"
+    },
+    {
+     "c": 2,
+     "land": "starlight",
+     "who": {
+      "name": "Pilandoc",
+      "pet": "Pilandoc",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Please light 4 lanterns."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🏮",
+      "label": "Lantern",
+      "name": "lanterns",
+      "verb": "Light"
+     },
+     "thanks": "Now we can see the dance floor!"
+    },
+    {
+     "c": 2,
+     "land": "starlight",
+     "who": {
+      "name": "Pilandoc",
+      "pet": "Pilandoc",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Find 5 party poppers in the grass."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🎉",
+      "one": "popper",
+      "name": "party poppers"
+     },
+     "thanks": "POP! Oops. That one was ready."
+    },
+    {
+     "c": 3,
+     "land": "starlight",
+     "who": {
+      "name": "Pilandoc",
+      "pet": "Pilandoc",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Please welcome our three guests."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Kiko",
+        "emoji": "🐒",
+        "say": "In my home, we eat round fruit for good luck! Help me count them.",
+        "thanks": "Good luck to you!"
+       },
+       {
+        "name": "Bella",
+        "emoji": "🐻",
+        "say": "We ring a bell to say hello to the New Year. How many times?",
+        "thanks": "Ding, dong! Perfect."
+       },
+       {
+        "name": "Nilo",
+        "emoji": "🐢",
+        "say": "I am slow, so I left home last year! What time is it now?",
+        "thanks": "I am right on time!"
+       }
+      ]
+     },
+     "thanks": "What a wonderful party."
+    },
+    {
+     "c": 3,
+     "land": "starlight",
+     "who": {
+      "name": "Pilandoc",
+      "pet": "Pilandoc",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Kiko dropped his fruit. Please find 4 bunches."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🍇",
+      "one": "bunch of fruit",
+      "name": "bunches of fruit"
+     },
+     "thanks": "Round and lucky!"
+    },
+    {
+     "c": 4,
+     "land": "starlight",
+     "who": {
+      "name": "Pilandoc",
+      "pet": "Pilandoc",
+      "emoji": "🦌"
+     },
+     "say": [
+      "We need 6 pencils to write our goals."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "✏️",
+      "one": "pencil",
+      "name": "pencils"
+     },
+     "thanks": "Now write one small step, too."
+    },
+    {
+     "c": 4,
+     "land": "starlight",
+     "who": {
+      "name": "Pilandoc",
+      "pet": "Pilandoc",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Open the 3 goal boxes with your brain."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "📦",
+      "label": "Goal box",
+      "name": "goal boxes",
+      "verb": "Open"
+     },
+     "thanks": "So many great goals!"
+    },
+    {
+     "c": 5,
+     "land": "starlight",
+     "who": {
+      "name": "Pilandoc",
+      "pet": "Pilandoc",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Find the last 4 sky rockets."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🎆",
+      "one": "rocket",
+      "name": "sky rockets"
+     },
+     "thanks": "Stand back! Here we go."
+    },
+    {
+     "c": 5,
+     "land": "starlight",
+     "who": {
+      "name": "Pilandoc",
+      "pet": "Pilandoc",
+      "emoji": "🦌"
+     },
+     "say": [
+      "5, 4, 3, 2, 1...",
+      "Show me everything you know to light the sky!"
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "BOOM! What a beautiful sky. Happy New Year!"
+    }
+   ],
+   "reward": {
+    "bp": 500,
+    "item": "stamina_potion",
+    "itemCount": 3
+   }
+  },
+  {
+   "id": "dream_road_2027",
+   "on": false,
+   "title": "The Dream Road",
+   "story": "The lamps of Freedom Town went dark. Light the road again and learn about Dr. Martin Luther King Jr.",
+   "picture": "Lumadove",
+   "start": "2027-01-11",
+   "end": "2027-01-22",
+   "glyphs": [
+    "🕊️",
+    "✨",
+    "💙"
+   ],
+   "mood": "dawn",
+   "after": "partynight",
+   "decor": [
+    "stars",
+    "signs"
+   ],
+   "chapters": [
+    {
+     "title": "The gray town",
+     "mood": "mist",
+     "scene": [
+      "A gray fog called the Blank rolled into Freedom Town.",
+      "It washed the colors away. The neighbors stopped talking to each other.",
+      "A little dove flew down with a tiny lantern. \"Please help me light the Dream Road,\" she said."
+     ],
+     "fact": "Martin Luther King Jr. Day is a holiday about fairness, peace and helping others.",
+     "end": "Tomorrow, a boy from Atlanta will show us the way."
+    },
+    {
+     "title": "A boy in Atlanta",
+     "mood": "dawn",
+     "scene": [
+      "The first lamp showed a picture of a boy.",
+      "His name was Martin. He lived in Atlanta, Georgia.",
+      "He grew up to be a great leader. But first, he was a kid, just like you."
+     ],
+     "fact": "Martin Luther King Jr. was born in Atlanta, Georgia, on January 15, 1929.",
+     "end": "Tomorrow, we will learn about rules that were not fair."
+    },
+    {
+     "title": "Unfair rules",
+     "mood": "mist",
+     "scene": [
+      "The fog got thicker in the next street.",
+      "Long ago, some places had rules that kept Black people and white people apart.",
+      "Kids could not go to the same schools or drink from the same water fountains. That was not fair."
+     ],
+     "fact": "Some laws in our country kept Black people and white people apart. Dr. King worked to change those laws.",
+     "end": "Tomorrow, we will take a very long walk."
+    },
+    {
+     "title": "The long walk",
+     "mood": "dawn",
+     "scene": [
+      "In Montgomery, Alabama, Black people had to give up their seats on the bus.",
+      "So they stopped riding the buses. They walked to work and to school.",
+      "They walked in the sun and in the rain, for 381 days. And the rule changed!"
+     ],
+     "fact": "In the Montgomery Bus Boycott, people stopped riding the buses for 381 days until the unfair rule changed.",
+     "end": "Tomorrow, two neighbors need a peaceful helper."
+    },
+    {
+     "title": "Words, not fists",
+     "mood": "day",
+     "scene": [
+      "Two neighbors were shouting in the town square.",
+      "Dr. King taught that we can fight for what is right without hurting anyone.",
+      "\"Strong words and kind hearts can win,\" said Lumadove."
+     ],
+     "fact": "Dr. King believed in peaceful ways to fix what is unfair.",
+     "end": "Tomorrow, a very big crowd is coming to town."
+    },
+    {
+     "title": "The big march",
+     "mood": "sunset",
+     "scene": [
+      "In 1963, more and more people wanted fair laws.",
+      "A huge crowd came to Washington, the capital of our country. They marched together in peace.",
+      "Dr. King stood up and told everyone about his dream: a country where all people are treated fairly."
+     ],
+     "fact": "In 1963, Dr. King helped lead the March on Washington and told the crowd about his dream.",
+     "end": "Tomorrow, the whole world says thank you."
+    },
+    {
+     "title": "A prize for peace",
+     "mood": "night",
+     "scene": [
+      "News came from far away, across the sea.",
+      "The world had seen how Dr. King worked for peace.",
+      "He won one of the biggest prizes in the world."
+     ],
+     "fact": "Dr. King won the Nobel Peace Prize in 1964. He was 35 years old.",
+     "end": "Tomorrow is the last chapter. What is YOUR dream?"
+    },
+    {
+     "title": "Your dream",
+     "mood": "partynight",
+     "scene": [
+      "Only one lamp is still dark. It is the biggest lamp of all.",
+      "\"This one does not need a spark,\" said Lumadove. \"It needs a dream.\"",
+      "Think of one kind thing you can do for someone. That is how you light it."
+     ],
+     "fact": "You can make the world fairer, too. Start with one kind act today."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "Hello! I am Lumadove.",
+      "My lantern is almost out. Please find 5 sparks of light."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "✨",
+      "one": "spark",
+      "name": "sparks of light"
+     },
+     "thanks": "My lantern is warm again! Look, I can see the first lamp."
+    },
+    {
+     "c": 1,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "The lamps are cold and dark.",
+      "Solve the problems at each lamp to light it."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🏮",
+      "label": "Lamp",
+      "name": "lamps",
+      "verb": "Light"
+     },
+     "thanks": "Three lamps are shining! The road is waking up."
+    },
+    {
+     "c": 2,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "The Blank threw the library books all over town.",
+      "Please bring back 5 books."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "📘",
+      "one": "book",
+      "name": "books"
+     },
+     "thanks": "Thank you! Books help us remember true stories."
+    },
+    {
+     "c": 2,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "Three neighbors need help at the library.",
+      "Visit each one."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Ms. Page",
+        "emoji": "👩‍🏫",
+        "say": "I cannot open my library until my numbers are right. Can you help me?",
+        "thanks": "The library is open again!"
+       },
+       {
+        "name": "Grandpa Joe",
+        "emoji": "👴🏾",
+        "say": "I want to read to the kids, but I lost my place. Will you help me count the pages?",
+        "thanks": "Now I can read to them. Thank you, friend!"
+       },
+       {
+        "name": "Little Ana",
+        "emoji": "👧🏽",
+        "say": "I want to read about Martin too! Can we solve these together?",
+        "thanks": "We did it together!"
+       }
+      ]
+     },
+     "thanks": "The library is full of happy readers."
+    },
+    {
+     "c": 3,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "The neighbors feel sad.",
+      "Listen to each one and help."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Maya",
+        "emoji": "👧🏿",
+        "say": "My friend and I were told to sit apart. That makes me sad.",
+        "thanks": "Now we can sit together. Thank you!"
+       },
+       {
+        "name": "Sam",
+        "emoji": "👦🏼",
+        "say": "I miss playing with Maya. Can you help us fix this?",
+        "thanks": "Hooray! Come on, Maya!"
+       },
+       {
+        "name": "Mr. Cole",
+        "emoji": "👨🏾",
+        "say": "A fair rule is good for everyone. Let us check that these are equal.",
+        "thanks": "Equal means the same for all. Well done."
+       }
+      ]
+     },
+     "thanks": "You listened, and you helped. That is how change begins."
+    },
+    {
+     "c": 3,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "Let us put up 3 new signs that say: Everyone is welcome."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "⚖️",
+      "label": "Fair sign",
+      "name": "fair signs",
+      "verb": "Put up"
+     },
+     "thanks": "Now every door in town is open to everyone."
+    },
+    {
+     "c": 4,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "We will walk the long road together.",
+      "Solve the problems at each stop. Keep going, even if you feel tired!"
+     ],
+     "task": {
+      "type": "trail",
+      "count": 5,
+      "per": 2,
+      "item": "👟",
+      "label": "Stop",
+      "name": "stops on the long walk",
+      "verb": "Reach"
+     },
+     "thanks": "You did not give up. They did not give up, too."
+    },
+    {
+     "c": 5,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "Two neighbors are angry.",
+      "Help each one think, and then they can talk."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 3,
+      "who": [
+       {
+        "name": "Rosa the baker",
+        "emoji": "👩🏽‍🍳",
+        "say": "He took my spot for the bread cart! Help me think it through.",
+        "thanks": "You are right. I should ask him first."
+       },
+       {
+        "name": "Ben the gardener",
+        "emoji": "👨🏻‍🌾",
+        "say": "She never asked me! Can you help me find a fair way?",
+        "thanks": "We can share the square. Half for bread, half for flowers!"
+       }
+      ]
+     },
+     "thanks": "They shook hands! No one got hurt, and the problem is gone."
+    },
+    {
+     "c": 5,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "Let us put peace flowers in the square.",
+      "Please find 5."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🌼",
+      "one": "flower",
+      "name": "peace flowers"
+     },
+     "thanks": "The square smells like spring."
+    },
+    {
+     "c": 6,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "The marchers need their signs.",
+      "Please find 6 of them."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🪧",
+      "one": "sign",
+      "name": "march signs"
+     },
+     "thanks": "Now everyone can see our message."
+    },
+    {
+     "c": 6,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "Call three groups to the march."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "The teachers",
+        "emoji": "👩🏿‍🏫",
+        "say": "We came by bus! How many of us are here?",
+        "thanks": "We are ready to march!"
+       },
+       {
+        "name": "The singers",
+        "emoji": "👨🏾‍🎤",
+        "say": "Our song needs the right beat. Can you count it with us?",
+        "thanks": "Listen! The whole street is singing."
+       },
+       {
+        "name": "The families",
+        "emoji": "👨‍👩‍👧",
+        "say": "We walked a long way. Where do we stand?",
+        "thanks": "We will stand side by side."
+       }
+      ]
+     },
+     "thanks": "What a crowd! Everyone is walking together."
+    },
+    {
+     "c": 7,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "There are 4 dark stars on the hill.",
+      "Light them for everyone who works for peace."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🏅",
+      "label": "Star",
+      "name": "stars on the hill",
+      "verb": "Light"
+     },
+     "thanks": "The hill is glowing!"
+    },
+    {
+     "c": 7,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "My paper doves flew away!",
+      "Please bring back 4."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🕊️",
+      "one": "dove",
+      "name": "paper doves"
+     },
+     "thanks": "Each dove carries a wish for peace."
+    },
+    {
+     "c": 8,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "First, let us gather 4 kind hearts."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "💙",
+      "one": "heart",
+      "name": "kind hearts"
+     },
+     "thanks": "Now we are ready for the last lamp."
+    },
+    {
+     "c": 8,
+     "land": "town",
+     "who": {
+      "name": "Lumadove",
+      "pet": "Lumadove",
+      "emoji": "🕊️"
+     },
+     "say": [
+      "This is the Dream Challenge.",
+      "Fill the Smart Score to the top. A right answer gives 5. A wrong answer takes 2, so take your time!"
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "The biggest lamp is shining! The color is back, and so are the smiles. Now go and do your kind thing!"
+    }
+   ],
+   "reward": {
+    "bp": 500,
+    "pet": "Lumadove"
+   }
+  },
+  {
+   "id": "valentines_2027",
+   "on": false,
+   "title": "The Lost Valentines",
+   "story": "The wind blew away every valentine in Candy Kingdom. Help Posty bring them all home!",
+   "picture": "Posty",
+   "start": "2027-02-01",
+   "end": "2027-02-14",
+   "glyphs": [
+    "💌",
+    "💗",
+    "🍬"
+   ],
+   "mood": "spring",
+   "after": "party",
+   "decor": [
+    "hearts",
+    "mail"
+   ],
+   "chapters": [
+    {
+     "title": "Empty mailboxes",
+     "mood": "mist",
+     "scene": [
+      "Posty the mail pony had one valentine for every pet in Candy Kingdom.",
+      "Then the Blank blew in. WHOOSH! Every card flew away.",
+      "Now the mailboxes are empty, and the pets think nobody likes them."
+     ],
+     "fact": "A kind note can make someone happy all day.",
+     "end": "Tomorrow, we look for the map to the mail road."
+    },
+    {
+     "title": "The torn map",
+     "mood": "sunset",
+     "scene": [
+      "Posty always used an old map to find each house.",
+      "The Blank tore it to bits!",
+      "\"Without it, I will get lost,\" Posty cried."
+     ],
+     "fact": "Maps use pictures and lines to show us where things are.",
+     "end": "Tomorrow, we go into the lollipop woods."
+    },
+    {
+     "title": "Lollipop woods",
+     "mood": "day",
+     "scene": [
+      "The first cards are stuck high up in the lollipop woods!",
+      "Some wild pets made a nest with them.",
+      "They do not know that the cards belong to someone."
+     ],
+     "fact": "Ask before you take something. It may be special to someone else.",
+     "end": "Tomorrow, we meet someone very, very shy."
+    },
+    {
+     "title": "The shy cupcake",
+     "mood": "spring",
+     "scene": [
+      "Behind a big cookie, someone was hiding.",
+      "It was Cupcake. She held a card behind her back.",
+      "\"I want to say you are my friend,\" she whispered. \"But I am too shy.\""
+     ],
+     "fact": "Being brave can be as small as saying \"I like being your friend.\"",
+     "end": "Tomorrow, we need to cross a chocolate river!"
+    },
+    {
+     "title": "The chocolate river",
+     "mood": "sunset",
+     "scene": [
+      "The next houses are across the chocolate river.",
+      "But the cookie bridge is broken!",
+      "Plank by plank, we can build it again."
+     ],
+     "fact": "Big jobs are easier when you do one small part at a time.",
+     "end": "Tomorrow, we find a card with no name on it."
+    },
+    {
+     "title": "The card with no name",
+     "mood": "mist",
+     "scene": [
+      "One card says: \"You are the best friend ever.\"",
+      "But there is no name on it! Who wrote it?",
+      "We have a mystery, detective."
+     ],
+     "fact": "Sign your name on your work, so people know it is from you.",
+     "end": "Tomorrow, we find out that one pet got no card at all."
+    },
+    {
+     "title": "The forgotten pet",
+     "mood": "night",
+     "scene": [
+      "At the very end of the road is a tiny house.",
+      "Little Crumb lives there, all alone.",
+      "Posty looked in the bag. There is no card for Crumb. Not even one."
+     ],
+     "fact": "Look for the person who is left out, and invite them in.",
+     "end": "Tomorrow is the friendship party. Everyone is invited!"
+    },
+    {
+     "title": "The friendship party",
+     "mood": "party",
+     "scene": [
+      "Music! Candy! Balloons! All the pets are here.",
+      "Posty's bag is full, and there is one last job to do.",
+      "Every card must go to the right friend."
+     ],
+     "fact": "A friend is someone who helps, shares, listens and includes others."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "Oh no, oh no! I am Posty, and I lost the mail!",
+      "Please tell my friends that we will find it."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Gumdrop",
+        "emoji": "🐻",
+        "say": "My mailbox is empty. Did my friends forget me?",
+        "thanks": "You came to see me! I feel better."
+       },
+       {
+        "name": "Lolli",
+        "emoji": "🐰",
+        "say": "I looked ten times. No card for me.",
+        "thanks": "Maybe my card is just lost!"
+       },
+       {
+        "name": "Fizz",
+        "emoji": "🐸",
+        "say": "I made a card for Lolli, but it is gone!",
+        "thanks": "Find it, please! It has a frog on it."
+       }
+      ]
+     },
+     "thanks": "They know we did not forget them. Now we can start."
+    },
+    {
+     "c": 1,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "The little red flags fell off the mailboxes.",
+      "Please find 5."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "📫",
+      "one": "flag",
+      "name": "mailbox flags"
+     },
+     "thanks": "Now each mailbox is ready for its card."
+    },
+    {
+     "c": 2,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "My map is in 6 pieces. Will you find them?"
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🧩",
+      "one": "piece",
+      "name": "map pieces"
+     },
+     "thanks": "It fits together like a puzzle!"
+    },
+    {
+     "c": 2,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "Three road signs fell over. Please fix them so nobody gets lost."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "📍",
+      "label": "Sign",
+      "name": "road signs",
+      "verb": "Fix"
+     },
+     "thanks": "The mail road is easy to follow again."
+    },
+    {
+     "c": 3,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "The wild pets want to play before they give the cards back.",
+      "Win 2 friendly battles!"
+     ],
+     "task": {
+      "type": "beat",
+      "count": 2
+     },
+     "thanks": "They had so much fun. They gave us the cards!"
+    },
+    {
+     "c": 3,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "More cards fell on the ground. Please find 6."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "💌",
+      "one": "valentine",
+      "name": "valentines"
+     },
+     "thanks": "Our first bundle is safe!"
+    },
+    {
+     "c": 4,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "Cupcake needs a brave friend like you."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Cupcake",
+        "emoji": "🧁",
+        "say": "I get nervous. Can we practice with a few problems first?",
+        "thanks": "That was not so scary!"
+       },
+       {
+        "name": "Cookie",
+        "emoji": "🍪",
+        "say": "Is Cupcake mad at me? She never says hello.",
+        "thanks": "Oh, she is only shy? I will say hello first!"
+       },
+       {
+        "name": "Cupcake again",
+        "emoji": "🧁",
+        "say": "Okay. I am ready. Stay with me, please!",
+        "thanks": "I said it! Cookie gave me a hug!"
+       }
+      ]
+     },
+     "thanks": "You helped someone be brave. That is a real gift."
+    },
+    {
+     "c": 4,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "Cupcake wants to put a ribbon on each card. Please find 5."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🎀",
+      "one": "ribbon",
+      "name": "ribbons"
+     },
+     "thanks": "So pretty!"
+    },
+    {
+     "c": 5,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "We need 4 strong chocolate planks."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🍫",
+      "one": "plank",
+      "name": "chocolate planks"
+     },
+     "thanks": "Yum. I mean, very strong!"
+    },
+    {
+     "c": 5,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "Put the 4 parts of the bridge in place."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🌉",
+      "label": "Bridge part",
+      "name": "bridge parts",
+      "verb": "Build"
+     },
+     "thanks": "The bridge holds! Clip, clop, across we go."
+    },
+    {
+     "c": 6,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "Look for 5 clues near the houses."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🔍",
+      "one": "clue",
+      "name": "clues"
+     },
+     "thanks": "Green paint, a fly sticker, and wet feet. Hmm!"
+    },
+    {
+     "c": 6,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "Ask our three friends about the clues."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Gumdrop",
+        "emoji": "🐻",
+        "say": "I like red paint, not green. Check my numbers!",
+        "thanks": "See? It was not me."
+       },
+       {
+        "name": "Lolli",
+        "emoji": "🐰",
+        "say": "My feet are dry and fluffy. Check my numbers, too!",
+        "thanks": "It was not me. Keep looking!"
+       },
+       {
+        "name": "Fizz",
+        "emoji": "🐸",
+        "say": "Ribbit! You got me. I forgot to sign it! Help me finish?",
+        "thanks": "Now it says: Love, Fizz."
+       }
+      ]
+     },
+     "thanks": "Mystery solved! It was Fizz all along."
+    },
+    {
+     "c": 7,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "No card? Then we will make one! Please find 5 crayons."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🖍️",
+      "one": "crayon",
+      "name": "crayons"
+     },
+     "thanks": "Now we have every color."
+    },
+    {
+     "c": 7,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "Ask our friends to help. Then take the card to Crumb."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Gumdrop",
+        "emoji": "🐻",
+        "say": "I will draw a big heart for Crumb. Help me make both sides equal!",
+        "thanks": "Both sides match!"
+       },
+       {
+        "name": "Cupcake",
+        "emoji": "🧁",
+        "say": "I will write: You are my friend. I am not shy now!",
+        "thanks": "Done! It looks so sweet."
+       },
+       {
+        "name": "Crumb",
+        "emoji": "🐹",
+        "say": "For me? Really? I never got a card before. Let us read it together!",
+        "thanks": "This is the best day ever!"
+       }
+      ]
+     },
+     "thanks": "Look at Crumb smile! That card was the most important one."
+    },
+    {
+     "c": 8,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "Put the cards in the last 4 mailboxes."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 1,
+      "item": "📬",
+      "label": "Mailbox",
+      "name": "mailboxes",
+      "verb": "Fill"
+     },
+     "thanks": "Every mailbox is full!"
+    },
+    {
+     "c": 8,
+     "land": "candy",
+     "who": {
+      "name": "Posty",
+      "pet": "Posty",
+      "emoji": "🐴"
+     },
+     "say": [
+      "Now for the Friendship Challenge!",
+      "Fill the Smart Score to the top. Right gives 5, and wrong takes 2. You can do it!"
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "You did it! Every pet got a valentine, and Crumb is dancing with everyone."
+    }
+   ],
+   "reward": {
+    "bp": 500,
+    "pet": "Posty"
+   }
+  },
+  {
+   "id": "abes_library_2027",
+   "on": false,
+   "title": "Honest Abe's Library",
+   "story": "Every book in the library went blank. Follow the story of Abraham Lincoln to fill the pages again.",
+   "picture": "Logley",
+   "start": "2027-02-15",
+   "end": "2027-02-26",
+   "glyphs": [
+    "📖",
+    "🎩",
+    "🕯️"
+   ],
+   "mood": "dawn",
+   "after": "party",
+   "decor": [
+    "books",
+    "candles"
+   ],
+   "chapters": [
+    {
+     "title": "The blank books",
+     "mood": "mist",
+     "scene": [
+      "Shh! Something is wrong in Storybook Land.",
+      "Every book is open, but the words are gone. The Blank washed them off!",
+      "A beaver in a tall hat looked up. \"I know a boy who would walk a long way for a good book,\" he said."
+     ],
+     "fact": "Presidents' Day is a day to remember the leaders of our country.",
+     "end": "Tomorrow, we build a tiny log cabin."
+    },
+    {
+     "title": "The log cabin",
+     "mood": "dawn",
+     "scene": [
+      "The page shows a tiny house made of logs.",
+      "Abraham Lincoln was born there, in Kentucky.",
+      "His family had very little. But Abe had big dreams."
+     ],
+     "fact": "Abraham Lincoln was born in a log cabin in Kentucky on February 12, 1809.",
+     "end": "Tomorrow, we read by candlelight."
+    },
+    {
+     "title": "Reading by candlelight",
+     "mood": "night",
+     "scene": [
+      "Young Abe worked on the farm all day.",
+      "He went to school for only about one year in all!",
+      "So he borrowed books and taught himself, at night, by the light of a candle."
+     ],
+     "fact": "Lincoln went to school for only about one year in all. He learned by reading books that he borrowed.",
+     "end": "Tomorrow, we work hard with an ax and a fence."
+    },
+    {
+     "title": "The rail splitter",
+     "mood": "day",
+     "scene": [
+      "Abe grew very tall and very strong.",
+      "He split logs to make long fences. People called him the Rail Splitter.",
+      "Hard work never scared him."
+     ],
+     "fact": "People called Lincoln the \"Rail Splitter\" because he split logs to make fences.",
+     "end": "Tomorrow, Abe learns how to help people with the law."
+    },
+    {
+     "title": "A fair lawyer",
+     "mood": "sunset",
+     "scene": [
+      "Abe wanted to help people solve their problems.",
+      "So he read books about the law, and he became a lawyer.",
+      "People trusted him. Do you know what they called him? Honest Abe."
+     ],
+     "fact": "Lincoln taught himself law and became a lawyer.",
+     "end": "Tomorrow, the country breaks in two."
+    },
+    {
+     "title": "A country in two",
+     "mood": "storm",
+     "scene": [
+      "Lincoln became the 16th president. It was a very hard time.",
+      "The states were fighting each other. This was the Civil War.",
+      "The biggest question was slavery. In many states, Black people were not free. That was very wrong."
+     ],
+     "fact": "Lincoln was the 16th president. He led the country during the Civil War.",
+     "end": "Tomorrow, a very important promise."
+    },
+    {
+     "title": "A promise of freedom",
+     "mood": "dawn",
+     "scene": [
+      "In 1863, Lincoln signed a very important paper.",
+      "It had a long name: the Emancipation Proclamation.",
+      "It said that enslaved people in the states that were fighting the country should be free."
+     ],
+     "fact": "In 1863, Lincoln signed the Emancipation Proclamation. It was a big step to end slavery.",
+     "end": "Tomorrow is our last day. The library needs every book!"
+    },
+    {
+     "title": "Presidents' Day",
+     "mood": "party",
+     "scene": [
+      "The last shelf is still empty.",
+      "Logley put on his best hat. \"You know so many true things now,\" he said.",
+      "\"Fill this shelf with what you learned!\""
+     ],
+     "fact": "Lincoln loved learning, worked hard and tried to be fair. You can do that, too."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "I am Logley. I take care of this library.",
+      "The letters ran away! Please catch 6 of them."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🔤",
+      "one": "letter",
+      "name": "lost letters"
+     },
+     "thanks": "They tickle! Back on the page you go."
+    },
+    {
+     "c": 1,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "Three big books are stuck. Please open them."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "📖",
+      "label": "Book",
+      "name": "big books",
+      "verb": "Open"
+     },
+     "thanks": "The first page says: Once there was a boy named Abraham."
+    },
+    {
+     "c": 2,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "Let us build the cabin again! We need 6 logs."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🪵",
+      "one": "log",
+      "name": "logs"
+     },
+     "thanks": "A beaver knows good wood. These are perfect!"
+    },
+    {
+     "c": 2,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "Put up the walls and the roof. That is 3 parts."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🏠",
+      "label": "Wall",
+      "name": "cabin walls",
+      "verb": "Build"
+     },
+     "thanks": "What a cozy little home!"
+    },
+    {
+     "c": 3,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "It is too dark to read! Please light 4 candles."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🕯️",
+      "label": "Candle",
+      "name": "candles",
+      "verb": "Light"
+     },
+     "thanks": "Ahh. Now I can see the words."
+    },
+    {
+     "c": 3,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "Borrow books from two neighbors."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Farmer Green",
+        "emoji": "👨🏼‍🌾",
+        "say": "Abe borrowed my book. He read it all! Help me count the pages.",
+        "thanks": "What a reader!"
+       },
+       {
+        "name": "Aunt Bea",
+        "emoji": "👵🏻",
+        "say": "I have a book to share. Help me find the right shelf number?",
+        "thanks": "Take good care of it!"
+       }
+      ]
+     },
+     "thanks": "Reading can take you anywhere."
+    },
+    {
+     "c": 4,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "The fence is broken in 5 places.",
+      "Mend each one with good, strong math."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 5,
+      "per": 2,
+      "item": "🪓",
+      "label": "Fence",
+      "name": "fence parts",
+      "verb": "Mend"
+     },
+     "thanks": "Not even a goat could get through that!"
+    },
+    {
+     "c": 5,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "Three people need a fair helper."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Two brothers",
+        "emoji": "👬",
+        "say": "We have one farm to share. How do we make it fair?",
+        "thanks": "Equal parts! Now we can stop fighting."
+       },
+       {
+        "name": "The shop owner",
+        "emoji": "👩🏼‍🍳",
+        "say": "Did I give back the right change? I want to be honest.",
+        "thanks": "It is right! Thank you for checking."
+       },
+       {
+        "name": "The wagon driver",
+        "emoji": "🧔🏽",
+        "say": "They say I owe too much. Will you check the numbers?",
+        "thanks": "You found the mistake! How fair."
+       }
+      ]
+     },
+     "thanks": "Honest work, friend. Abe would be proud."
+    },
+    {
+     "c": 5,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "My papers flew away. Please find 4."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "📜",
+      "one": "law paper",
+      "name": "law papers"
+     },
+     "thanks": "All in order."
+    },
+    {
+     "c": 6,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "The storm blew the stars off our flag. Please find 5."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "⭐",
+      "one": "star",
+      "name": "flag stars"
+     },
+     "thanks": "One country needs all its stars."
+    },
+    {
+     "c": 6,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "The bridge in the middle broke in two.",
+      "Join it again, part by part."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🌉",
+      "label": "Bridge",
+      "name": "bridge parts",
+      "verb": "Join"
+     },
+     "thanks": "One side and the other side are together again."
+    },
+    {
+     "c": 7,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "People wrote with feather pens back then. Please find 5."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🪶",
+      "one": "feather",
+      "name": "feather pens"
+     },
+     "thanks": "Now we can write the page again."
+    },
+    {
+     "c": 7,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "Light up the 3 pages of this chapter."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "📜",
+      "label": "Page",
+      "name": "bright pages",
+      "verb": "Light"
+     },
+     "thanks": "Read it out loud. Freedom!"
+    },
+    {
+     "c": 8,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "Please bring me the last 5 books."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "📚",
+      "one": "book",
+      "name": "last books"
+     },
+     "thanks": "Just one challenge left!"
+    },
+    {
+     "c": 8,
+     "land": "story",
+     "who": {
+      "name": "Logley",
+      "pet": "Logley",
+      "emoji": "🦫"
+     },
+     "say": [
+      "This is the Honest Abe Challenge.",
+      "Fill the Smart Score to the top. Do your own honest work!"
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "Every page is full again! The library is the brightest place in the land."
+    }
+   ],
+   "reward": {
+    "bp": 500,
+    "pet": "Logley"
+   }
+  },
+  {
+   "id": "rainbow_2027",
+   "on": false,
+   "title": "The Rainbow Machine",
+   "story": "The rainbow lost its colors! Meet real women who invented and explored, and fix the big machine.",
+   "picture": "Prismew",
+   "start": "2027-03-08",
+   "end": "2027-03-19",
+   "glyphs": [
+    "🌈",
+    "⚙️",
+    "🍀"
+   ],
+   "mood": "spring",
+   "after": "party",
+   "decor": [
+    "flowers",
+    "stars"
+   ],
+   "chapters": [
+    {
+     "title": "The broken rainbow",
+     "mood": "storm",
+     "scene": [
+      "High on the hill stands the Rainbow Machine.",
+      "It paints a rainbow after every rain. But today: clunk, clank, nothing!",
+      "A little cat slid down the pipe. \"The colors are gone! Will you be my helper?\""
+     ],
+     "fact": "March is Women's History Month. We remember the great things women have done.",
+     "end": "Tomorrow, an idea from a snowy day."
+    },
+    {
+     "title": "Red: a clear view",
+     "mood": "snow",
+     "scene": [
+      "The red light shows a picture of a snowy street.",
+      "A driver stops again and again to wipe the snow off his window.",
+      "Mary Anderson saw this, and she had a great idea: a wiper that moves from inside!"
+     ],
+     "fact": "Mary Anderson invented the windshield wiper. She got a patent for it in 1903.",
+     "end": "Tomorrow, a girl who counted everything."
+    },
+    {
+     "title": "Blue: the girl who counted",
+     "mood": "night",
+     "scene": [
+      "The blue light shows a girl. She is counting her steps. One, two, three...",
+      "Katherine Johnson counted everything! Steps, plates, forks.",
+      "She grew up and did math for space trips at NASA."
+     ],
+     "fact": "Katherine Johnson loved to count. At NASA, her math helped John Glenn go around the Earth in 1962.",
+     "end": "Tomorrow, we fly to space!"
+    },
+    {
+     "title": "Gold: a trip to space",
+     "mood": "partynight",
+     "scene": [
+      "The gold light shows a rocket in the sky.",
+      "Mae Jemison was a doctor. She dreamed of the stars.",
+      "In 1992, she flew into space!"
+     ],
+     "fact": "In 1992, Mae Jemison became the first African American woman to go to space.",
+     "end": "Tomorrow, all the colors come together."
+    },
+    {
+     "title": "The rainbow returns",
+     "mood": "spring",
+     "scene": [
+      "Red, blue and gold are all shining.",
+      "One color is left. It is green, for spring and for lucky clovers!",
+      "Then the machine needs one big push from your brain."
+     ],
+     "fact": "Great ideas start with a question. What will you invent?"
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "works",
+     "who": {
+      "name": "Prismew",
+      "pet": "Prismew",
+      "emoji": "🐱"
+     },
+     "say": [
+      "I am Prismew. The gears fell out!",
+      "Please find 6."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "⚙️",
+      "one": "gear",
+      "name": "gears"
+     },
+     "thanks": "Click, click. They fit!"
+    },
+    {
+     "c": 1,
+     "land": "works",
+     "who": {
+      "name": "Prismew",
+      "pet": "Prismew",
+      "emoji": "🐱"
+     },
+     "say": [
+      "Three pipes are leaking. Please fix them."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🔧",
+      "label": "Pipe",
+      "name": "color pipes",
+      "verb": "Fix"
+     },
+     "thanks": "The machine coughed! That is a good sign."
+    },
+    {
+     "c": 2,
+     "land": "works",
+     "who": {
+      "name": "Prismew",
+      "pet": "Prismew",
+      "emoji": "🐱"
+     },
+     "say": [
+      "Clean up the snow! Find 5 piles."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "❄️",
+      "one": "snow pile",
+      "name": "snow piles"
+     },
+     "thanks": "Now I can see the road."
+    },
+    {
+     "c": 2,
+     "land": "works",
+     "who": {
+      "name": "Prismew",
+      "pet": "Prismew",
+      "emoji": "🐱"
+     },
+     "say": [
+      "Turn on the 4 red lights."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🔴",
+      "label": "Red light",
+      "name": "red lights",
+      "verb": "Turn on"
+     },
+     "thanks": "Red is back!"
+    },
+    {
+     "c": 3,
+     "land": "works",
+     "who": {
+      "name": "Prismew",
+      "pet": "Prismew",
+      "emoji": "🐱"
+     },
+     "say": [
+      "Help the space team get ready."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "The step counter",
+        "emoji": "👧🏾",
+        "say": "I am counting like Katherine! Will you count with me?",
+        "thanks": "Counting is fun!"
+       },
+       {
+        "name": "The math team",
+        "emoji": "👩🏿‍💻",
+        "say": "We need to check every number twice. Help us!",
+        "thanks": "No mistakes. The rocket is safe."
+       },
+       {
+        "name": "The pilot",
+        "emoji": "👨🏻‍🚀",
+        "say": "I trust good math. Are the numbers right?",
+        "thanks": "Then I am ready to go!"
+       }
+      ]
+     },
+     "thanks": "3, 2, 1... blast off!"
+    },
+    {
+     "c": 3,
+     "land": "works",
+     "who": {
+      "name": "Prismew",
+      "pet": "Prismew",
+      "emoji": "🐱"
+     },
+     "say": [
+      "Please find 4 drops of blue."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🔵",
+      "one": "blue drop",
+      "name": "blue drops"
+     },
+     "thanks": "Blue is back!"
+    },
+    {
+     "c": 4,
+     "land": "works",
+     "who": {
+      "name": "Prismew",
+      "pet": "Prismew",
+      "emoji": "🐱"
+     },
+     "say": [
+      "Help me fix 4 rocket parts."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🚀",
+      "label": "Rocket part",
+      "name": "rocket parts",
+      "verb": "Fix"
+     },
+     "thanks": "She is ready to fly."
+    },
+    {
+     "c": 4,
+     "land": "works",
+     "who": {
+      "name": "Prismew",
+      "pet": "Prismew",
+      "emoji": "🐱"
+     },
+     "say": [
+      "Please catch 5 gold stars."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🌟",
+      "one": "gold star",
+      "name": "gold stars"
+     },
+     "thanks": "Gold is back!"
+    },
+    {
+     "c": 5,
+     "land": "works",
+     "who": {
+      "name": "Prismew",
+      "pet": "Prismew",
+      "emoji": "🐱"
+     },
+     "say": [
+      "Please find 4 green clovers."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🍀",
+      "one": "clover",
+      "name": "clovers"
+     },
+     "thanks": "Green is back!"
+    },
+    {
+     "c": 5,
+     "land": "works",
+     "who": {
+      "name": "Prismew",
+      "pet": "Prismew",
+      "emoji": "🐱"
+     },
+     "say": [
+      "Time for the Rainbow Challenge!",
+      "Fill the Smart Score to the top to start the machine."
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "WHOOSH! Look up! It is the biggest rainbow ever!"
+    }
+   ],
+   "reward": {
+    "bp": 350,
+    "pet": "Prismew"
+   }
+  },
+  {
+   "id": "thirsty_garden_2027",
+   "on": false,
+   "title": "The Thirsty Garden",
+   "story": "The stream is dry and the garden is fading. Clean, plant and care for the Earth with Sproutle!",
+   "picture": "Sproutle",
+   "start": "2027-04-12",
+   "end": "2027-04-23",
+   "glyphs": [
+    "🌱",
+    "🌍",
+    "💧"
+   ],
+   "mood": "spring",
+   "after": "party",
+   "decor": [
+    "flowers",
+    "signs"
+   ],
+   "chapters": [
+    {
+     "title": "The dry stream",
+     "mood": "sunset",
+     "scene": [
+      "The stream at the farm was always singing. Now it is quiet.",
+      "The flowers are hanging their heads.",
+      "An old turtle walked up slowly. \"Something is blocking my water,\" he said."
+     ],
+     "fact": "Earth Day is April 22. The first Earth Day was in 1970.",
+     "end": "Tomorrow, we meet some tiny garden helpers."
+    },
+    {
+     "title": "Tiny helpers",
+     "mood": "spring",
+     "scene": [
+      "Bzz! Something flew past Sproutle's nose.",
+      "Bees and butterflies help plants make seeds and fruit.",
+      "But they lost their way to the flowers."
+     ],
+     "fact": "Bees and butterflies carry pollen from flower to flower. This helps plants make seeds and fruit.",
+     "end": "Tomorrow, we plant new seeds."
+    },
+    {
+     "title": "Seeds in the soil",
+     "mood": "day",
+     "scene": [
+      "Now the ground is clean and soft. It is time to plant!",
+      "Every seed needs soil, water and sun.",
+      "And every seed needs someone to care."
+     ],
+     "fact": "Most plants need water, light and air to grow.",
+     "end": "Tomorrow, we hope for rain."
+    },
+    {
+     "title": "Waiting for rain",
+     "mood": "storm",
+     "scene": [
+      "Dark clouds came over the hill. Rain!",
+      "Sproutle put out jars to catch it.",
+      "\"We can save this water for a dry day,\" he said."
+     ],
+     "fact": "We can help the Earth when we save water. Turn off the tap while you brush your teeth.",
+     "end": "Tomorrow, come and see what grew!"
+    },
+    {
+     "title": "Earth Day",
+     "mood": "party",
+     "scene": [
+      "Sproutle woke up and could not believe his eyes.",
+      "Green leaves! Red tomatoes! Flowers as tall as you!",
+      "\"There is one thing left to do,\" he said. \"Make a promise to the Earth.\""
+     ],
+     "fact": "One promise you can keep: pick up trash, save water, or plant something."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "farm",
+     "who": {
+      "name": "Sproutle",
+      "pet": "Sproutle",
+      "emoji": "🐢"
+     },
+     "say": [
+      "I am Sproutle. Look at all this trash!",
+      "Please pick up 7 pieces."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 7,
+      "item": "🥤",
+      "one": "piece of trash",
+      "name": "pieces of trash"
+     },
+     "thanks": "The water can move again. Drip, drop!"
+    },
+    {
+     "c": 1,
+     "land": "farm",
+     "who": {
+      "name": "Sproutle",
+      "pet": "Sproutle",
+      "emoji": "🐢"
+     },
+     "say": [
+      "Clean 3 spots along the stream."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "💧",
+      "label": "Stream",
+      "name": "stream spots",
+      "verb": "Clean"
+     },
+     "thanks": "Listen! The stream is humming."
+    },
+    {
+     "c": 2,
+     "land": "farm",
+     "who": {
+      "name": "Sproutle",
+      "pet": "Sproutle",
+      "emoji": "🐢"
+     },
+     "say": [
+      "Help three tiny friends."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Buzz the bee",
+        "emoji": "🐝",
+        "say": "Which flower is next? I lost count!",
+        "thanks": "Bzz! Thank you!"
+       },
+       {
+        "name": "Flutter",
+        "emoji": "🦋",
+        "say": "My wings have a pattern. Help me match both sides.",
+        "thanks": "Both sides are the same. Lovely!"
+       },
+       {
+        "name": "Wiggles",
+        "emoji": "🪱",
+        "say": "I make the soil soft. Nobody ever helps me!",
+        "thanks": "You are so kind to worms!"
+       }
+      ]
+     },
+     "thanks": "Small helpers do big jobs."
+    },
+    {
+     "c": 2,
+     "land": "farm",
+     "who": {
+      "name": "Sproutle",
+      "pet": "Sproutle",
+      "emoji": "🐢"
+     },
+     "say": [
+      "Please find 5 flowers for the bees."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🌼",
+      "one": "flower",
+      "name": "flowers for the bees"
+     },
+     "thanks": "Buzz is so happy!"
+    },
+    {
+     "c": 3,
+     "land": "farm",
+     "who": {
+      "name": "Sproutle",
+      "pet": "Sproutle",
+      "emoji": "🐢"
+     },
+     "say": [
+      "Please find 5 seeds."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🌰",
+      "one": "seed",
+      "name": "seeds"
+     },
+     "thanks": "So small, and so full of life."
+    },
+    {
+     "c": 3,
+     "land": "farm",
+     "who": {
+      "name": "Sproutle",
+      "pet": "Sproutle",
+      "emoji": "🐢"
+     },
+     "say": [
+      "Plant 4 rows. Make them nice and even."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🌱",
+      "label": "Row",
+      "name": "garden rows",
+      "verb": "Plant"
+     },
+     "thanks": "Good night, little seeds."
+    },
+    {
+     "c": 4,
+     "land": "farm",
+     "who": {
+      "name": "Sproutle",
+      "pet": "Sproutle",
+      "emoji": "🐢"
+     },
+     "say": [
+      "Put out 4 rain jars. Measure with care!"
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🪣",
+      "label": "Rain jar",
+      "name": "rain jars",
+      "verb": "Fill"
+     },
+     "thanks": "We saved so much water."
+    },
+    {
+     "c": 4,
+     "land": "farm",
+     "who": {
+      "name": "Sproutle",
+      "pet": "Sproutle",
+      "emoji": "🐢"
+     },
+     "say": [
+      "Catch 5 big raindrops before they roll away!"
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "💧",
+      "one": "raindrop",
+      "name": "big raindrops"
+     },
+     "thanks": "Splash!"
+    },
+    {
+     "c": 5,
+     "land": "farm",
+     "who": {
+      "name": "Sproutle",
+      "pet": "Sproutle",
+      "emoji": "🐢"
+     },
+     "say": [
+      "Pick 4 ripe tomatoes for the party."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🍅",
+      "one": "tomato",
+      "name": "ripe tomatoes"
+     },
+     "thanks": "Delicious!"
+    },
+    {
+     "c": 5,
+     "land": "farm",
+     "who": {
+      "name": "Sproutle",
+      "pet": "Sproutle",
+      "emoji": "🐢"
+     },
+     "say": [
+      "This is the Green Thumb Challenge!",
+      "Fill the Smart Score to the top. "
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "The garden is alive again. Thank you for taking care of our home!"
+    }
+   ],
+   "reward": {
+    "bp": 350,
+    "pet": "Sproutle"
+   }
+  },
+  {
+   "id": "freedom_festival_2027",
+   "on": false,
+   "title": "The Freedom Festival",
+   "story": "Freedom Town is getting ready for Juneteenth. Learn why the news came so late, and bring it to every door.",
+   "picture": "Jubilark",
+   "start": "2027-06-07",
+   "end": "2027-06-18",
+   "glyphs": [
+    "🎶",
+    "⭐",
+    "❤️"
+   ],
+   "mood": "sunset",
+   "after": "partynight",
+   "decor": [
+    "flags",
+    "lanterns"
+   ],
+   "chapters": [
+    {
+     "title": "The quiet drums",
+     "mood": "mist",
+     "scene": [
+      "The festival should be loud and bright. But today it is silent.",
+      "The Blank took the songs away, and nobody knows why we celebrate.",
+      "A small lark tried to sing. Only one note came out."
+     ],
+     "fact": "Juneteenth is June 19. It celebrates the day freedom came to enslaved people in Texas.",
+     "end": "Tomorrow, we learn about news that came very late."
+    },
+    {
+     "title": "News that came late",
+     "mood": "dawn",
+     "scene": [
+      "In 1863, President Lincoln signed a paper that promised freedom.",
+      "But in Texas, many people were still not free. The promise did not reach them.",
+      "They had to wait for more than two long years."
+     ],
+     "fact": "The promise of freedom was made in 1863. It did not reach Texas until 1865.",
+     "end": "Tomorrow, the news arrives at last!"
+    },
+    {
+     "title": "June 19, 1865",
+     "mood": "day",
+     "scene": [
+      "Soldiers came to Galveston, Texas. They brought the news.",
+      "All enslaved people in Texas are free!",
+      "People cried. They sang. They hugged their families."
+     ],
+     "fact": "On June 19, 1865, soldiers in Galveston, Texas, brought the news. More than 250,000 people were free.",
+     "end": "Tomorrow, we make a big feast."
+    },
+    {
+     "title": "Red food and family",
+     "mood": "sunset",
+     "scene": [
+      "Every year, families come together to remember.",
+      "There is food, music and stories from grandparents.",
+      "Many families share red foods, like strawberries and red drinks."
+     ],
+     "fact": "Families celebrate Juneteenth with food, music, stories and time together.",
+     "end": "Tomorrow, the festival begins!"
+    },
+    {
+     "title": "The Freedom Festival",
+     "mood": "partynight",
+     "scene": [
+      "The sun goes down. Every lantern is waiting.",
+      "\"Now I know why we sing,\" said Jubilark.",
+      "\"Will you help me sing the last part?\""
+     ],
+     "fact": "Freedom is for everyone. We celebrate it, and we help to protect it."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "town",
+     "who": {
+      "name": "Jubilark",
+      "pet": "Jubilark",
+      "emoji": "🐦"
+     },
+     "say": [
+      "I am Jubilark. My song is broken!",
+      "Please find 6 notes."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🎵",
+      "one": "note",
+      "name": "music notes"
+     },
+     "thanks": "La, la, la! I remember the start."
+    },
+    {
+     "c": 1,
+     "land": "town",
+     "who": {
+      "name": "Jubilark",
+      "pet": "Jubilark",
+      "emoji": "🐦"
+     },
+     "say": [
+      "Wake up the 3 big drums."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🥁",
+      "label": "Drum",
+      "name": "drums",
+      "verb": "Wake up"
+     },
+     "thanks": "Boom, boom! I can feel it."
+    },
+    {
+     "c": 2,
+     "land": "town",
+     "who": {
+      "name": "Jubilark",
+      "pet": "Jubilark",
+      "emoji": "🐦"
+     },
+     "say": [
+      "Listen to the people who waited."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Old Moses",
+        "emoji": "👴🏿",
+        "say": "I have waited so long for good news. Help me count the years.",
+        "thanks": "Soon, my friend. Soon."
+       },
+       {
+        "name": "Ella",
+        "emoji": "👧🏿",
+        "say": "Mama says to keep hoping. Will you help me?",
+        "thanks": "I still have hope."
+       }
+      ]
+     },
+     "thanks": "Waiting is hard. They never stopped hoping."
+    },
+    {
+     "c": 2,
+     "land": "town",
+     "who": {
+      "name": "Jubilark",
+      "pet": "Jubilark",
+      "emoji": "🐦"
+     },
+     "say": [
+      "The letters with the news are lost. Please find 6."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "✉️",
+      "one": "letter",
+      "name": "lost letters"
+     },
+     "thanks": "The news is almost here."
+    },
+    {
+     "c": 3,
+     "land": "town",
+     "who": {
+      "name": "Jubilark",
+      "pet": "Jubilark",
+      "emoji": "🐦"
+     },
+     "say": [
+      "Bring the good news to 5 doors!"
+     ],
+     "task": {
+      "type": "trail",
+      "count": 5,
+      "per": 2,
+      "item": "🔔",
+      "label": "Door",
+      "name": "doors",
+      "verb": "Knock on"
+     },
+     "thanks": "Everyone knows! Listen to them cheer."
+    },
+    {
+     "c": 4,
+     "land": "town",
+     "who": {
+      "name": "Jubilark",
+      "pet": "Jubilark",
+      "emoji": "🐦"
+     },
+     "say": [
+      "We need 6 strawberries for the table."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🍓",
+      "one": "strawberry",
+      "name": "strawberries"
+     },
+     "thanks": "So sweet!"
+    },
+    {
+     "c": 4,
+     "land": "town",
+     "who": {
+      "name": "Jubilark",
+      "pet": "Jubilark",
+      "emoji": "🐦"
+     },
+     "say": [
+      "Help two people get ready."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Grandma Ruth",
+        "emoji": "👵🏿",
+        "say": "Every guest gets the same number of plates. Help me share!",
+        "thanks": "Equal plates for all."
+       },
+       {
+        "name": "The band",
+        "emoji": "🎷",
+        "say": "We play in groups of beats. Count with us!",
+        "thanks": "Now we sound great!"
+       }
+      ]
+     },
+     "thanks": "The table is ready. The band is ready. Are you?"
+    },
+    {
+     "c": 5,
+     "land": "town",
+     "who": {
+      "name": "Jubilark",
+      "pet": "Jubilark",
+      "emoji": "🐦"
+     },
+     "say": [
+      "Light the last 4 lanterns."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 1,
+      "item": "🏮",
+      "label": "Lantern",
+      "name": "lanterns",
+      "verb": "Light"
+     },
+     "thanks": "The whole town is glowing."
+    },
+    {
+     "c": 5,
+     "land": "town",
+     "who": {
+      "name": "Jubilark",
+      "pet": "Jubilark",
+      "emoji": "🐦"
+     },
+     "say": [
+      "This is the Freedom Challenge!",
+      "Fill the Smart Score to the top to finish the song."
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "What a song! The whole town is dancing with you."
+    }
+   ],
+   "reward": {
+    "bp": 350,
+    "pet": "Jubilark"
+   }
+  },
+  {
+   "id": "silent_fireworks_2027",
+   "on": false,
+   "title": "The Silent Fireworks",
+   "story": "The fireworks at Festival Harbor make no light and no sound. Find the codes and save the big show!",
+   "picture": "Sparkadoodle",
+   "start": "2027-06-28",
+   "end": "2027-07-11",
+   "glyphs": [
+    "🎆",
+    "⭐",
+    "🎇"
+   ],
+   "mood": "night",
+   "after": "partynight",
+   "decor": [
+    "flags",
+    "balloons"
+   ],
+   "chapters": [
+    {
+     "title": "No boom",
+     "mood": "mist",
+     "scene": [
+      "Everyone came to the harbor to see the big show.",
+      "3, 2, 1... nothing. No light. No sound.",
+      "A puppy with a sparkly tail began to cry. \"I am in charge of the fireworks,\" he said."
+     ],
+     "fact": "July 4 is Independence Day. It is the birthday of the United States.",
+     "end": "Tomorrow, we learn whose birthday it is."
+    },
+    {
+     "title": "A country is born",
+     "mood": "dawn",
+     "scene": [
+      "Long ago, there were 13 colonies. A king far away in Britain made the rules.",
+      "The people wanted to make their own rules.",
+      "So on July 4, 1776, they said: We are free!"
+     ],
+     "fact": "On July 4, 1776, the 13 colonies approved the Declaration of Independence and became free from Britain.",
+     "end": "Tomorrow, we fix the flags."
+    },
+    {
+     "title": "Stars and stripes",
+     "mood": "day",
+     "scene": [
+      "The harbor flags are all mixed up!",
+      "Our flag has 50 stars, one for each state.",
+      "It has 13 stripes, one for each of the first colonies."
+     ],
+     "fact": "Our flag has 50 stars for the 50 states and 13 stripes for the first 13 colonies.",
+     "end": "Tomorrow, we break the secret codes."
+    },
+    {
+     "title": "The secret codes",
+     "mood": "night",
+     "scene": [
+      "Each big firework has a lock.",
+      "Only the right number can open it.",
+      "\"I forgot all the codes,\" said Sparkadoodle. \"But you are good at numbers!\""
+     ],
+     "fact": "People have watched fireworks on Independence Day for many, many years.",
+     "end": "Tomorrow is the big show!"
+    },
+    {
+     "title": "The big show",
+     "mood": "partynight",
+     "scene": [
+      "The sky is dark. The boats are waiting. Everyone is looking up.",
+      "Sparkadoodle wags his tail.",
+      "\"You start it,\" he says. \"You earned it!\""
+     ],
+     "fact": "Fireworks are only for grown-ups to light. Watch from far away and stay safe."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "harbor",
+     "who": {
+      "name": "Sparkadoodle",
+      "pet": "Sparkadoodle",
+      "emoji": "🐶"
+     },
+     "say": [
+      "I am Sparkadoodle. My fireworks rolled away!",
+      "Please find 6."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🧨",
+      "one": "firework",
+      "name": "lost fireworks"
+     },
+     "thanks": "They are all wet with fog. We must dry them."
+    },
+    {
+     "c": 1,
+     "land": "harbor",
+     "who": {
+      "name": "Sparkadoodle",
+      "pet": "Sparkadoodle",
+      "emoji": "🐶"
+     },
+     "say": [
+      "Start 3 warm fires to dry them."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🔥",
+      "label": "Warm fire",
+      "name": "warm fires",
+      "verb": "Start"
+     },
+     "thanks": "Warm and dry!"
+    },
+    {
+     "c": 2,
+     "land": "harbor",
+     "who": {
+      "name": "Sparkadoodle",
+      "pet": "Sparkadoodle",
+      "emoji": "🐶"
+     },
+     "say": [
+      "Find 6 pages of the story."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "📜",
+      "one": "page",
+      "name": "pages"
+     },
+     "thanks": "Now we can read how it all began."
+    },
+    {
+     "c": 2,
+     "land": "harbor",
+     "who": {
+      "name": "Sparkadoodle",
+      "pet": "Sparkadoodle",
+      "emoji": "🐶"
+     },
+     "say": [
+      "Help two people spread the news."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "The printer",
+        "emoji": "👨🏽‍🏭",
+        "say": "I must print the news for 13 colonies. Help me count!",
+        "thanks": "Off it goes!"
+       },
+       {
+        "name": "The rider",
+        "emoji": "🏇",
+        "say": "I ride from town to town. How far is the next one?",
+        "thanks": "Giddy up!"
+       }
+      ]
+     },
+     "thanks": "Soon, everyone heard."
+    },
+    {
+     "c": 3,
+     "land": "harbor",
+     "who": {
+      "name": "Sparkadoodle",
+      "pet": "Sparkadoodle",
+      "emoji": "🐶"
+     },
+     "say": [
+      "Please find 5 lost stars."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "⭐",
+      "one": "star",
+      "name": "flag stars"
+     },
+     "thanks": "They look great in rows!"
+    },
+    {
+     "c": 3,
+     "land": "harbor",
+     "who": {
+      "name": "Sparkadoodle",
+      "pet": "Sparkadoodle",
+      "emoji": "🐶"
+     },
+     "say": [
+      "Raise 4 flags along the harbor."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🚩",
+      "label": "Flag",
+      "name": "flags",
+      "verb": "Raise"
+     },
+     "thanks": "See them wave!"
+    },
+    {
+     "c": 4,
+     "land": "harbor",
+     "who": {
+      "name": "Sparkadoodle",
+      "pet": "Sparkadoodle",
+      "emoji": "🐶"
+     },
+     "say": [
+      "Open 5 number locks. Think carefully!"
+     ],
+     "task": {
+      "type": "trail",
+      "count": 5,
+      "per": 2,
+      "item": "🔢",
+      "label": "Lock",
+      "name": "number locks",
+      "verb": "Open"
+     },
+     "thanks": "Click! Click! They are all open."
+    },
+    {
+     "c": 5,
+     "land": "harbor",
+     "who": {
+      "name": "Sparkadoodle",
+      "pet": "Sparkadoodle",
+      "emoji": "🐶"
+     },
+     "say": [
+      "Find the last 4 sparks."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "✨",
+      "one": "spark",
+      "name": "last sparks"
+     },
+     "thanks": "Everything is ready!"
+    },
+    {
+     "c": 5,
+     "land": "harbor",
+     "who": {
+      "name": "Sparkadoodle",
+      "pet": "Sparkadoodle",
+      "emoji": "🐶"
+     },
+     "say": [
+      "This is the Fireworks Challenge!",
+      "Fill the Smart Score to the top to start the show."
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "BOOM! POP! WOW! Happy birthday, America!"
+    }
+   ],
+   "reward": {
+    "bp": 350,
+    "pet": "Sparkadoodle"
+   }
+  },
+  {
+   "id": "town_helpers_2027",
+   "on": false,
+   "title": "The Town Helpers",
+   "story": "The shops in Freedom Town can't open. Try a different job each day and thank the people who help us.",
+   "picture": "Tinkerbee",
+   "start": "2027-09-07",
+   "end": "2027-09-17",
+   "glyphs": [
+    "🧰",
+    "🐝",
+    "🍞"
+   ],
+   "mood": "dawn",
+   "after": "party",
+   "decor": [
+    "signs",
+    "balloons"
+   ],
+   "chapters": [
+    {
+     "title": "Closed today",
+     "mood": "mist",
+     "scene": [
+      "It is the first week of school, but the town is asleep.",
+      "Every door says CLOSED. The Blank made the workers forget their jobs!",
+      "A busy bee flew by with a tool box. \"Time to get to work!\""
+     ],
+     "fact": "Labor Day is the first Monday in September. It thanks workers for all they do.",
+     "end": "Tomorrow, we wake up early to bake bread."
+    },
+    {
+     "title": "The baker and the driver",
+     "mood": "dawn",
+     "scene": [
+      "It is still dark, but the baker is awake.",
+      "The bus driver is awake, too. She wants to be on time for the kids.",
+      "They both need good math!"
+     ],
+     "fact": "The first Labor Day parade was in New York City in 1882.",
+     "end": "Tomorrow, we help people who feel sick."
+    },
+    {
+     "title": "The nurse and the doctor",
+     "mood": "day",
+     "scene": [
+      "At the clinic, a teddy bear has a bandage on its ear.",
+      "Nurses and doctors help us feel better.",
+      "They measure, they count and they listen."
+     ],
+     "fact": "Nurses and doctors use math every day to keep us healthy.",
+     "end": "Tomorrow, we build something new."
+    },
+    {
+     "title": "The builder",
+     "mood": "day",
+     "scene": [
+      "Bang, bang, bang! The builders are making a new playground.",
+      "They measure twice and cut once.",
+      "Will you put on a hard hat?"
+     ],
+     "fact": "In 1894, Labor Day became a national holiday.",
+     "end": "Tomorrow, we meet the person who taught them all."
+    },
+    {
+     "title": "The teacher",
+     "mood": "party",
+     "scene": [
+      "The baker, the driver, the nurse and the builder all had one helper.",
+      "Someone taught them to read. Someone taught them to count.",
+      "Who was it? Their teacher!"
+     ],
+     "fact": "Say thank you to someone who works to help you today."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "town",
+     "who": {
+      "name": "Tinkerbee",
+      "pet": "Tinkerbee",
+      "emoji": "🐝"
+     },
+     "say": [
+      "I am Tinkerbee. Someone dropped my tools!",
+      "Please find 6."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🔨",
+      "one": "tool",
+      "name": "tools"
+     },
+     "thanks": "Every job needs the right tool."
+    },
+    {
+     "c": 1,
+     "land": "town",
+     "who": {
+      "name": "Tinkerbee",
+      "pet": "Tinkerbee",
+      "emoji": "🐝"
+     },
+     "say": [
+      "Flip 3 signs from CLOSED to OPEN."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🪧",
+      "label": "Shop sign",
+      "name": "shop signs",
+      "verb": "Flip"
+     },
+     "thanks": "Ding! The doors are open."
+    },
+    {
+     "c": 2,
+     "land": "town",
+     "who": {
+      "name": "Tinkerbee",
+      "pet": "Tinkerbee",
+      "emoji": "🐝"
+     },
+     "say": [
+      "Help three morning workers."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Baker Rosa",
+        "emoji": "👩🏽‍🍳",
+        "say": "I put the same number of rolls in each bag. Help me!",
+        "thanks": "Smell that? Fresh bread!"
+       },
+       {
+        "name": "Driver Dan",
+        "emoji": "👨🏾‍✈️",
+        "say": "What time do I need to leave? Please check.",
+        "thanks": "Right on time!"
+       },
+       {
+        "name": "Crossing guard Kim",
+        "emoji": "👮🏻‍♀️",
+        "say": "Count the kids with me so everyone gets across.",
+        "thanks": "Everyone is safe."
+       }
+      ]
+     },
+     "thanks": "The morning is running like a clock."
+    },
+    {
+     "c": 2,
+     "land": "town",
+     "who": {
+      "name": "Tinkerbee",
+      "pet": "Tinkerbee",
+      "emoji": "🐝"
+     },
+     "say": [
+      "Four loaves rolled away! Please find them."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🍞",
+      "one": "loaf",
+      "name": "loaves of bread"
+     },
+     "thanks": "Still warm!"
+    },
+    {
+     "c": 3,
+     "land": "town",
+     "who": {
+      "name": "Tinkerbee",
+      "pet": "Tinkerbee",
+      "emoji": "🐝"
+     },
+     "say": [
+      "Nurse Lee needs 6 bandages."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🩹",
+      "one": "bandage",
+      "name": "bandages"
+     },
+     "thanks": "Just in time!"
+    },
+    {
+     "c": 3,
+     "land": "town",
+     "who": {
+      "name": "Tinkerbee",
+      "pet": "Tinkerbee",
+      "emoji": "🐝"
+     },
+     "say": [
+      "Help at the clinic."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Nurse Lee",
+        "emoji": "👩🏻‍⚕️",
+        "say": "I need to read this number with care. Check it with me?",
+        "thanks": "Perfect. Safe hands!"
+       },
+       {
+        "name": "Dr. Brown",
+        "emoji": "👨🏿‍⚕️",
+        "say": "How many patients did I see today? Help me!",
+        "thanks": "Thank you. What a busy day."
+       }
+      ]
+     },
+     "thanks": "Everyone feels better. Even the teddy bear."
+    },
+    {
+     "c": 4,
+     "land": "town",
+     "who": {
+      "name": "Tinkerbee",
+      "pet": "Tinkerbee",
+      "emoji": "🐝"
+     },
+     "say": [
+      "We need 4 more bricks."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🧱",
+      "one": "brick",
+      "name": "bricks"
+     },
+     "thanks": "Solid work!"
+    },
+    {
+     "c": 4,
+     "land": "town",
+     "who": {
+      "name": "Tinkerbee",
+      "pet": "Tinkerbee",
+      "emoji": "🐝"
+     },
+     "say": [
+      "Build 4 parts of the playground."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🛝",
+      "label": "Playground part",
+      "name": "playground parts",
+      "verb": "Build"
+     },
+     "thanks": "Who wants to go first?"
+    },
+    {
+     "c": 5,
+     "land": "town",
+     "who": {
+      "name": "Tinkerbee",
+      "pet": "Tinkerbee",
+      "emoji": "🐝"
+     },
+     "say": [
+      "Find 5 apples for the teachers."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🍎",
+      "one": "apple",
+      "name": "apples"
+     },
+     "thanks": "So shiny!"
+    },
+    {
+     "c": 5,
+     "land": "town",
+     "who": {
+      "name": "Tinkerbee",
+      "pet": "Tinkerbee",
+      "emoji": "🐝"
+     },
+     "say": [
+      "This is the Helper Challenge!",
+      "Fill the Smart Score to the top and open the whole town."
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "Every shop is open! What job will YOU do one day?"
+    }
+   ],
+   "reward": {
+    "bp": 350,
+    "pet": "Tinkerbee"
+   }
+  },
+  {
+   "id": "pumpkin_mystery_2027",
+   "on": false,
+   "title": "The Pumpkin Hollow Mystery",
+   "story": "Every pumpkin lost its smile in one night. Was it the little ghost? Follow the clues, detective!",
+   "picture": "Detective Hoot",
+   "start": "2027-10-18",
+   "end": "2027-10-31",
+   "glyphs": [
+    "🎃",
+    "👻",
+    "🔎"
+   ],
+   "mood": "night",
+   "after": "partynight",
+   "decor": [
+    "pumpkins",
+    "candles"
+   ],
+   "chapters": [
+    {
+     "title": "No more smiles",
+     "mood": "mist",
+     "scene": [
+      "Last night, every pumpkin had a big, happy smile.",
+      "This morning, all the smiles were gone!",
+      "Detective Hoot took out his magnifying glass. \"I need a smart helper,\" he said. \"Is that you?\""
+     ],
+     "fact": "A good detective looks at the facts before blaming someone.",
+     "end": "Tomorrow, we follow the footprints."
+    },
+    {
+     "title": "Footprints",
+     "mood": "night",
+     "scene": [
+      "The footprints go in a long line.",
+      "\"Whose are they?\" asked Hoot.",
+      "Everybody pointed at the new kid. He is a little ghost named Boolin."
+     ],
+     "fact": "We can measure things to find out if they match.",
+     "end": "Tomorrow, the trees will talk."
+    },
+    {
+     "title": "The whispering trees",
+     "mood": "mist",
+     "scene": [
+      "Whoosh... whoosh... The old trees are whispering.",
+      "They were awake all night. They saw everything!",
+      "But they only talk to someone who can answer their riddles."
+     ],
+     "fact": "Listening is one of the best ways to learn the truth.",
+     "end": "Tomorrow, we find a shed with a lock."
+    },
+    {
+     "title": "The locked shed",
+     "mood": "night",
+     "scene": [
+      "Behind the hill is a tiny shed.",
+      "There is a light inside. And a big lock on the door.",
+      "Somebody is humming a sad song in there."
+     ],
+     "fact": "Before you decide, hear the whole story.",
+     "end": "Tomorrow, the ghost tells his side."
+    },
+    {
+     "title": "The ghost's side",
+     "mood": "mist",
+     "scene": [
+      "The shed is full of little paper smiles!",
+      "\"I did not take them,\" said Boolin. \"I am drawing new ones, so the pumpkins are not sad.\"",
+      "\"Nobody asked me. They only pointed.\""
+     ],
+     "fact": "Do not blame someone just because they are new or different.",
+     "end": "Tomorrow, we go into the moonlit maze."
+    },
+    {
+     "title": "The moonlit maze",
+     "mood": "night",
+     "scene": [
+      "The gray fog ran into the corn maze.",
+      "Wild pets are playing in there, too.",
+      "Stay close, and follow the true trail!"
+     ],
+     "fact": "When you are lost, stop, look around and think.",
+     "end": "Tomorrow, we find out the real answer."
+    },
+    {
+     "title": "The real answer",
+     "mood": "storm",
+     "scene": [
+      "In the middle of the maze, the cold wind was spinning.",
+      "And in the wind was the Blank! It had washed the smiles away.",
+      "Boolin flew in front of everyone. \"I am not scared of you!\" he said."
+     ],
+     "fact": "The Blank is not a monster. It is forgetting, and learning makes it go away.",
+     "end": "Tomorrow: say sorry, and let us have a party!"
+    },
+    {
+     "title": "The costume party",
+     "mood": "partynight",
+     "scene": [
+      "The moon is big and bright. Everyone is in a costume!",
+      "One by one, the friends walk up to Boolin.",
+      "\"We are sorry,\" they say. \"Will you be our friend?\""
+     ],
+     "fact": "Saying sorry and making room for a new friend are both brave."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Hoo! Let us look for 5 clues."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🔎",
+      "one": "clue",
+      "name": "clues"
+     },
+     "thanks": "Hmm! Small footprints. Very small."
+    },
+    {
+     "c": 1,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Check 3 pumpkins. Write down the numbers."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🎃",
+      "label": "Pumpkin",
+      "name": "pumpkins",
+      "verb": "Check"
+     },
+     "thanks": "No scratches. The smiles just faded away!"
+    },
+    {
+     "c": 2,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Measure 6 footprints. Follow the trail!"
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "👣",
+      "one": "footprint",
+      "name": "footprints"
+     },
+     "thanks": "Each one is the same size."
+    },
+    {
+     "c": 2,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Check the feet of three friends."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Bat Betty",
+        "emoji": "🦇",
+        "say": "It was the ghost! He is new here. Check my feet!",
+        "thanks": "See? It was not me."
+       },
+       {
+        "name": "Spider Sid",
+        "emoji": "🕷️",
+        "say": "I have 8 feet, not 2. Count them!",
+        "thanks": "Told you so!"
+       },
+       {
+        "name": "Cat Cleo",
+        "emoji": "🐈‍⬛",
+        "say": "My paws are round. Look!",
+        "thanks": "Purr. Keep looking."
+       }
+      ]
+     },
+     "thanks": "None of them match. But that does not mean it was Boolin."
+    },
+    {
+     "c": 3,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Ask the 4 old trees what they saw."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🌳",
+      "label": "Old tree",
+      "name": "old trees",
+      "verb": "Ask"
+     },
+     "thanks": "They said: \"A cold wind... and a gray fog...\""
+    },
+    {
+     "c": 3,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "The trees dropped 5 leaves with words on them."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🍂",
+      "one": "leaf",
+      "name": "message leaves"
+     },
+     "thanks": "It says: LOOK IN THE SHED."
+    },
+    {
+     "c": 4,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "One of 4 old keys may help. Find them!"
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🗝️",
+      "one": "key",
+      "name": "old keys"
+     },
+     "thanks": "The keys have numbers on them!"
+    },
+    {
+     "c": 4,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Open the 4 number locks."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🔒",
+      "label": "Lock",
+      "name": "locks",
+      "verb": "Open"
+     },
+     "thanks": "Click... creak... Oh! It is Boolin!"
+    },
+    {
+     "c": 5,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Listen to Boolin. Then talk to the others."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Boolin",
+        "emoji": "👻",
+        "say": "Will you help me finish these smiles?",
+        "thanks": "You are the first one who asked me."
+       },
+       {
+        "name": "Bat Betty",
+        "emoji": "🦇",
+        "say": "I feel bad. I blamed him too fast. What can I do?",
+        "thanks": "I will say sorry to him."
+       },
+       {
+        "name": "Cat Cleo",
+        "emoji": "🐈‍⬛",
+        "say": "I want to help draw, too!",
+        "thanks": "Meow! Mine has whiskers."
+       }
+      ]
+     },
+     "thanks": "Now we know his side. So who did it?"
+    },
+    {
+     "c": 5,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Boolin needs 4 more crayons."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🖍️",
+      "one": "crayon",
+      "name": "crayons"
+     },
+     "thanks": "Thank you! I have orange now."
+    },
+    {
+     "c": 6,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "The wild pets block the path. Win 2 friendly battles!"
+     ],
+     "task": {
+      "type": "beat",
+      "count": 2
+     },
+     "thanks": "They let us through!"
+    },
+    {
+     "c": 6,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Light 3 candles to show the way."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🕯️",
+      "label": "Maze light",
+      "name": "maze lights",
+      "verb": "Light"
+     },
+     "thanks": "I see the end of the maze!"
+    },
+    {
+     "c": 7,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "The smiles are flying in the wind! Catch 5."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "😊",
+      "one": "smile",
+      "name": "lost smiles"
+     },
+     "thanks": "Got them!"
+    },
+    {
+     "c": 7,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Calm the 3 cold winds with your brain."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🌬️",
+      "label": "Wind",
+      "name": "cold winds",
+      "verb": "Calm"
+     },
+     "thanks": "The fog is gone. Boolin was telling the truth!"
+    },
+    {
+     "c": 8,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "Find 4 treats for the party."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🍬",
+      "one": "candy",
+      "name": "party candy"
+     },
+     "thanks": "Trick or treat!"
+    },
+    {
+     "c": 8,
+     "land": "pumpkin",
+     "who": {
+      "name": "Detective Hoot",
+      "pet": "Detective Hoot",
+      "emoji": "🦉"
+     },
+     "say": [
+      "This is the Detective Challenge!",
+      "Fill the Smart Score to the top and light every pumpkin."
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "Every pumpkin is smiling. And the biggest smile is Boolin's!"
+    }
+   ],
+   "reward": {
+    "bp": 500,
+    "pet": "Boolin"
+   }
+  },
+  {
+   "id": "thank_you_parade_2027",
+   "on": false,
+   "title": "The Thank You Parade",
+   "story": "The parade for our veterans lost its music. Find the band and help everyone say thank you.",
+   "picture": "Bravehound",
+   "start": "2027-11-01",
+   "end": "2027-11-11",
+   "glyphs": [
+    "🎖️",
+    "🎺",
+    "❤️"
+   ],
+   "mood": "dawn",
+   "after": "party",
+   "decor": [
+    "flags",
+    "stars"
+   ],
+   "chapters": [
+    {
+     "title": "The quiet parade",
+     "mood": "mist",
+     "scene": [
+      "Flags are up. The street is clean. But there is no music.",
+      "The band is lost in the fog!",
+      "A dog with a ribbon sat very straight. \"We can't start without them,\" he said."
+     ],
+     "fact": "Veterans Day is November 11. It honors people who served in the U.S. military.",
+     "end": "Tomorrow, we meet a real veteran."
+    },
+    {
+     "title": "Grandma was a pilot",
+     "mood": "day",
+     "scene": [
+      "An old woman sat on a bench. Her jacket had shiny pins.",
+      "\"I flew big planes to help people,\" she said. \"I was far from home for a long time.\"",
+      "She is a veteran."
+     ],
+     "fact": "A veteran is a person who served in the military. Veterans can be grandmas, grandpas, moms or dads.",
+     "end": "Tomorrow, we learn about a very special hour."
+    },
+    {
+     "title": "The eleventh hour",
+     "mood": "sunset",
+     "scene": [
+      "Long ago, there was a great war all over the world.",
+      "It stopped at the 11th hour of the 11th day of the 11th month.",
+      "That is why we remember on November 11."
+     ],
+     "fact": "In 1918, the fighting in World War I stopped at the 11th hour, on the 11th day, of the 11th month.",
+     "end": "Tomorrow, we write thank-you cards."
+    },
+    {
+     "title": "Thank-you cards",
+     "mood": "day",
+     "scene": [
+      "\"What can kids do?\" you ask.",
+      "Bravehound wags his tail. \"Write two words,\" he says.",
+      "\"Thank you. Two small words, and so big.\""
+     ],
+     "fact": "In 1954, the holiday got the name Veterans Day, to honor veterans of all wars.",
+     "end": "Tomorrow, the parade begins!"
+    },
+    {
+     "title": "The Thank You Parade",
+     "mood": "party",
+     "scene": [
+      "The fog is gone. The band is in line.",
+      "The whole town is standing up and clapping.",
+      "Bravehound looks at you. \"Will you lead the parade?\""
+     ],
+     "fact": "You can thank a veteran with a card, a smile or kind words."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "town",
+     "who": {
+      "name": "Bravehound",
+      "pet": "Bravehound",
+      "emoji": "🐕"
+     },
+     "say": [
+      "I am Bravehound. Please find 6 horns from the band."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🎺",
+      "one": "horn",
+      "name": "horns"
+     },
+     "thanks": "Toot! They still work."
+    },
+    {
+     "c": 1,
+     "land": "town",
+     "who": {
+      "name": "Bravehound",
+      "pet": "Bravehound",
+      "emoji": "🐕"
+     },
+     "say": [
+      "Tune the 3 drums. Keep a steady beat."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🥁",
+      "label": "Drum",
+      "name": "drums",
+      "verb": "Tune"
+     },
+     "thanks": "Rum, pum, pum!"
+    },
+    {
+     "c": 2,
+     "land": "town",
+     "who": {
+      "name": "Bravehound",
+      "pet": "Bravehound",
+      "emoji": "🐕"
+     },
+     "say": [
+      "Talk to three veterans. Listen to their stories."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Captain Rose",
+        "emoji": "👩🏽‍✈️",
+        "say": "I had to read many numbers to fly. Try some!",
+        "thanks": "You would be a good pilot!"
+       },
+       {
+        "name": "Sergeant Lee",
+        "emoji": "👨🏻‍✈️",
+        "say": "We always counted to make sure everyone was safe. Count with me.",
+        "thanks": "Nobody is left behind."
+       },
+       {
+        "name": "Doc Williams",
+        "emoji": "👨🏿‍⚕️",
+        "say": "I took care of soldiers. Help me pack my bag.",
+        "thanks": "Ready to help!"
+       }
+      ]
+     },
+     "thanks": "Thank you for listening. That means a lot to them."
+    },
+    {
+     "c": 2,
+     "land": "town",
+     "who": {
+      "name": "Bravehound",
+      "pet": "Bravehound",
+      "emoji": "🐕"
+     },
+     "say": [
+      "Captain Rose lost 4 pins. Please find them."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🎖️",
+      "one": "pin",
+      "name": "shiny pins"
+     },
+     "thanks": "She is smiling!"
+    },
+    {
+     "c": 3,
+     "land": "town",
+     "who": {
+      "name": "Bravehound",
+      "pet": "Bravehound",
+      "emoji": "🐕"
+     },
+     "say": [
+      "The fog stopped all the clocks. Set 5 of them."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 5,
+      "per": 2,
+      "item": "🕚",
+      "label": "Clock",
+      "name": "clocks",
+      "verb": "Set"
+     },
+     "thanks": "Ding! It is eleven o'clock."
+    },
+    {
+     "c": 4,
+     "land": "town",
+     "who": {
+      "name": "Bravehound",
+      "pet": "Bravehound",
+      "emoji": "🐕"
+     },
+     "say": [
+      "We need 5 cards."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "✉️",
+      "one": "card",
+      "name": "cards"
+     },
+     "thanks": "Great! Now we need messages."
+    },
+    {
+     "c": 4,
+     "land": "town",
+     "who": {
+      "name": "Bravehound",
+      "pet": "Bravehound",
+      "emoji": "🐕"
+     },
+     "say": [
+      "Help three friends with their cards."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Mia",
+        "emoji": "👧🏻",
+        "say": "My dad is a soldier. He is far away. Help me send him a card?",
+        "thanks": "He will love it."
+       },
+       {
+        "name": "Leo",
+        "emoji": "👦🏽",
+        "say": "My grandpa is a veteran. I want to write his name right.",
+        "thanks": "Perfect! He will be so proud."
+       },
+       {
+        "name": "Mail carrier Pat",
+        "emoji": "👩🏾‍✈️",
+        "say": "How many cards do I have to send? Help me sort!",
+        "thanks": "Off they go!"
+       }
+      ]
+     },
+     "thanks": "So many kind words."
+    },
+    {
+     "c": 5,
+     "land": "town",
+     "who": {
+      "name": "Bravehound",
+      "pet": "Bravehound",
+      "emoji": "🐕"
+     },
+     "say": [
+      "Raise the last 4 flags."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 1,
+      "item": "🚩",
+      "label": "Flag",
+      "name": "flags",
+      "verb": "Raise"
+     },
+     "thanks": "Beautiful."
+    },
+    {
+     "c": 5,
+     "land": "town",
+     "who": {
+      "name": "Bravehound",
+      "pet": "Bravehound",
+      "emoji": "🐕"
+     },
+     "say": [
+      "This is the Parade Challenge!",
+      "Fill the Smart Score to the top to start the music."
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "Listen to that music! Thank you, veterans. And thank you, too."
+    }
+   ],
+   "reward": {
+    "bp": 350,
+    "pet": "Bravehound"
+   }
+  },
+  {
+   "id": "grateful_table_2027",
+   "on": false,
+   "title": "The Grateful Table",
+   "story": "The long table at Harvest Farm is empty. Bring food, friends and thank-yous from near and far.",
+   "picture": "Gobblet",
+   "start": "2027-11-12",
+   "end": "2027-11-24",
+   "glyphs": [
+    "🍂",
+    "🥧",
+    "🧡"
+   ],
+   "mood": "sunset",
+   "after": "party",
+   "decor": [
+    "pumpkins",
+    "lanterns"
+   ],
+   "chapters": [
+    {
+     "title": "The empty table",
+     "mood": "mist",
+     "scene": [
+      "There is a very, very long table at Harvest Farm.",
+      "It should be full of food and friends. But it is empty.",
+      "A turkey in a chef hat ran out. \"I am the COOK,\" he said. \"I am never the dinner!\""
+     ],
+     "fact": "Thanksgiving is a day to be with others and to say what we are thankful for.",
+     "end": "Tomorrow, we visit the corn field."
+    },
+    {
+     "title": "Three sisters",
+     "mood": "day",
+     "scene": [
+      "In the field, three plants grow close together. Corn, beans and squash.",
+      "Native people have grown them together for a very long time.",
+      "They call them the Three Sisters, because they help each other."
+     ],
+     "fact": "Corn holds up the beans. Beans feed the soil. Squash leaves keep the ground wet. Native people have planted them together for hundreds of years.",
+     "end": "Tomorrow, it is time for pie!"
+    },
+    {
+     "title": "The pie problem",
+     "mood": "sunset",
+     "scene": [
+      "Sniff, sniff. Pumpkin pie!",
+      "But oh no! Everyone wants a piece, and the pieces are not equal.",
+      "Gobblet pulled on his hat. \"This is a job for math!\""
+     ],
+     "fact": "Equal parts are the same size. That makes sharing fair.",
+     "end": "Tomorrow, we invite friends from far away."
+    },
+    {
+     "title": "Far friends",
+     "mood": "night",
+     "scene": [
+      "A table this long needs more friends.",
+      "\"Let us invite the pets from other lands,\" said Gobblet.",
+      "The moon is up. The lanterns are lit. Off you go!"
+     ],
+     "fact": "We can be thankful for people who live far away, too.",
+     "end": "Tomorrow, a storm is coming!"
+    },
+    {
+     "title": "The storm",
+     "mood": "storm",
+     "scene": [
+      "BOOM! Thunder! The rain is coming down hard.",
+      "The harvest is still in the field!",
+      "Everyone must help, or there will be no feast."
+     ],
+     "fact": "When everyone helps, hard work goes fast.",
+     "end": "Tomorrow, somebody needs a chair."
+    },
+    {
+     "title": "A chair for everyone",
+     "mood": "dawn",
+     "scene": [
+      "After the storm, someone stood by the fence.",
+      "It was a small hedgehog. \"I am too prickly,\" she said. \"Nobody wants to sit by me.\"",
+      "Gobblet looked at you. What should we do?"
+     ],
+     "fact": "Everyone belongs at the table. Make room for one more.",
+     "end": "Tomorrow, we write thank-you letters."
+    },
+    {
+     "title": "Thank-you letters",
+     "mood": "sunset",
+     "scene": [
+      "At every plate, there is a blank card.",
+      "\"Food fills your belly,\" said Gobblet. \"A thank-you fills your heart.\"",
+      "Who helps YOU every day?"
+     ],
+     "fact": "You can thank people at home, at school and in your town.",
+     "end": "Tomorrow is the feast!"
+    },
+    {
+     "title": "The feast",
+     "mood": "party",
+     "scene": [
+      "The table is full from one end to the other.",
+      "Corn, pie, dates, ice cream and friends from every land.",
+      "There is just one light missing. It is in the middle of the table."
+     ],
+     "fact": "Tell someone today: I am thankful for you."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "I am Gobblet! The Blank took my recipes AND my plates.",
+      "Please find 6 plates."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🍽️",
+      "one": "plate",
+      "name": "plates"
+     },
+     "thanks": "Nice and clean."
+    },
+    {
+     "c": 1,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Fix 3 wobbly chairs."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🪑",
+      "label": "Chair",
+      "name": "chairs",
+      "verb": "Fix"
+     },
+     "thanks": "No more wobble!"
+    },
+    {
+     "c": 2,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Please pick 6 ears of corn."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🌽",
+      "one": "ear of corn",
+      "name": "ears of corn"
+     },
+     "thanks": "Sweet and golden."
+    },
+    {
+     "c": 2,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Plant 3 little hills. Each one gets all three sisters."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🌱",
+      "label": "Garden hill",
+      "name": "garden hills",
+      "verb": "Plant"
+     },
+     "thanks": "They are helping each other already."
+    },
+    {
+     "c": 3,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Help three people share pie."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Farmer May",
+        "emoji": "👩🏼‍🌾",
+        "say": "I need to cut this pie into equal parts. Help!",
+        "thanks": "Every piece is the same!"
+       },
+       {
+        "name": "The twins",
+        "emoji": "👯",
+        "say": "We want the same amount. Is this fair?",
+        "thanks": "Fair is fair!"
+       },
+       {
+        "name": "Grandpa Lou",
+        "emoji": "👴🏼",
+        "say": "How many pies do we need for everyone?",
+        "thanks": "Then I will bake one more."
+       }
+      ]
+     },
+     "thanks": "Fair pieces and happy faces."
+    },
+    {
+     "c": 3,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Four pies are cooling somewhere. Please find them!"
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🥧",
+      "one": "pie",
+      "name": "pies"
+     },
+     "thanks": "You did not take a bite, did you?"
+    },
+    {
+     "c": 4,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "My invitations blew away. Please find 5."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "💌",
+      "one": "invitation",
+      "name": "invitations"
+     },
+     "thanks": "Now let us invite them!"
+    },
+    {
+     "c": 4,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Say hello to three far friends."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Frosty",
+        "emoji": "🐧",
+        "say": "I came from the snow! How far did I walk?",
+        "thanks": "I brought ice cream!"
+       },
+       {
+        "name": "Sandy",
+        "emoji": "🐫",
+        "say": "I came from the desert. Do I have enough water?",
+        "thanks": "I brought sweet dates!"
+       },
+       {
+        "name": "Coral",
+        "emoji": "🐙",
+        "say": "I came from the sea! I can carry 8 dishes. Help me count.",
+        "thanks": "I brought sea salt!"
+       }
+      ]
+     },
+     "thanks": "The table is getting loud. I love it!"
+    },
+    {
+     "c": 5,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Quick! Save 7 vegetables from the rain!"
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 7,
+      "item": "🥕",
+      "one": "carrot",
+      "name": "vegetables"
+     },
+     "thanks": "Safe and dry!"
+    },
+    {
+     "c": 5,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Close the 3 barn doors. Push!"
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🚪",
+      "label": "Barn door",
+      "name": "barn doors",
+      "verb": "Close"
+     },
+     "thanks": "Phew! We did it together."
+    },
+    {
+     "c": 6,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Talk to Prickles. Then ask who will sit by her."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Prickles",
+        "emoji": "🦔",
+        "say": "Are you sure there is room for me? Let us count the chairs.",
+        "thanks": "There IS room. For me!"
+       },
+       {
+        "name": "Frosty",
+        "emoji": "🐧",
+        "say": "She can sit by me! Help me measure the space.",
+        "thanks": "It fits. Hello, neighbor!"
+       },
+       {
+        "name": "Sandy",
+        "emoji": "🐫",
+        "say": "I have hard bumps, too. I know how she feels.",
+        "thanks": "We can be bumpy together!"
+       }
+      ]
+     },
+     "thanks": "She has TWO friends to sit by now."
+    },
+    {
+     "c": 6,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "It is cold after the rain. Find 4 scarves."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🧣",
+      "one": "scarf",
+      "name": "warm scarves"
+     },
+     "thanks": "Cozy!"
+    },
+    {
+     "c": 7,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Do not worry, they are only my old feathers! Find 5."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🪶",
+      "one": "feather pen",
+      "name": "feather pens"
+     },
+     "thanks": "They tickle when you write."
+    },
+    {
+     "c": 7,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Write 4 thank-you letters. Think of a real person for each one."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "💌",
+      "label": "Letter",
+      "name": "letters",
+      "verb": "Write"
+     },
+     "thanks": "Give one to a real person today!"
+    },
+    {
+     "c": 8,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "Put 4 thank-yous in the middle of the table."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 4,
+      "item": "🧡",
+      "one": "thank-you",
+      "name": "thank-yous"
+     },
+     "thanks": "I feel warm all over."
+    },
+    {
+     "c": 8,
+     "land": "farm",
+     "who": {
+      "name": "Gobblet",
+      "pet": "Gobblet",
+      "emoji": "🦃"
+     },
+     "say": [
+      "This is the Grateful Challenge!",
+      "Fill the Smart Score to the top to light the table."
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "The table is glowing! Thank YOU for bringing everyone together."
+    }
+   ],
+   "reward": {
+    "bp": 500,
+    "pet": "Gobblet"
+   }
+  },
+  {
+   "id": "night_of_lights_2027",
+   "on": false,
+   "title": "The Night of Lights",
+   "story": "The lights of Snow Village are gone on the longest nights of the year. Visit every home and finish the Book of Days.",
+   "picture": "Glimmerbuck",
+   "start": "2027-12-01",
+   "end": "2027-12-19",
+   "glyphs": [
+    "❄️",
+    "🕯️",
+    "⭐"
+   ],
+   "mood": "night",
+   "after": "partynight",
+   "decor": [
+    "gifts",
+    "candles"
+   ],
+   "chapters": [
+    {
+     "title": "The dark village",
+     "mood": "mist",
+     "scene": [
+      "Choo, choo! The snow train stops at a dark village.",
+      "There is no light in any window.",
+      "A young reindeer is waiting. His antlers should shine, but they are dark. \"The Blank is here,\" he says."
+     ],
+     "fact": "In winter, the nights are long. Many families bring light to their homes.",
+     "end": "Tomorrow, we visit a home with a tree."
+    },
+    {
+     "title": "The tree with no star",
+     "mood": "snow",
+     "scene": [
+      "In the first house, a family is getting ready for Christmas.",
+      "The tree is tall and green. But the star is missing!",
+      "\"We put it up together every year,\" says the little girl."
+     ],
+     "fact": "Many families celebrate Christmas on December 25 with trees, songs, gifts and time together.",
+     "end": "Tomorrow, we visit a home with eight small flames."
+    },
+    {
+     "title": "Eight small flames",
+     "mood": "night",
+     "scene": [
+      "In the next house, a family stands by the window.",
+      "They have a menorah with candles. Tonight, they add one more light.",
+      "\"Each night, it gets brighter,\" says the boy."
+     ],
+     "fact": "Hanukkah lasts eight nights. Families light a menorah and add one candle each night. A helper candle lights the others.",
+     "end": "Tomorrow, we visit a home with seven candles."
+    },
+    {
+     "title": "Seven candles",
+     "mood": "sunset",
+     "scene": [
+      "In the third house, there is music and a colorful table.",
+      "There is corn, fruit, and seven candles: black, red and green.",
+      "\"Each candle is for a good idea, like working together,\" says the girl."
+     ],
+     "fact": "Kwanzaa lasts seven days, from December 26 to January 1. It celebrates African American culture, family and working together.",
+     "end": "Tomorrow, we cross the frozen pond."
+    },
+    {
+     "title": "The frozen pond",
+     "mood": "snow",
+     "scene": [
+      "Glimmerbuck's little sister is lost on the other side of the pond.",
+      "The snow is deep, and wild pets are sliding on the ice.",
+      "\"Be careful,\" he says. \"And please be quick!\""
+     ],
+     "fact": "If a friend is lost, stay calm and get help from a grown-up.",
+     "end": "Tomorrow, we find gifts that do not fit in a box."
+    },
+    {
+     "title": "Gifts that are not things",
+     "mood": "dawn",
+     "scene": [
+      "Glimmerbuck's sister had a gift in her paw. It was empty!",
+      "\"It is full of time,\" she said. \"I want to spend it with you.\"",
+      "What a good idea! What other gifts can we give?"
+     ],
+     "fact": "Time, help and kindness are gifts, too. They are free!",
+     "end": "Tomorrow, the Blank comes back."
+    },
+    {
+     "title": "The Blank comes back",
+     "mood": "storm",
+     "scene": [
+      "A cold gray fog rolled over the hill. It was bigger than ever before.",
+      "\"Everything fades,\" it whispered. \"Everyone forgets.\"",
+      "Then a small voice said: \"Not us. We remember!\" All your friends from the year had come to help."
+     ],
+     "fact": "When we learn something and share it, it is never lost.",
+     "end": "Tomorrow, we finish the Book of Days."
+    },
+    {
+     "title": "The Book of Days",
+     "mood": "partynight",
+     "scene": [
+      "The little gray cloud sat down in the snow.",
+      "\"Will you read to me?\" it asked.",
+      "You opened the Book of Days. One page is still empty. It is waiting for you."
+     ],
+     "fact": "You did it! Keep learning, keep helping, and keep the light on."
+    }
+   ],
+   "steps": [
+    {
+     "c": 1,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "I am Glimmerbuck. My lights fell in the snow!",
+      "Please find 6."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "💡",
+      "one": "bulb",
+      "name": "light bulbs"
+     },
+     "thanks": "One antler is shining!"
+    },
+    {
+     "c": 1,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Light 3 street lamps so nobody gets lost."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🏮",
+      "label": "Street lamp",
+      "name": "street lamps",
+      "verb": "Light"
+     },
+     "thanks": "Now I can see the houses."
+    },
+    {
+     "c": 2,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Five ornaments rolled away. Please find them."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🎄",
+      "one": "ornament",
+      "name": "ornaments"
+     },
+     "thanks": "They are so shiny!"
+    },
+    {
+     "c": 2,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Help the family get ready."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Noel",
+        "emoji": "👧🏼",
+        "say": "I want the lights to make a pattern. Help me!",
+        "thanks": "Red, green, red, green!"
+       },
+       {
+        "name": "Papa",
+        "emoji": "👨🏽",
+        "say": "How high is the top? I need to reach it.",
+        "thanks": "Hold my hand. Up we go!"
+       },
+       {
+        "name": "Grandma Joy",
+        "emoji": "👵🏽",
+        "say": "I baked cookies for the neighbors. Equal plates, please!",
+        "thanks": "Take one for yourself."
+       }
+      ]
+     },
+     "thanks": "The star is up! One window is bright."
+    },
+    {
+     "c": 3,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Help the family light 4 candles."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "🕎",
+      "label": "Candle",
+      "name": "candles",
+      "verb": "Light"
+     },
+     "thanks": "How warm and bright!"
+    },
+    {
+     "c": 3,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Say hello to the family."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Eli",
+        "emoji": "👦🏻",
+        "say": "Let us play dreidel! How many coins do I have now?",
+        "thanks": "My turn! Spin, spin, spin!"
+       },
+       {
+        "name": "Mama Ruth",
+        "emoji": "👩🏻‍🦱",
+        "say": "I am making latkes. They are potato pancakes. Help me count them.",
+        "thanks": "Hot and crispy. Try one!"
+       }
+      ]
+     },
+     "thanks": "Two windows are bright!"
+    },
+    {
+     "c": 4,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Find 6 ears of corn for the table."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 6,
+      "item": "🌽",
+      "one": "ear of corn",
+      "name": "ears of corn"
+     },
+     "thanks": "The table looks beautiful."
+    },
+    {
+     "c": 4,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Help the family get ready."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Zuri",
+        "emoji": "👧🏿",
+        "say": "There are 7 candles. Help me set them up.",
+        "thanks": "Three red, three green, and one black!"
+       },
+       {
+        "name": "Uncle Kofi",
+        "emoji": "👨🏿",
+        "say": "We all play the drum together. Count the beats!",
+        "thanks": "Now that is unity!"
+       }
+      ]
+     },
+     "thanks": "Three windows are bright!"
+    },
+    {
+     "c": 5,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "The sliding pets want to play. Win 2 friendly battles!"
+     ],
+     "task": {
+      "type": "beat",
+      "count": 2
+     },
+     "thanks": "They know where she went!"
+    },
+    {
+     "c": 5,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Follow her 3 trails in the snow."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 3,
+      "per": 2,
+      "item": "🐾",
+      "label": "Trail",
+      "name": "snow trails",
+      "verb": "Follow"
+     },
+     "thanks": "There she is! She is cold, but she is okay."
+    },
+    {
+     "c": 6,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Find 5 special gifts. What is inside?"
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "🎁",
+      "one": "gift",
+      "name": "special gifts"
+     },
+     "thanks": "A hug, a song, a helping hand, a joke and a story."
+    },
+    {
+     "c": 6,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Give your gifts to three neighbors."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Old Mr. Frost",
+        "emoji": "👴🏻",
+        "say": "I can't shovel my path. Could you help me?",
+        "thanks": "Your help is the best gift!"
+       },
+       {
+        "name": "Nia",
+        "emoji": "👩🏾‍🦽",
+        "say": "I am new here. Would you spend some time with me?",
+        "thanks": "I have a friend now!"
+       },
+       {
+        "name": "Tired Mom",
+        "emoji": "👩🏼",
+        "say": "The baby will not sleep. Can you count sheep with us?",
+        "thanks": "Shh... She is sleeping. Thank you!"
+       }
+      ]
+     },
+     "thanks": "Did you feel that? It got warmer."
+    },
+    {
+     "c": 7,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Our friends are here! Ask each one for help."
+     ],
+     "task": {
+      "type": "trail",
+      "per": 2,
+      "who": [
+       {
+        "name": "Boolin",
+        "emoji": "👻",
+        "say": "You asked for my side of the story. I remember! Let me help you.",
+        "thanks": "Boo to the Blank!"
+       },
+       {
+        "name": "Tinkerbee",
+        "emoji": "🐝",
+        "say": "You learned about every job in town. I remember! Here are my tools.",
+        "thanks": "Buzz! It is getting smaller!"
+       },
+       {
+        "name": "Gobblet",
+        "emoji": "🦃",
+        "say": "You made room at the table. I remember! Have some pie for power.",
+        "thanks": "Look! The fog is scared of pie!"
+       }
+      ]
+     },
+     "thanks": "The Blank is shrinking!"
+    },
+    {
+     "c": 7,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Now shine 4 bright memories into the fog."
+     ],
+     "task": {
+      "type": "trail",
+      "count": 4,
+      "per": 2,
+      "item": "✨",
+      "label": "Memory",
+      "name": "memories",
+      "verb": "Shine"
+     },
+     "thanks": "The fog is not angry. It is just lonely, because nobody told it a story."
+    },
+    {
+     "c": 8,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "Find the last 5 stars for the page."
+     ],
+     "task": {
+      "type": "collect",
+      "ask": 1,
+      "count": 5,
+      "item": "⭐",
+      "one": "star",
+      "name": "last stars"
+     },
+     "thanks": "Everything is ready."
+    },
+    {
+     "c": 8,
+     "land": "village",
+     "who": {
+      "name": "Glimmerbuck",
+      "pet": "Glimmerbuck",
+      "emoji": "🦌"
+     },
+     "say": [
+      "This is the last challenge of the year.",
+      "Fill the Smart Score to the top. Show everything you have learned!"
+     ],
+     "task": {
+      "type": "master",
+      "goal": 60
+     },
+     "thanks": "Every light is on! The Blank turned into soft, white snow. And the Book of Days is whole!"
+    }
+   ],
+   "reward": {
+    "bp": 800,
+    "pet": "Glimmerbuck",
+    "legend": {
+     "pet": "Almanara",
+     "pages": 5
+    }
+   }
+  }
+ ]
 }

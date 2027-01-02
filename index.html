@@ -4402,7 +4402,9 @@ function claimQuestReward(id, amount) {
 
     // --- ARCHITECT FIX: USE MASTER POOL FIRST ---
     let q;
-    if (gameState.gradeMasterPool && gameState.gradeMasterPool.length > 0) {
+    if (window.topicQuestion) {
+        q = topicQuestion(); // the teacher's topics first
+    } else if (gameState.gradeMasterPool && gameState.gradeMasterPool.length > 0) {
         // Pick a random question from the entire grade library!
         q = gameState.gradeMasterPool[Math.floor(Math.random() * gameState.gradeMasterPool.length)];
     } else {
@@ -5207,7 +5209,9 @@ function renderInventory(isEgg) {
 
         let q;
         // --- ARCHITECT FIX: USE MASTER POOL FOR EVOLUTION ---
-        if (gameState.gradeMasterPool && gameState.gradeMasterPool.length > 0) {
+        if (window.topicQuestion) {
+            q = topicQuestion(); // the teacher's topics first
+        } else if (gameState.gradeMasterPool && gameState.gradeMasterPool.length > 0) {
             q = gameState.gradeMasterPool[Math.floor(Math.random() * gameState.gradeMasterPool.length)];
         } else {
             q = MathEngine.generate(gameState.grade || "1");
@@ -10909,7 +10913,7 @@ function getPetEquipmentStats(pet) {
             }
             
             // Generate Question
-            const q = MathEngine.generate(gameState.grade || "1");
+            const q = window.topicQuestion ? topicQuestion() : MathEngine.generate(gameState.grade || "1");
             
             container.innerHTML = `
                 <div style="font-size:24px; font-weight:bold; margin-bottom:20px;">Question ${qCount+1}</div>
@@ -11617,7 +11621,7 @@ function triggerMathFrenzy() {
 function generateFrenzyQuestion() {
     // Designer Choice: Use Grade - 1 for Speed Fluency
     let easyGrade = Math.max(0, (parseInt(gameState.grade) || 1) - 1);
-    const q = MathEngine.generate(easyGrade.toString());
+    const q = window.teacherTopics && teacherTopics() ? topicQuestion() : MathEngine.generate(easyGrade.toString());
     
     document.getElementById('frenzy-math-q').innerHTML = q.qVisualHTML || q.q;
     const opts = document.getElementById('frenzy-options');
@@ -12926,11 +12930,13 @@ async function syncGradeLevelLibrary() {
 <script src="world3d-surface.js" defer></script>
 <script src="world3d-scene.js" defer></script>
 <script src="world3d-lands.js" defer></script>
+<script src="world3d-festive.js" defer></script>
 <script src="layout.js" defer></script>
 <script src="home.js" defer></script>
 <script src="world3d.js" defer></script>
 <script src="spectacle.js" defer></script>
 <script src="quests3d.js" defer></script>
+<script src="story.js" defer></script>
 <script src="polish.js" defer></script>
 <script src="staff.js" defer></script>
 <script src="lesson-maker.js" defer></script>
@@ -12938,6 +12944,7 @@ async function syncGradeLevelLibrary() {
 <script src="tabs-plus.js" defer></script>
 <script src="season.js" defer></script>
 <script src="care.js" defer></script>
+<script src="energy.js" defer></script>
 <script src="smart-lock.js" defer></script>
 <script src="tower-fight.js" defer></script>
 <script src="skills.js" defer></script>
