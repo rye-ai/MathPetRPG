@@ -154,7 +154,7 @@
     tween(ms, fn, done) { this.tw.push({ t: 0, ms, fn, done }); }
     center(who) { const s = this.f[who]; return new THREE.Vector3(s.x + s.ox, s.oy + s.size * s.fit * 0.42, s.z); }
     screen(who) { const v = this.center(who); v.y += this.f[who].size * this.f[who].fit * 0.3; v.project(this.cam); return { x: (v.x + 1) / 2 * this.arena.clientWidth, y: (1 - v.y) / 2 * this.arena.clientHeight }; }
-    lunge(who) { const s = this.f[who]; this.tween(300, k => { const b = Math.sin(k * Math.PI); s.ox = -s.dir * b * 1.5; s.oy = b * 0.7; s.rz = s.dir * b * 0.18; }, () => { s.ox = s.oy = s.rz = 0; }); if (!calm) this.punch = 1; }
+    lunge(who) { const s = this.f[who]; if (s.pet && s.pet.act) s.pet.act(['swipe', 'bite', 'spin'][Math.floor(Math.random() * 3)]); this.tween(300, k => { const b = Math.sin(k * Math.PI); s.ox = -s.dir * b * 1.5; s.oy = b * 0.7; s.rz = s.dir * b * 0.18; }, () => { s.ox = s.oy = s.rz = 0; }); if (!calm) this.punch = 1; }
     get el() { return String(Array.isArray(this.moveEl) ? this.moveEl[0] : this.moveEl || 'normal').toLowerCase(); }
     /* gather power, leap, then launch. ATTACK_MS is when the hit lands. */
     shoot(who, image, power) {
@@ -168,10 +168,10 @@
           () => { this.scene.remove(sp); mat.dispose(); if (tex) tex.dispose(); }); });
     }
     hit(who, big) {
-      const s = this.f[who], c = this.center(who), el = this.el; s.sq = big ? 0.45 : 0.3; s.glow = 1; if (!calm) { this.shake = big ? 0.42 : 0.2; this.freeze = big ? 0.11 : 0.06; } this.flash.color.set(colorOf(el)); this.flash.position.copy(c); this.flash.position.z += 2; this.flash.intensity = big ? 110 : 60;
+      const s = this.f[who], c = this.center(who), el = this.el; s.sq = big ? 0.45 : 0.3; s.glow = 1; if (s.pet && s.pet.act) s.pet.act('hurt'); if (!calm) { this.shake = big ? 0.42 : 0.2; this.freeze = big ? 0.11 : 0.06; } this.flash.color.set(colorOf(el)); this.flash.position.copy(c); this.flash.position.z += 2; this.flash.intensity = big ? 110 : 60;
       if (this.fx) this.fx.impact(who, el, big); else this.burst(c, colorOf(el), big ? 60 : 28, big ? 5 : 3); this.tween(260, k => { s.ox = s.dir * Math.sin(k * Math.PI) * (big ? 1 : 0.5); }, () => { s.ox = 0; });
     }
-    faint(who) { const s = this.f[who]; if (s.down) return; s.down = true; this.tween(650, k => { s.rz = -s.dir * k * k * 1.35; if (s.pet) s.pet.mats.forEach(m => m.color.setScalar(1 - 0.55 * k)); }, () => this.burst(s.root.position, 0xd8cfae, 24, 2)); }
+    faint(who) { const s = this.f[who]; if (s.down) return; s.down = true; const w = this.f[who === 'enemy' ? 'player' : 'enemy']; if (w.pet && w.pet.act && !w.down) setTimeout(() => w.pet && w.pet.act('happy'), 500); this.tween(650, k => { s.rz = -s.dir * k * k * 1.35; if (s.pet) s.pet.mats.forEach(m => m.color.setScalar(1 - 0.55 * k)); }, () => this.burst(s.root.position, 0xd8cfae, 24, 2)); }
     start() { if (!this.on) { this.on = true; this.last = 0; this.slow = []; requestAnimationFrame(this.loop); } }
     stop() { this.on = false; }
     loop(now) {
