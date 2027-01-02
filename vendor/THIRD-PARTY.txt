@@ -1,0 +1,2 @@
+glb-loader.min.js: GLTFLoader and SkeletonUtils from three.js 0.159.0 (MIT), meshopt decoder (MIT).
+maker-kit.min.js: glTF Transform 4.5.1 (MIT), meshoptimizer 1.3.0 (MIT), fflate 0.8.4 (MIT). Used only by the Pet Maker.

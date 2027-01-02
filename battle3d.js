@@ -29,7 +29,7 @@
   function loadImage(url) {
     if (!images.has(url)) images.set(url, new Promise((ok, no) => {
       const i = new Image(); i.crossOrigin = 'anonymous';
-      i.onload = () => ok(i); i.onerror = () => { images.delete(url); no(new Error('image ' + url)); }; i.src = url;
+      i.onload = () => window.PetModel ? PetModel.attach(i, url).catch(() => {}).then(() => ok(i)) : ok(i); i.onerror = () => { images.delete(url); no(new Error('image ' + url)); }; i.src = url;
     }));
     return images.get(url);
   }
@@ -65,7 +65,8 @@
       transformed.z*=1.+sin(pT*2.2)*.035;transformed.y+=sin(pT*2.2)*.008*smoothstep(.2,.6,py)+sin(pW*2.)*.016*pA*smoothstep(.05,.3,x)*smoothstep(.3,.6,py);
       transformed.z+=sin(pT*3.1+x*6.)*smoothstep(.12,.5,-x)*(.03+.035*pA)+sin(pW+x*7.)*.045*pA*(1.-pL); }`];
   function buildPet(img, size, mirror, opt) {
-    const relief = inflate(img), seg = opt && opt.seg || 56, fat = opt && opt.fat || 0.15, tex = new THREE.Texture(img);
+    const relief = inflate(img); if (img.__model) try { return PetModel.build(img.__model, relief, size, mirror); } catch (e) { console.warn('3D model skipped', e); }
+    const seg = opt && opt.seg || 56, fat = opt && opt.fat || 0.15, tex = new THREE.Texture(img);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; tex.needsUpdate = true;
     const group = new THREE.Group(), mats = [], geos = [], anim = { t: { value: Math.random() * 9 }, walk: { value: 0 }, amt: { value: 0 } };
     for (const side of [1, -1]) {
@@ -80,7 +81,7 @@
     return { group, mats, anim, legs: relief.legs, foot: relief.foot, free() { geos.forEach(g => g.dispose()); mats.forEach(m => m.dispose()); tex.dispose(); } };
   }
 
-  window.PetMesh = { build: buildPet, load: loadImage, emoji: emojiImage }; // the 3D world uses the same rounded pets
+  window.PetMesh = { inflate, build: buildPet, load: loadImage, emoji: emojiImage }; // the 3D world uses the same rounded pets
 
   class Stage {
     constructor(arena) {
