@@ -20,6 +20,7 @@
     quests: '<svg viewBox="0 0 48 48"><path d="M12 8h26v26q0 7-7 7H11q7-2 7-9V14q0-6-6-6z" fill="#fff0c8" stroke="#3a2410" stroke-width="3"/><path d="M23 17h10M23 24h10M23 31h6" stroke="#c0432f" stroke-width="3.5" stroke-linecap="round"/></svg>',
     ranks: '<svg viewBox="0 0 48 48"><path d="M14 8h20v12q0 11-10 13-10-2-10-13z" fill="#ffcf3f" stroke="#3a2410" stroke-width="3"/><path d="M14 11H6q0 12 10 12M34 11h8q0 12-10 12M24 33v5M15 41h18" fill="none" stroke="#3a2410" stroke-width="3.5" stroke-linecap="round"/></svg>',
     mail: '<svg viewBox="0 0 48 48"><path d="M6 12h36v25H6z" fill="#e9f3ff" stroke="#3a2410" stroke-width="3" stroke-linejoin="round"/><path d="M6 13l18 14 18-14" fill="none" stroke="#3a2410" stroke-width="3"/><circle cx="24" cy="26" r="5" fill="#e0473c" stroke="#3a2410" stroke-width="2.5"/></svg>',
+    events: '<svg viewBox="0 0 48 48"><path d="M24 5l5.5 12.5L43 19l-10 9 3 14-12-7-12 7 3-14-10-9 13.500-1.500z" fill="#ff7ac0" stroke="#3a2410" stroke-width="3" stroke-linejoin="round"/><path d="M24 14l2.800 6.500L34 21l-5.300 4.500 1.500 7L24 29" fill="#ffd0ea"/></svg>',
     swords: '<svg viewBox="0 0 64 64"><g stroke="#3a1a08" stroke-width="3" stroke-linejoin="round"><path d="M8 6l30 30-6 6L6 14z" fill="#f2f7ff"/><path d="M56 6L26 36l6 6 26-28z" fill="#c9d8ee"/><path d="M26 46l8 0M20 38l12 12-5 5-12-12zM44 38L32 50l5 5 12-12z" fill="#ffcf3f"/><path d="M14 48l6 6-7 6-5-5zM50 48l-6 6 7 6 5-5z" fill="#a8492a"/></g></svg>'
   };
   /* x, y = where the building stands (percent of the map), w = width */
@@ -32,7 +33,7 @@
     { id: 'hub', art: 'pethub', name: 'Pet House', x: 23.28, y: 66.44, w: 10.43 },
     { id: 'shop', art: 'shop', name: 'Shop', x: 38.44, y: 80.79, w: 11.20 },
     { id: 'lab', go: 'fusion', art: 'lab', name: 'Fusion Lab', x: 14.94, y: 85.19, w: 11.31 },
-    { id: 'wilds', name: 'Wild Cave', x: 88.19, y: 54.40, w: 12.96, cave: true }
+    { id: 'wilds', name: 'Event Cave', x: 88.19, y: 54.40, w: 12.96, cave: true }
   ];
   const TITLES = { study: 'Academy', hub: 'Pet House', shop: 'Shop', wilds: 'The Wilds', adventure: 'Quest Board', build: 'Builder Land', tools: 'Math Workshop', tower: 'Infinity Tower', fusion: 'Fusion Lab', arcade: 'Arcade' };
   const home = document.getElementById('screen-home'), main = document.getElementById('main-game-ui'), $ = id => document.getElementById(id);
@@ -42,7 +43,7 @@
     ${SPOTS.map(s => `<span class="tag" id="tag-${s.id}" style="left:${s.x}%;top:${s.y - (s.cave ? 4 : 0)}%">${s.name}</span>`).join('')}
     <button type="button" class="walker" id="walker" aria-label="Your pet"></button></div></div>
     <div class="plate" id="plate"></div>
-    <div class="dock"><button type="button" onclick="toggleQuestBoard(true)">${ICON.quests}<span>Quests</span><em class="bang" id="dock-quest" hidden>!</em></button><button type="button" onclick="toggleLeaderboard(true)">${ICON.ranks}<span>Ranks</span></button><button type="button" onclick="showMailbox()">${ICON.mail}<span>Mail</span><em class="bang" id="dock-mail" hidden>!</em></button></div>
+    <div class="dock"><button type="button" onclick="toggleQuestBoard(true)">${ICON.quests}<span>Quests</span><em class="bang" id="dock-quest" hidden>!</em></button><button type="button" id="dock-events-btn" onclick="EventCave.open()">${ICON.events}<span>Events</span><em class="bang" id="dock-events" hidden>!</em></button><button type="button" onclick="toggleLeaderboard(true)">${ICON.ranks}<span>Ranks</span></button><button type="button" onclick="showMailbox()">${ICON.mail}<span>Mail</span><em class="bang" id="dock-mail" hidden>!</em></button></div>
     <div class="bottom"><div class="squad" id="squad-bar"></div><button type="button" class="go" id="go-btn">${ICON.swords}<span>Explore</span></button></div>`;
 
   function refresh() {
@@ -62,7 +63,7 @@
   const view = $('map-view'); let moved = 0, drag = null;
   view.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') drag = { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop }; moved = 0; });
   addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy)); view.scrollLeft = drag.l - dx; view.scrollTop = drag.t - dy; }); addEventListener('pointerup', () => { drag = null; });
-  home.querySelectorAll('.spot').forEach(b => { b.onclick = () => { if (moved > 8) return; b.classList.add('pressed'); if (window.GameSound) GameSound.play(GameSound.UI, 'open'); setTimeout(() => { b.classList.remove('pressed'); travel(() => switchTab(b.dataset.go)); }, 130); }; });
+  home.querySelectorAll('.spot').forEach(b => { b.onclick = () => { if (moved > 8) return; b.classList.add('pressed'); if (window.GameSound) GameSound.play(GameSound.UI, 'open'); setTimeout(() => { b.classList.remove('pressed'); travel(() => b.id === 'spot-wilds' && window.EventCave ? EventCave.open() : switchTab(b.dataset.go)); }, 130); }; });
   $('walker').onclick = () => { if (moved < 9) switchTab('hub'); };
   $('go-btn').onclick = () => travel(() => { switchTab('wilds'); startExploration(); });
   /* quick curtain so moving between places feels like travelling */
