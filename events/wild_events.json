@@ -6,11 +6,244 @@
       "story": "The numbers of Sunny Meadow have blown away! Help the meadow pets bring them home.",
       "picture": "KatieDro",
       "steps": [
-        { "land": "meadow", "who": { "name": "KatieDro", "pet": "KatieDro" }, "say": ["Hello, explorer! A big wind blew our number stones away.", "Can you find 5 of them in the grass?"], "task": { "type": "collect", "count": 5, "item": "🔢", "name": "number stones" }, "thanks": "You found them all! Now we need to put them in order." },
-        { "land": "meadow", "who": { "name": "KingBear", "pet": "KingBear" }, "say": ["I can only count with my paws!", "Will you solve 3 problems for me?"], "task": { "type": "solve", "count": 3 }, "thanks": "Wow, you are quick! One last job." },
-        { "land": "meadow", "who": { "name": "Kaylight", "pet": "Kaylight" }, "say": ["Wild pets are hiding our numbers.", "Win 2 battles and they will give them back."], "task": { "type": "beat", "count": 2 }, "thanks": "The meadow can count again. You are our hero!" }
+        {
+          "land": "meadow",
+          "who": {
+            "name": "KatieDro",
+            "pet": "KatieDro"
+          },
+          "say": [
+            "Hello, explorer! A big wind blew our number stones away.",
+            "Can you find 5 of them in the grass?"
+          ],
+          "task": {
+            "type": "collect",
+            "count": 5,
+            "item": "🔢",
+            "name": "number stones"
+          },
+          "thanks": "You found them all! Now we need to put them in order."
+        },
+        {
+          "land": "meadow",
+          "who": {
+            "name": "KingBear",
+            "pet": "KingBear"
+          },
+          "say": [
+            "I can only count with my paws!",
+            "Will you solve 3 problems for me?"
+          ],
+          "task": {
+            "type": "solve",
+            "count": 3
+          },
+          "thanks": "Wow, you are quick! One last job."
+        },
+        {
+          "land": "meadow",
+          "who": {
+            "name": "Kaylight",
+            "pet": "Kaylight"
+          },
+          "say": [
+            "Wild pets are hiding our numbers.",
+            "Win 2 battles and they will give them back."
+          ],
+          "task": {
+            "type": "beat",
+            "count": 2
+          },
+          "thanks": "The meadow can count again. You are our hero!"
+        }
       ],
-      "reward": { "bp": 200, "item": "health_potion", "itemCount": 2 }
+      "reward": {
+        "bp": 200,
+        "item": "health_potion",
+        "itemCount": 2
+      }
+    },
+    {
+      "id": "grand_tour",
+      "title": "The Grand World Tour",
+      "story": "A bright star lantern broke into pieces! Visit all 10 new lands and light it again.",
+      "picture": "Parolboar",
+      "steps": [
+        {
+          "land": "candy",
+          "who": {
+            "name": "Kaylight",
+            "pet": "Kaylight"
+          },
+          "say": [
+            "Oh no! Our star lantern broke and its lights flew away.",
+            "Help me find 5 sweet lights in the candy grass!"
+          ],
+          "task": {
+            "type": "collect",
+            "count": 5,
+            "item": "🍬",
+            "name": "sweet lights"
+          },
+          "thanks": "Yum! One part of the star glows again."
+        },
+        {
+          "land": "reef",
+          "who": {
+            "name": "CaidICE",
+            "pet": "CaidICE"
+          },
+          "say": [
+            "Blub! Some lights sank to the sea floor.",
+            "Can you bring me 5 shining pearls?"
+          ],
+          "task": {
+            "type": "collect",
+            "count": 5,
+            "item": "🫧",
+            "name": "shining pearls"
+          },
+          "thanks": "They sparkle like stars! Next stop: the Moon!"
+        },
+        {
+          "land": "moon",
+          "who": {
+            "name": "Foxy",
+            "pet": "Foxy"
+          },
+          "say": [
+            "3, 2, 1... Our rocket has no power.",
+            "Solve 4 problems to launch it!"
+          ],
+          "task": {
+            "type": "solve",
+            "count": 4
+          },
+          "thanks": "Blast off! I can see a light in the desert."
+        },
+        {
+          "land": "desert",
+          "who": {
+            "name": "CaraBrown",
+            "pet": "CaraBrown"
+          },
+          "say": [
+            "It is hot here! The sand hid the next lights.",
+            "Please dig up 5 gold coins."
+          ],
+          "task": {
+            "type": "collect",
+            "count": 5,
+            "item": "🪙",
+            "name": "gold coins"
+          },
+          "thanks": "Shiny! The jungle is calling you."
+        },
+        {
+          "land": "jungle",
+          "who": {
+            "name": "Blackbear",
+            "pet": "Blackbear"
+          },
+          "say": [
+            "The old temple is guarded.",
+            "Win 2 battles to open the door!"
+          ],
+          "task": {
+            "type": "beat",
+            "count": 2
+          },
+          "thanks": "You did it! The door is open."
+        },
+        {
+          "land": "maple",
+          "who": {
+            "name": "KingBear",
+            "pet": "KingBear"
+          },
+          "say": [
+            "The wind blew my leaves everywhere.",
+            "Find 6 red leaves for the lantern."
+          ],
+          "task": {
+            "type": "collect",
+            "count": 6,
+            "item": "🍁",
+            "name": "red leaves"
+          },
+          "thanks": "Beautiful! They make a warm light."
+        },
+        {
+          "land": "blossom",
+          "who": {
+            "name": "Dave",
+            "pet": "Dave"
+          },
+          "say": [
+            "Welcome to the garden!",
+            "Solve 4 problems to make the trees bloom."
+          ],
+          "task": {
+            "type": "solve",
+            "count": 4
+          },
+          "thanks": "Look at all the pink flowers!"
+        },
+        {
+          "land": "swamp",
+          "who": {
+            "name": "Lily",
+            "pet": "Lily"
+          },
+          "say": [
+            "Shh... Wild pets took the next light.",
+            "Try to catch 1 wild pet, and it will show you the way."
+          ],
+          "task": {
+            "type": "catch",
+            "count": 1
+          },
+          "thanks": "Your new friend found it!"
+        },
+        {
+          "land": "pumpkin",
+          "who": {
+            "name": "Noahsaur",
+            "pet": "Noahsaur"
+          },
+          "say": [
+            "It is so dark here!",
+            "Find 6 candles to light the path."
+          ],
+          "task": {
+            "type": "collect",
+            "count": 6,
+            "item": "🕯️",
+            "name": "candles"
+          },
+          "thanks": "Now everyone can see. Only one light is left!"
+        },
+        {
+          "land": "cloud",
+          "who": {
+            "name": "Oxy",
+            "pet": "Oxy"
+          },
+          "say": [
+            "You came all the way up here!",
+            "Solve 5 problems and the star will shine again!"
+          ],
+          "task": {
+            "type": "solve",
+            "count": 5
+          },
+          "thanks": "The star lantern is alive! Parolboar wants to join you."
+        }
+      ],
+      "reward": {
+        "bp": 1000,
+        "pet": "Parolboar"
+      }
     },
     {
       "id": "luxosaur_3d",
@@ -18,14 +251,111 @@
       "story": "Travel through time and across all six lands to find the ancient Dinosaur of Light!",
       "picture": "Luxosaur",
       "steps": [
-        { "land": "meadow", "who": { "name": "Dr. Chronos", "emoji": "👨‍🔬" }, "say": ["The time engine is cold!", "Solve 3 problems to warm it up."], "task": { "type": "solve", "count": 3 }, "thanks": "It is humming! Go to Whisper Forest. A rift has opened there." },
-        { "land": "forest", "who": { "name": "Rift Shadow", "emoji": "🌑" }, "say": ["The rift is leaking shadow crystals.", "Gather 5 of them before they spread!"], "task": { "type": "collect", "count": 5, "item": "🔮", "name": "shadow crystals" }, "thanks": "The rift is steady. Cold air is coming from Frost Peaks." },
-        { "land": "frost", "who": { "name": "Ice Mammoth", "emoji": "🦣" }, "say": ["The path is frozen!", "Solve 4 problems to melt the ice."], "task": { "type": "solve", "count": 4 }, "thanks": "Drip, drip! The ice is gone. Follow the water to Coral Coast." },
-        { "land": "coast", "who": { "name": "Ancient Swamper", "emoji": "🐊" }, "say": ["Dinosaur eggs washed up on my beach.", "Find 6 eggs for me and I will let you pass."], "task": { "type": "collect", "count": 6, "item": "🥚", "name": "dinosaur eggs" }, "thanks": "All safe! One egg feels warm. Take it to Ember Crater." },
-        { "land": "ember", "who": { "name": "Magma Guardian", "emoji": "🔥" }, "say": ["Only the strong may cross the crater.", "Win 3 battles to show me."], "task": { "type": "beat", "count": 3 }, "thanks": "You are strong and brave. The light is waiting in Starlight Ruins." },
-        { "land": "starlight", "who": { "name": "Ancient Guardian", "emoji": "💀" }, "say": ["I have waited for ages...", "Answer 5 questions and wake the Dinosaur of Light!"], "task": { "type": "solve", "count": 5 }, "thanks": "The light returns! Luxosaur chooses you." }
+        {
+          "land": "meadow",
+          "who": {
+            "name": "Dr. Chronos",
+            "emoji": "👨‍🔬"
+          },
+          "say": [
+            "The time engine is cold!",
+            "Solve 3 problems to warm it up."
+          ],
+          "task": {
+            "type": "solve",
+            "count": 3
+          },
+          "thanks": "It is humming! Go to Whisper Forest. A rift has opened there."
+        },
+        {
+          "land": "forest",
+          "who": {
+            "name": "Rift Shadow",
+            "emoji": "🌑"
+          },
+          "say": [
+            "The rift is leaking shadow crystals.",
+            "Gather 5 of them before they spread!"
+          ],
+          "task": {
+            "type": "collect",
+            "count": 5,
+            "item": "🔮",
+            "name": "shadow crystals"
+          },
+          "thanks": "The rift is steady. Cold air is coming from Frost Peaks."
+        },
+        {
+          "land": "frost",
+          "who": {
+            "name": "Ice Mammoth",
+            "emoji": "🦣"
+          },
+          "say": [
+            "The path is frozen!",
+            "Solve 4 problems to melt the ice."
+          ],
+          "task": {
+            "type": "solve",
+            "count": 4
+          },
+          "thanks": "Drip, drip! The ice is gone. Follow the water to Coral Coast."
+        },
+        {
+          "land": "coast",
+          "who": {
+            "name": "Ancient Swamper",
+            "emoji": "🐊"
+          },
+          "say": [
+            "Dinosaur eggs washed up on my beach.",
+            "Find 6 eggs for me and I will let you pass."
+          ],
+          "task": {
+            "type": "collect",
+            "count": 6,
+            "item": "🥚",
+            "name": "dinosaur eggs"
+          },
+          "thanks": "All safe! One egg feels warm. Take it to Ember Crater."
+        },
+        {
+          "land": "ember",
+          "who": {
+            "name": "Magma Guardian",
+            "emoji": "🔥"
+          },
+          "say": [
+            "Only the strong may cross the crater.",
+            "Win 3 battles to show me."
+          ],
+          "task": {
+            "type": "beat",
+            "count": 3
+          },
+          "thanks": "You are strong and brave. The light is waiting in Starlight Ruins."
+        },
+        {
+          "land": "starlight",
+          "who": {
+            "name": "Ancient Guardian",
+            "emoji": "💀"
+          },
+          "say": [
+            "I have waited for ages...",
+            "Answer 5 questions and wake the Dinosaur of Light!"
+          ],
+          "task": {
+            "type": "solve",
+            "count": 5
+          },
+          "thanks": "The light returns! Luxosaur chooses you."
+        }
       ],
-      "reward": { "bp": 500, "pet": "Luxosaur" }
+      "reward": {
+        "bp": 500,
+        "pet": "Luxosaur"
+      }
     },
     {
       "id": "new_year_2027",
@@ -35,10 +365,46 @@
       "start": "2027-01-01",
       "end": "2027-01-17",
       "steps": [
-        { "land": "starlight", "who": { "name": "Pilandoc", "pet": "Pilandoc" }, "say": ["Happy New Year, explorer!", "The party stars fell down. Please catch 8 of them."], "task": { "type": "collect", "count": 8, "item": "🌟", "name": "party stars" }, "thanks": "They still sparkle! Now help me count down to midnight." },
-        { "land": "starlight", "who": { "name": "Pilandoc", "pet": "Pilandoc" }, "say": ["5, 4, 3, 2, 1...", "Solve 5 problems to light the fireworks!"], "task": { "type": "solve", "count": 5 }, "thanks": "BOOM! What a beautiful sky. Happy New Year!" }
+        {
+          "land": "starlight",
+          "who": {
+            "name": "Pilandoc",
+            "pet": "Pilandoc"
+          },
+          "say": [
+            "Happy New Year, explorer!",
+            "The party stars fell down. Please catch 8 of them."
+          ],
+          "task": {
+            "type": "collect",
+            "count": 8,
+            "item": "🌟",
+            "name": "party stars"
+          },
+          "thanks": "They still sparkle! Now help me count down to midnight."
+        },
+        {
+          "land": "starlight",
+          "who": {
+            "name": "Pilandoc",
+            "pet": "Pilandoc"
+          },
+          "say": [
+            "5, 4, 3, 2, 1...",
+            "Solve 5 problems to light the fireworks!"
+          ],
+          "task": {
+            "type": "solve",
+            "count": 5
+          },
+          "thanks": "BOOM! What a beautiful sky. Happy New Year!"
+        }
       ],
-      "reward": { "bp": 300, "item": "stamina_potion", "itemCount": 3 }
+      "reward": {
+        "bp": 300,
+        "item": "stamina_potion",
+        "itemCount": 3
+      }
     }
   ]
 }

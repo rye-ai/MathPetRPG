@@ -2,13 +2,15 @@
   "pets": [
     "evolutions.json",
     "missingpets.json",
-    "pet_lore.json",
     "luzon.json",
-    "mutated_pets.json"
+    "mutated_pets.json",
+    "philippines.json",
+    "custom_pets.json"
   ],
   "enemies": [
     "boss.json",
-    "forest.json"
+    "forest.json",
+    "custom_monsters.json"
   ],
   "items": [
     "schoolgear.json",
@@ -30,7 +32,9 @@
     "quests/worldboss1.json"
   ],
   "questions": {
-    "grade_1": ["1.json"],
+    "grade_1": [
+      "1.json"
+    ],
     "grade_2": [
       "Addition and Subtraction Fluency.json",
       "Addition up to hundred.json",
@@ -42,10 +46,16 @@
       "Reading Time.json",
       "odd or even.json"
     ],
-    "grade_6": ["Median, Mode, Range.json"],
-    "grade_K": ["Counting Up to 10.json"]
+    "grade_6": [
+      "Median, Mode, Range.json"
+    ],
+    "grade_K": [
+      "Counting Up to 10.json"
+    ]
   },
   "tests": {
-    "grade_2": ["test_Place_Value.json"]
+    "grade_2": [
+      "test_Place_Value.json"
+    ]
   }
 }
