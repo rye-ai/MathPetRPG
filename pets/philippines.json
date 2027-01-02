@@ -1,0 +1,1011 @@
+[
+  {
+    "id": "family_ph_28",
+    "base": {
+      "id": "ph_28",
+      "name": "Bulacanite",
+      "rarity": "uncommon",
+      "element": "earth",
+      "baseHP": 55,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/28.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Bulacanite",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 115,
+        "rarity": "rare",
+        "element": "earth",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/29.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Bulacanite",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 180,
+        "rarity": "epic",
+        "element": "earth",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/30.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_31",
+    "base": {
+      "id": "ph_31",
+      "name": "Cagayanwave",
+      "rarity": "common",
+      "element": "water",
+      "baseHP": 45,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/31.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Cagayanwave",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 105,
+        "rarity": "uncommon",
+        "element": "water",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/32.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Cagayanwave",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 170,
+        "rarity": "rare",
+        "element": "water",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/33.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_34",
+    "base": {
+      "id": "ph_34",
+      "name": "Cavitedove",
+      "rarity": "common",
+      "element": "wind",
+      "baseHP": 45,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/34.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Cavitedove",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 105,
+        "rarity": "uncommon",
+        "element": "wind",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/35.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Cavitedove",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 170,
+        "rarity": "rare",
+        "element": "wind",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/36.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_37",
+    "base": {
+      "id": "ph_37",
+      "name": "Benguetglow",
+      "rarity": "rare",
+      "element": "light",
+      "baseHP": 65,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/37.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Benguetglow",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 125,
+        "rarity": "rare",
+        "element": "light",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/38.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Benguetglow",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 190,
+        "rarity": "epic",
+        "element": "light",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/39.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_43",
+    "base": {
+      "id": "ph_43",
+      "name": "Ilocowind",
+      "rarity": "uncommon",
+      "element": "wind",
+      "baseHP": 55,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/43.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Ilocowind",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 115,
+        "rarity": "rare",
+        "element": "wind",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/44.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Ilocowind",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 180,
+        "rarity": "epic",
+        "element": "wind",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/45.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_46",
+    "base": {
+      "id": "ph_46",
+      "name": "Viganite",
+      "rarity": "rare",
+      "element": "earth",
+      "baseHP": 65,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/46.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Viganite",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 125,
+        "rarity": "rare",
+        "element": "earth",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/47.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Viganite",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 190,
+        "rarity": "epic",
+        "element": "earth",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/48.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_49",
+    "base": {
+      "id": "ph_49",
+      "name": "Isabelizard",
+      "rarity": "common",
+      "element": "grass",
+      "baseHP": 45,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/49.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Isabelizard",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 105,
+        "rarity": "uncommon",
+        "element": "grass",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/50.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Isabelizard",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 170,
+        "rarity": "rare",
+        "element": "grass",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/51.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_52",
+    "base": {
+      "id": "ph_52",
+      "name": "Lagunatoad",
+      "rarity": "common",
+      "element": "earth",
+      "baseHP": 45,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/52.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Lagunatoad",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 105,
+        "rarity": "uncommon",
+        "element": "earth",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/53.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Lagunatoad",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 170,
+        "rarity": "rare",
+        "element": "earth",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/54.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_55",
+    "base": {
+      "id": "ph_55",
+      "name": "Launiosurf",
+      "rarity": "rare",
+      "element": "water",
+      "baseHP": 65,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/55.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Launiosurf",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 125,
+        "rarity": "rare",
+        "element": "water",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/56.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Launiosurf",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 190,
+        "rarity": "epic",
+        "element": "water",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/57.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_58",
+    "base": {
+      "id": "ph_58",
+      "name": "Lakecatfin",
+      "rarity": "common",
+      "element": "water",
+      "baseHP": 45,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/58.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Lakecatfin",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 105,
+        "rarity": "uncommon",
+        "element": "water",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/59.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Lakecatfin",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 170,
+        "rarity": "rare",
+        "element": "water",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/60.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_61",
+    "base": {
+      "id": "ph_61",
+      "name": "Masbatoad",
+      "rarity": "common",
+      "element": "shadow",
+      "baseHP": 45,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/61.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Masbatoad",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 105,
+        "rarity": "uncommon",
+        "element": "shadow",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/62.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Masbatoad",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 170,
+        "rarity": "rare",
+        "element": "shadow",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/63.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_64",
+    "base": {
+      "id": "ph_64",
+      "name": "Kalingatail",
+      "rarity": "uncommon",
+      "element": "normal",
+      "baseHP": 55,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/64.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Kalingatail",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 115,
+        "rarity": "rare",
+        "element": "normal",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/65.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Kalingatail",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 180,
+        "rarity": "epic",
+        "element": "normal",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/66.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_67",
+    "base": {
+      "id": "ph_67",
+      "name": "Palayfawn",
+      "rarity": "uncommon",
+      "element": "grass",
+      "baseHP": 55,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/67.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Palayfawn",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 115,
+        "rarity": "rare",
+        "element": "grass",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/68.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Palayfawn",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 180,
+        "rarity": "epic",
+        "element": "grass",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/69.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_70",
+    "base": {
+      "id": "ph_70",
+      "name": "Vizcayorange",
+      "rarity": "rare",
+      "element": [
+        "fire",
+        "grass"
+      ],
+      "baseHP": 65,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/70.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Vizcayorange",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 125,
+        "rarity": "rare",
+        "element": [
+          "fire",
+          "grass"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/71.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Vizcayorange",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 190,
+        "rarity": "epic",
+        "element": [
+          "fire",
+          "grass"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/72.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_73",
+    "base": {
+      "id": "ph_73",
+      "name": "Mindorox",
+      "rarity": "uncommon",
+      "element": "shadow",
+      "baseHP": 55,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/73.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Mindorox",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 115,
+        "rarity": "rare",
+        "element": "shadow",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/74.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Mindorox",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 180,
+        "rarity": "epic",
+        "element": "shadow",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/75.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_76",
+    "base": {
+      "id": "ph_76",
+      "name": "Palomarina",
+      "rarity": "rare",
+      "element": "ice",
+      "baseHP": 65,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/76.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Palomarina",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 125,
+        "rarity": "rare",
+        "element": "ice",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/77.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Palomarina",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 190,
+        "rarity": "epic",
+        "element": "ice",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/78.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_79",
+    "base": {
+      "id": "ph_79",
+      "name": "Pangoleaf",
+      "rarity": "rare",
+      "element": [
+        "grass",
+        "wind"
+      ],
+      "baseHP": 65,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/79.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Pangoleaf",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 125,
+        "rarity": "rare",
+        "element": [
+          "grass",
+          "wind"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/80.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Pangoleaf",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 190,
+        "rarity": "epic",
+        "element": [
+          "grass",
+          "wind"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/81.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_82",
+    "base": {
+      "id": "ph_82",
+      "name": "Parolboar",
+      "rarity": "event",
+      "element": [
+        "fire",
+        "light"
+      ],
+      "baseHP": 90,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/82.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾",
+      "home": "none"
+    },
+    "evolutions": [
+      {
+        "name": "Parolboar",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 150,
+        "rarity": "epic",
+        "element": [
+          "fire",
+          "light"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/83.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Parolboar",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 215,
+        "rarity": "legendary",
+        "element": [
+          "fire",
+          "light"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/84.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_85",
+    "base": {
+      "id": "ph_85",
+      "name": "Islandcobra",
+      "rarity": "rare",
+      "element": "water",
+      "baseHP": 65,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/85.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Islandcobra",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 125,
+        "rarity": "rare",
+        "element": "water",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/86.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Islandcobra",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 190,
+        "rarity": "epic",
+        "element": "water",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/87.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_88",
+    "base": {
+      "id": "ph_88",
+      "name": "Pahiyasun",
+      "rarity": "rare",
+      "element": [
+        "light",
+        "grass"
+      ],
+      "baseHP": 65,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/88.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Pahiyasun",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 125,
+        "rarity": "rare",
+        "element": [
+          "light",
+          "grass"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/89.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Pahiyasun",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 190,
+        "rarity": "epic",
+        "element": [
+          "light",
+          "grass"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/90.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_91",
+    "base": {
+      "id": "ph_91",
+      "name": "Romblonite",
+      "rarity": "epic",
+      "element": [
+        "earth",
+        "ice"
+      ],
+      "baseHP": 80,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/91.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Romblonite",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 140,
+        "rarity": "epic",
+        "element": [
+          "earth",
+          "ice"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/92.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Romblonite",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 205,
+        "rarity": "legendary",
+        "element": [
+          "earth",
+          "ice"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/93.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_94",
+    "base": {
+      "id": "ph_94",
+      "name": "Rizalrock",
+      "rarity": "common",
+      "element": "normal",
+      "baseHP": 45,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/94.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Rizalrock",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 105,
+        "rarity": "uncommon",
+        "element": "normal",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/95.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Rizalrock",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 170,
+        "rarity": "rare",
+        "element": "normal",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/96.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_97",
+    "base": {
+      "id": "ph_97",
+      "name": "Samarfrost",
+      "rarity": "uncommon",
+      "element": "ice",
+      "baseHP": 55,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/97.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Samarfrost",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 115,
+        "rarity": "rare",
+        "element": "ice",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/98.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Samarfrost",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 180,
+        "rarity": "epic",
+        "element": "ice",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/99.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_100",
+    "base": {
+      "id": "ph_100",
+      "name": "Palawanitor",
+      "rarity": "uncommon",
+      "element": "electric",
+      "baseHP": 55,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/100.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Palawanitor",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 115,
+        "rarity": "rare",
+        "element": "electric",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/101.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Palawanitor",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 180,
+        "rarity": "epic",
+        "element": "electric",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/102.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_103",
+    "base": {
+      "id": "ph_103",
+      "name": "Gintomouse",
+      "rarity": "common",
+      "element": "electric",
+      "baseHP": 45,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/103.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Gintomouse",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 105,
+        "rarity": "uncommon",
+        "element": "electric",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/104.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Gintomouse",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 170,
+        "rarity": "rare",
+        "element": "electric",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/105.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_106",
+    "base": {
+      "id": "ph_106",
+      "name": "Fortfish",
+      "rarity": "uncommon",
+      "element": [
+        "water",
+        "earth"
+      ],
+      "baseHP": 55,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/106.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Fortfish",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 115,
+        "rarity": "rare",
+        "element": [
+          "water",
+          "earth"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/107.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Fortfish",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 180,
+        "rarity": "epic",
+        "element": [
+          "water",
+          "earth"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/108.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  },
+  {
+    "id": "family_ph_109",
+    "base": {
+      "id": "ph_109",
+      "name": "Siquifairy",
+      "rarity": "rare",
+      "element": [
+        "electric",
+        "wind"
+      ],
+      "baseHP": 65,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/109.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾"
+    },
+    "evolutions": [
+      {
+        "name": "Siquifairy",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 125,
+        "rarity": "rare",
+        "element": [
+          "electric",
+          "wind"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/110.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Siquifairy",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 190,
+        "rarity": "epic",
+        "element": [
+          "electric",
+          "wind"
+        ],
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/pets/luzon/111.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  }
+]

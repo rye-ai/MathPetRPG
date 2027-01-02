@@ -1361,6 +1361,8 @@ body {
    <link rel="stylesheet" href="layout.css">
   <link rel="stylesheet" href="rpg.css">
   <link rel="stylesheet" href="world3d.css">
+<link rel="stylesheet" href="staff.css">
+<link rel="stylesheet" href="buildworld.css">
  </head>
  <body><!-- Login Screen -->
   <div class="login-overlay" id="login-overlay">
@@ -1419,7 +1421,7 @@ body {
                 
                 <!-- MISSING INPUTS ADDED HERE -->
                 <input type="text" id="admin-boss-img" class="login-input" placeholder="Image URL (e.g. https://...)" style="background:#4a5568; color:white; border-color:#718096;">
-                <input type="text" id="admin-boss-reward" class="login-input" placeholder="Reward JSON URL" value="events/boss_reward.json" style="background:#4a5568; color:white; border-color:#718096;">
+                <input type="text" id="admin-boss-reward" class="login-input" placeholder="Reward JSON URL" value="events/quests/worldboss1.json" style="background:#4a5568; color:white; border-color:#718096;">
                 
                 <div style="margin:15px 0; background:#1a202c; padding:10px; border-radius:10px;">
                     <label style="font-weight:bold; color:#f6ad55; display:block; margin-bottom:5px;">Target:</label>
@@ -1614,7 +1616,7 @@ body {
                             <input type="text" id="t-boss-img" class="login-input" placeholder="Image URL" 
                                    style="grid-column: span 2; background:#4a5568; color:white; border-color:#718096;">
                                    
-                            <input type="text" id="t-boss-reward-url" class="login-input" placeholder="Reward JSON" value="events/boss_reward.json" 
+                            <input type="text" id="t-boss-reward-url" class="login-input" placeholder="Reward JSON" value="events/quests/worldboss1.json" 
                                    style="grid-column: span 2; background:#4a5568; color:white; border-color:#718096;">
                         </div>
                         
@@ -1651,39 +1653,9 @@ body {
        </div>
 
        <!-- Modals included inside dashboard -->
-       <div id="topic-manager-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; z-index:2200;">
-           <div style="background:white; padding:30px; border-radius:15px; width:500px; max-width:90%;">
-               <h2 style="font-size:22px; font-weight:bold; color:#5a67d8; margin-bottom:10px;">Manage Student</h2>
-               <p id="tm-student-name" style="font-weight:bold; color:#2d3748; margin-bottom:10px;">Student: -</p>
-               <div style="margin-bottom:15px; background:#e0f2fe; padding:10px; border-radius:8px; border:1px solid #7dd3fc;">
-                   <label style="font-weight:bold; color:#0369a1; font-size:12px; display:block; margin-bottom:5px;">Currently Assigned Lessons:</label>
-                   <div id="tm-current-assignments" style="display:flex; flex-wrap:wrap; max-height:80px; overflow-y:auto;"><span style="color:#64748b; font-size:12px;">Loading...</span></div>
-               </div>
-               <div style="margin-bottom:15px; background:#f7fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
-                   <label style="font-weight:bold; color:#4a5568; font-size:14px;">Select Grade Source:</label>
-                   <select id="tm-grade-select" style="width:100%; padding:8px; margin-top:5px; border:1px solid #cbd5e0; border-radius:5px;" onchange="refreshTopicManagerUI()">
-                       <option value="K">K</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
-                   </select>
-               </div>
-               <div id="tm-topic-list" style="max-height:200px; overflow-y:auto; border:1px solid #eee; padding:10px; border-radius:5px; margin-bottom:20px;">Loading...</div>
-               <div style="display:flex; gap:10px;">
-                   <button class="action-btn blue" onclick="saveStudentTopics()">Save Changes</button>
-                   <button class="action-btn red" onclick="document.getElementById('topic-manager-modal').style.display='none'">Cancel</button>
-               </div>
-           </div>
-       </div>
+       
 
-       <div class="modal-overlay" id="teacher-delete-modal" style="z-index:2300;">
-           <div class="confirm-modal delete-confirm-modal">
-               <div style="font-size: 60px;">🗑️</div>
-               <h2 style="color: #e53e3e;">Delete Account?</h2>
-               <p>Delete <strong id="delete-student-name-display">STUDENT</strong>?</p>
-               <div class="confirm-buttons">
-                   <button class="confirm-btn no" onclick="document.getElementById('teacher-delete-modal').classList.remove('active');">Cancel</button> 
-                   <button class="confirm-btn yes" id="delete-student-confirm-btn" onclick="confirmDeleteStudent()">Delete</button>
-               </div>
-           </div>
-       </div>
+       
    </div>
        <!-- Modals included inside dashboard -->
        
@@ -2386,7 +2358,7 @@ body {
   </div>
   <div class="modal-overlay" id="arena-modal"><div class="confirm-modal"><div style="font-size: 60px; margin-bottom: 10px;">🏟️</div><h2 style="color: #d69e2e;">Championship Arena</h2><p style="font-weight: bold; font-size: 18px;">Challenge a Powerful Champion?</p><div style="background: #fffbeb; padding: 15px; border-radius: 10px; border: 2px solid #fbd38d; margin: 15px 0; text-align: left;"><div>🎟️ <strong>Ticket Cost:</strong> 1</div><div id="arena-ticket-display" style="color: #744210; font-size: 14px; margin-bottom: 10px;">(You have: 0)</div><hr style="border-color: #fbd38d; margin: 10px 0;"><div style="font-size: 14px;"><div>🏆 <strong>Win:</strong> Rare, Epic, or Legendary Egg</div><div style="color: #e53e3e;">💀 <strong>Lose:</strong> -20 Stamina</div></div></div><div class="confirm-buttons"><button class="confirm-btn no" onclick="closeArenaModal()">Leave</button> <button class="confirm-btn yes" id="enter-arena-btn" style="background: #d69e2e;">Fight! ⚔️</button></div></div></div>
   <div class="modal-overlay" id="replace-move-modal"><div class="confirm-modal"><h2 style="color: #4299e1;">🧠 Move Relearner</h2><p>Your pet already knows 4 moves!</p><p style="font-size: 14px; color: #718096;">Select a move to <strong>forget</strong> to learn <strong id="new-move-name" style="color: #48bb78;">New Move</strong>:</p><div id="replace-move-list" class="move-replace-list"></div><div class="confirm-buttons"><button class="confirm-btn no" onclick="closeReplaceModal()">Cancel</button></div></div></div>
-  <div class="modal-overlay" id="teacher-delete-modal"><div class="confirm-modal delete-confirm-modal"><div style="font-size: 60px; margin-bottom: 10px;">🗑️</div><h2 style="color: #e53e3e;">Delete Student Account?</h2><p style="font-weight: bold; font-size: 18px;">Are you sure you want to delete account: <strong id="delete-student-name-display">STUDENT_NAME</strong>?</p><div class="confirm-warning">🚨 WARNING: All associated data will be permanently lost! This cannot be undone.</div><div class="confirm-buttons"><button class="confirm-btn no" onclick="document.getElementById('teacher-delete-modal').classList.remove('active');">Cancel</button> <button class="confirm-btn yes" id="delete-student-confirm-btn" onclick="confirmDeleteStudent()">Yes, Delete Permanently</button></div></div></div>
+  
   <div id="evolution-modal"><div id="evo-message-1" class="evo-message" style="transition: opacity 1s;">...The aura is changing...</div><div id="evo-pet-container" class="evo-pet-visual"></div><div id="evo-message-2" class="evo-message" style="transition: opacity 1s; margin-top: 40px;"></div><button id="evo-continue-btn" class="action-btn green" style="width:200px; padding:12px; margin-top: 40px; display:none;">Continue</button></div>
   <div class="modal-overlay" id="quantity-modal"><div class="confirm-modal"><h2 id="qty-item-name" style="color: #48bb78;">Buy Item</h2><div id="qty-item-visual" class="pet-preview" style="font-size: 50px;">🛒</div><p id="qty-cost-display" style="font-weight: bold; font-size: 16px; color:#92400e; margin-bottom: 20px;">Cost: 0 BP</p><label for="quantity-slider" id="quantity-label" style="display:block; font-weight:bold; margin-bottom:10px;">Quantity: 1</label><input type="range" id="quantity-slider" min="1" max="1" value="1" style="width: 100%; height: 25px; cursor: pointer;"><div style="display:flex; justify-content:space-between; font-size:12px; color:#718096; margin-bottom:20px;"><span>1</span><span id="max-affordable-qty">Max: 1</span></div><div class="confirm-buttons"><button class="confirm-btn no" onclick="document.getElementById('quantity-modal').classList.remove('active');">Cancel</button> <button class="confirm-btn green" id="qty-buy-confirm-btn" style="background: #48bb78;">Buy 1 (0 BP)</button></div></div></div>
   
@@ -2534,7 +2506,7 @@ const SAVE_KEYS = {
     // --- 4. SOCIAL & QUESTS ---
     givenToday: 'gt', notifications: 'nt', starsReceived: 'sr', 
     badgeInventory: 'bin', isVisiting: 'iv', inBattle: 'ib', 
-    burstMode: 'bm', assignedExam: 'ax', selectedTopics: 'st',
+    burstMode: 'bm', assignedExam: 'ax', selectedTopics: 'stp',
     dailyQuests: 'dq', isFirstAttempt: 'ifa',
 
     // --- 5. BUILDER ENGINE ---
@@ -3073,6 +3045,7 @@ async function loadGitHubData() {
                 if (data) {
                     const processEntry = (entry) => {
                         const petBlueprint = entry.base ? entry.base : entry;
+                        if (!petBlueprint.id || !petBlueprint.name) return; // not a pet
                         const evolutions = entry.evolutions || null;
                         
                         // 3. LOGIC: If it's the mutation file, put it in 'mutated'.
@@ -3432,6 +3405,7 @@ async function saveProgressToFirebase() {
 
     console.log("🕒 Heartbeat Sync: Pushing compressed bundle...");
     const compressed = compressState(gameState);
+    hasUnsavedChanges = false; // changes made while this save is travelling mark it again
 
     try {
         const docRef = window.fbase.doc(window.db, "students", gameState.playerName);
@@ -3443,18 +3417,19 @@ async function saveProgressToFirebase() {
             lastSaved: new Date().toISOString() 
         });
         
-        hasUnsavedChanges = false; 
         return true;
-    } catch (e) { 
-        console.error("Firebase Sync Failed. If this is a new user, using setDoc instead...");
-        // Fallback for brand new users who don't have a document yet
-        const docRef = window.fbase.doc(window.db, "students", gameState.playerName);
-        await window.fbase.setDoc(docRef, { 
-            saveData: compressed, 
-            username: gameState.playerName,
-            teacherId: gameState.teacherId || ""
-        });
-        hasUnsavedChanges = false;
+    } catch (e) {
+        // Only a student with no record yet gets a new one. Any other problem (no internet, busy server) keeps the
+        // changes waiting for the next save, so the password, grade and lessons are never erased.
+        if (e && e.code === 'not-found') {
+            try {
+                await window.fbase.setDoc(window.fbase.doc(window.db, "students", gameState.playerName), {
+                    saveData: compressed, username: gameState.playerName, teacherId: gameState.teacherId || ""
+                }, { merge: true });
+                return true;
+            } catch (x) { console.error("Save failed, will try again", x); }
+        } else console.error("Save failed, will try again", e);
+        hasUnsavedChanges = true; return false;
     }
 }
 
@@ -4274,6 +4249,8 @@ async function adminPublishTool() {
         if (gameState.lastLoginDate !== today) {
             if (isConsecutiveDay(gameState.lastLoginDate, today)) { gameState.dailyStreak++; } else { gameState.dailyStreak = 1; }
             gameState.lastLoginDate = today;
+            gameState.stamina = 100;
+            updateStatsDisplay();
             saveGame();
             showDailyModal();
         }
@@ -5508,7 +5485,7 @@ function startGachaAnimation(pulls) {
         if(p.hp <= 0) { showToast("Your pet has fainted! Heal first.", "error"); return; }
         if(!p.isHatched) { showToast("You need a hatched pet!", "error"); return; }
         if(!p.powers || p.powers.length === 0) { showToast("You need at least 1 power!", "error"); return; }
-        if(gameState.stamina <= 0) { showToast("No Stamina! Study to get Energy.", "error"); return; }
+        if(gameState.stamina <= 0 && !(window.World3D && !World3D.state.failed)) { showToast("No energy left. Use an energy potion or come back tomorrow.", "error"); return; }
         
         // 2. Prepare Game State
         gameState.inBattle = false; 
@@ -6625,8 +6602,7 @@ let autoSaveInterval = null;
 if (autoSaveInterval) clearInterval(autoSaveInterval);
 autoSaveInterval = setInterval(() => {
     if (hasUnsavedChanges) {
-        saveProgressToFirebase();
-        hasUnsavedChanges = false;
+        saveProgressToFirebase(); // marks itself as saved, only when it worked
         console.log("🕒 Auto-Saved to Cloud");
         // Optional: showToast("Progress Saved", "info");
     }
@@ -7198,8 +7174,7 @@ function toggleTeacherLogin() {
     // 1. Calculate the Hash of what was typed
     const hashedInput = await sha256(inputPin);
 
-    // 2. Compare against the known Hash of "1030"
-    // Hash: 3691308f2a4c2f6983f2880d32e29c84e17067c9c043232c4cb72960e81726a4
+    // 2. Compare
     const SECRET_HASH = "3691308f2a4c2f6983f2880d32e29c84e17067c9c043232c4cb72960e81726a4";
 
     if (hashedInput === SECRET_HASH) { 
@@ -7665,7 +7640,7 @@ async function repairStudentWallet(username, mathCorrect) {
     }
     
     function renderCurrentAssignmentsList() {
-        const listContainer = document.getElementById('tm-current-assignments');
+        const listContainer = document.getElementById('tm-current-assignments'); if (!listContainer) return;
         if (!currentStudentData.assignedTopics || currentStudentData.assignedTopics.length === 0) { listContainer.innerHTML = '<span style="color:#94a3b8; font-size:12px;">No lessons assigned yet.</span>'; return; }
         listContainer.innerHTML = currentStudentData.assignedTopics.map(t => { let cleanName = t; if (t.includes('/')) cleanName = t.split('/').pop(); cleanName = cleanName.replace('.json', '').replace(/%20/g, ' '); if (t.startsWith('INTERNAL:')) cleanName = t.replace('INTERNAL:', '') + " (Built-in)"; return `<span class="assigned-topic-badge">${cleanName}</span>`; }).join('');
     }
@@ -9582,7 +9557,6 @@ async function loginTeacher() {
     if (!user || !pass) return showToast("Enter credentials", "error");
 
     // --- 1. CHECK IF ADMIN ---
-    // User: "admin", Password: "1030"
     const ADMIN_HASH = "3691308f2a4c2f6983f2880d32e29c84e17067c9c043232c4cb72960e81726a4"; 
     const inputHash = await sha256(pass);
 
@@ -12997,6 +12971,8 @@ async function syncGradeLevelLibrary() {
 <script src="spectacle.js" defer></script>
 <script src="quests3d.js" defer></script>
 <script src="polish.js" defer></script>
+<script src="staff.js" defer></script>
+<script src="buildworld.js" defer></script>
 <script src="home-live.js" defer></script>
 </body>
  </html>
