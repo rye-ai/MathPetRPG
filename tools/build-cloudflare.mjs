@@ -31,6 +31,6 @@ for (const top of ['questions', 'tests']) for (const g of fs.readdirSync(top)) {
   const list = fs.readdirSync(dir).map(name => ({ name, type: 'file', path: `${dir}/${name}`, download_url: RAW + [top, g, name].map(encodeURIComponent).join('/') }));
   fs.mkdirSync(`${out}/folder-lists/${top}`, { recursive: true }); fs.writeFileSync(`${out}/folder-lists/${dir}.json`, JSON.stringify(list));
 }
-// Let student devices remember pictures and sounds for a day, so pages open faster. The pet lists are left out, so new pets show up right away
-fs.writeFileSync(`${out}/_headers`, ['sprite', 'models', 'audio', 'vendor', ...['pets', 'enemies'].flatMap(t => fs.readdirSync(t, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => `${t}/${e.name}`))].map(d => `/${d}/*\n  Cache-Control: public, max-age=86400\n`).join('\n'));
+// Let student devices remember pictures and sounds, so pages open faster. The pet lists are left out, so new pets show up right away
+fs.writeFileSync(`${out}/_headers`, ['sprite', 'models', 'audio', 'vendor', ...['pets', 'enemies'].flatMap(t => fs.readdirSync(t, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => `${t}/${e.name}`))].map(d => `/${d}/*\n  Cache-Control: public, max-age=3600, stale-while-revalidate=604800\n`).join('\n'));
 console.log(`Ready: ${files} files`);

@@ -1,5 +1,6 @@
 [
  {
+  "id": "monster_01",
   "name": "Kittire",
   "rarity": "common",
   "element": "normal",
@@ -14,6 +15,7 @@
   ]
  },
  {
+  "id": "monster_02",
   "name": "CaidICE",
   "rarity": "common",
   "element": "ice",
@@ -28,6 +30,7 @@
   ]
  },
  {
+  "id": "monster_03",
   "name": "KatieDro",
   "rarity": "common",
   "element": "water",
@@ -42,6 +45,7 @@
   ]
  },
  {
+  "id": "monster_04",
   "name": "Royalion",
   "rarity": "common",
   "element": [
@@ -59,6 +63,7 @@
   ]
  },
  {
+  "id": "monster_05",
   "name": "KingBear",
   "rarity": "common",
   "element": [
@@ -76,6 +81,7 @@
   ]
  },
  {
+  "id": "monster_06",
   "name": "Kaifire",
   "rarity": "common",
   "element": [
@@ -93,6 +99,7 @@
   ]
  },
  {
+  "id": "monster_07",
   "name": "Teviphant",
   "rarity": "common",
   "element": [
@@ -110,6 +117,7 @@
   ]
  },
  {
+  "id": "monster_08",
   "name": "Augustur",
   "rarity": "common",
   "element": "ice",
@@ -124,6 +132,7 @@
   ]
  },
  {
+  "id": "monster_09",
   "name": "Luking",
   "rarity": "common",
   "element": [
@@ -141,6 +150,7 @@
   ]
  },
  {
+  "id": "monster_10",
   "name": "Kaylight",
   "rarity": "common",
   "element": "light",
@@ -155,6 +165,7 @@
   ]
  },
  {
+  "id": "monster_11",
   "name": "Zyfir",
   "rarity": "common",
   "element": "fire",
@@ -169,6 +180,7 @@
   ]
  },
  {
+  "id": "monster_12",
   "name": "Malachice",
   "rarity": "uncommon",
   "element": "ice",
@@ -183,6 +195,7 @@
   ]
  },
  {
+  "id": "monster_13",
   "name": "CaraBrown",
   "rarity": "rare",
   "element": "earth",
@@ -197,6 +210,7 @@
   ]
  },
  {
+  "id": "monster_14",
   "name": "Ms.Mckenfish",
   "rarity": "epic",
   "element": "fire",
@@ -211,6 +225,7 @@
   ]
  },
  {
+  "id": "monster_15",
   "name": "Pilandoc",
   "rarity": "legendary",
   "element": [
