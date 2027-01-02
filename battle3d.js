@@ -131,7 +131,7 @@
       const tex = new THREE.Texture(img); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true;
       if (this.bg) { this.scene.remove(this.bg); this.bg.geometry.dispose(); this.bg.material.map.dispose(); this.bg.material.dispose(); }
       this.bg = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })); this.bg.renderOrder = -1; this.scene.add(this.bg);
-      const snow = /\(3\)/.test(decodeURIComponent(url)), sand = /\(1\)/.test(decodeURIComponent(url)); this.fall = snow ? -0.9 : sand ? 0 : 0.12; this.drift = sand ? 1.6 : 0.15; this.airP.material.color.set(snow ? 0xffffff : sand ? 0xffd79a : 0xfff6c4);
+      const air = window.battleAir, name = url.startsWith('data:') ? '' : decodeURIComponent(url), snow = air ? air === 'snow' : /\(3\)/.test(name), sand = air ? air === 'sand' : /\(1\)/.test(name); this.fall = snow ? -0.9 : sand ? 0 : 0.12; this.drift = sand ? 1.6 : 0.15; this.airP.material.color.set(snow ? 0xffffff : sand ? 0xffd79a : 0xfff6c4);
     }
     async fighter(who, e, pxSize) {
       const s = this.f[who], key = (e.image || e.emoji) + pxSize; s.el = e.element;

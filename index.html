@@ -5764,7 +5764,7 @@ function getScaledEnemy(baseEnemyTemplate, playerLevel) {
         };
         
         soundManager.playBGM(isBoss || isArena ? 'boss' : 'battle');
-        const bg = isArena ? ARENA_IMGS[0] : (BATTLE_BACKGROUNDS[tileType] || BATTLE_BACKGROUNDS[1]);
+        const bg = isArena ? ARENA_IMGS[0] : (window.World3D && World3D.battlePlace && World3D.battlePlace()) || (BATTLE_BACKGROUNDS[tileType] || BATTLE_BACKGROUNDS[1]);
         
         // UI Switching
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
