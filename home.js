@@ -1,8 +1,8 @@
 /* The island home screen: a map you can slide around, with a building for each part of the game. */
 (function () {
   'use strict';
-  /* When real art is ready, put the file in sprite/home and name it here, e.g. academy: 'sprite/home/academy.png' */
-  const ART = {};
+  /* Building pictures. To change one, replace its file in sprite/home. If a picture can't load, the drawing below is used. */
+  const ART = Object.fromEntries(['academy', 'pethub', 'shop', 'tower', 'lab', 'arcade', 'build', 'tools'].map(n => [n, `sprite/home/${n}.webp`]));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const O = 'stroke="#2c1f16" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
   const ground = '<ellipse cx="110" cy="196" rx="92" ry="17" fill="#21461f" opacity=".45"/><path d="M22 190q12-20 88-20t88 20q-10 16-88 16t-88-16z" fill="#7cb848" ' + O + '/>';
@@ -24,10 +24,10 @@
   };
   /* x, y = where the building stands (percent of the map), w = width */
   const SPOTS = [
-    { id: 'study', art: 'academy', name: 'Academy', sub: 'Study math', x: 30.5, y: 78, w: 18.5 },
+    { id: 'study', art: 'academy', name: 'Academy', sub: 'Study math', x: 30.5, y: 78.5, w: 16.8 },
     { id: 'hub', art: 'pethub', name: 'Pet House', sub: 'Your pets', x: 15.5, y: 54, w: 13 },
     { id: 'tower', art: 'tower', name: 'Infinity Tower', sub: 'Climb floors', x: 57, y: 47, w: 10 },
-    { id: 'tools', art: 'tools', name: 'Math Workshop', sub: 'Practice tools', x: 31.5, y: 42, w: 11 },
+    { id: 'tools', art: 'tools', name: 'Math Workshop', sub: 'Practice tools', x: 31, y: 38.5, w: 10.5 },
     { id: 'build', art: 'build', name: 'Builder Land', sub: 'Build a world', x: 45, y: 58, w: 11.5 },
     { id: 'shop', art: 'shop', name: 'Shop', sub: 'Eggs and powers', x: 51.5, y: 86, w: 12.5 },
     { id: 'lab', go: 'fusion', art: 'lab', name: 'Fusion Lab', sub: 'Mix pets', x: 13, y: 85, w: 13 },
@@ -56,6 +56,7 @@
   }
   const talk = p => p.isHatched === false ? 'Help me hatch!' : p.hp <= 0 ? 'I need a potion...' : ['Ready for math?', 'Let\'s explore!', 'I feel strong today!', 'Academy first?', 'You can do it!'][Math.floor(Math.random() * 5)];
 
+  home.querySelectorAll('.bld img').forEach((i, k) => { const use = () => { const s = SPOTS.find(x => x.art && i.src.endsWith(x.art + '.webp')); if (s) i.parentElement.innerHTML = DRAW[s.art]; }; i.onerror = use; if (i.complete && !i.naturalWidth) use(); });
   const view = $('map-view'); let moved = 0, drag = null;
   view.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') drag = { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop }; moved = 0; });
   addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy)); view.scrollLeft = drag.l - dx; view.scrollTop = drag.t - dy; }); addEventListener('pointerup', () => { drag = null; });
