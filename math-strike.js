@@ -32,10 +32,14 @@
     for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
     return { src: q, text: q.q, vis: q.qVisualHTML && q.qVisualHTML !== q.q ? q.qVisualHTML : '', a: q.a, options: o };
   }
+  /* The teacher's topics come first. Only when they hold no questions (none picked, or only a web page lesson) the grade library is used. */
+  const pools = () => { const a = gameState.activeQuestionPool || []; return a.length && a.some(q => prepare(q)) ? [a] : [a, gameState.gradeMasterPool || []]; };
+  window.topicQuestion = () => { const p = pick(); return { q: p.text, text: p.text, qVisualHTML: p.vis, a: p.a, options: p.options }; };
+  window.teacherTopics = () => (gameState.activeQuestionPool || []).some(q => prepare(q));
   /* Questions a student missed are saved with the game and come back on other days until answered right. */
   const keyOf = q => { let h = 7; for (const c of String(q.q) + '|' + q.a) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; return h.toString(36); };
   function note(q, ok) { if (!q) return; if (window.Skills) Skills.note(q, ok); const k = keyOf(q), list = (Array.isArray(gameState.reviewMath) ? gameState.reviewMath : []).filter(x => x !== k); if (!ok) list.push(k); gameState.reviewMath = list.slice(-30); }
-  function old() { const list = gameState.reviewMath; if (!Array.isArray(list) || !list.length || turn % 4) return null; const want = new Set(list); for (const pool of [gameState.activeQuestionPool, gameState.gradeMasterPool]) for (const q of pool || []) if (!recent.includes(q) && want.has(keyOf(q))) { const p = prepare(q); if (p) { p.again = true; recent.push(q); return p; } } return null; }
+  function old() { const list = gameState.reviewMath; if (!Array.isArray(list) || !list.length || turn % 4) return null; const want = new Set(list); for (const pool of pools()) for (const q of pool) if (!recent.includes(q) && want.has(keyOf(q))) { const p = prepare(q); if (p) { p.again = true; recent.push(q); return p; } } return null; }
   /* Reads a question out loud */
   function speak(html) { if (!('speechSynthesis' in window)) return; const d = document.createElement('div'); d.innerHTML = html; const t = d.textContent.replace(/_{2,}/g, ' blank ').replace(/[×✕]/g, ' times ').replace(/÷/g, ' divided by ').replace(/(\d)\s*[-−–]\s*(?=\d)/g, '$1 minus ').replace(/\+/g, ' plus ').replace(/=/g, ' equals '); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = 0.9; speechSynthesis.speak(u); }
   window.MathTalk = { note, speak, again: q => missed.push({ q, at: turn + RULES.retryAfter }) };
@@ -43,7 +47,7 @@
   /* Missed questions first, then topics the teacher assigned, then the grade library, then made-up facts. */
   function pick() {
     turn++; const due = missed.findIndex(m => m.at <= turn); if (due >= 0) { const r = prepare(missed.splice(due, 1)[0].q); if (r) { r.again = true; return r; } } const o = old(); if (o) return o;
-    for (const pool of [gameState.activeQuestionPool, gameState.gradeMasterPool]) {
+    for (const pool of pools()) {
       if (!pool || !pool.length) continue;
       for (let i = 0; i < 25; i++) { const q = pool[Math.floor(Math.random() * pool.length)]; if (recent.includes(q) && i < 20) continue; const r = prepare(q); if (r) { recent.push(q); if (recent.length > Math.min(12, pool.length - 1)) recent.shift(); return r; } }
     }
