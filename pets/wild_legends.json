@@ -1,0 +1,83 @@
+[
+  {
+    "id": "family_lg_stormgriff",
+    "base": {
+      "id": "lg_stormgriff",
+      "name": "Stormgriff",
+      "rarity": "legendary",
+      "element": "electric",
+      "baseHP": 100,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/10.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐉",
+      "powers": [
+        "claw_attack",
+        "thunder_strike"
+      ]
+    },
+    "evolutions": []
+  },
+  {
+    "id": "family_lg_sylvandrake",
+    "base": {
+      "id": "lg_sylvandrake",
+      "name": "Sylvandrake",
+      "rarity": "legendary",
+      "element": [
+        "grass",
+        "wind"
+      ],
+      "baseHP": 110,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/mutated/16.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐉",
+      "powers": [
+        "wind_slash",
+        "earth_slam"
+      ]
+    },
+    "evolutions": []
+  },
+  {
+    "id": "family_lg_voltdrake",
+    "base": {
+      "id": "lg_voltdrake",
+      "name": "Voltdrake",
+      "rarity": "legendary",
+      "element": [
+        "electric",
+        "water"
+      ],
+      "baseHP": 105,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/mutated/25.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐉",
+      "powers": [
+        "thunder_strike",
+        "water_wave"
+      ]
+    },
+    "evolutions": []
+  },
+  {
+    "id": "family_lg_umbrafang",
+    "base": {
+      "id": "lg_umbrafang",
+      "name": "Umbrafang",
+      "rarity": "legendary",
+      "element": [
+        "shadow",
+        "fire"
+      ],
+      "baseHP": 110,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/basicmutation/18.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐉",
+      "powers": [
+        "shadow_strike",
+        "fire_spell"
+      ]
+    },
+    "evolutions": []
+  }
+]
