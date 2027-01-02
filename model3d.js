@@ -1,0 +1,41 @@
+/* Real 3D pets. pets/models.json says which picture has a 3D model (.glb). Everywhere the game shows that picture in 3D, the model is used.
+   No model, or a slow internet? Then the rounded picture is shown as before. */
+(function () {
+  'use strict';
+  if (!window.THREE) return;
+  const norm = u => { u = String(u || '').split(/[?#]/)[0].replace(/^https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/main\//i, '').replace(location.origin, '').replace(/^\//, ''); try { return decodeURIComponent(u); } catch (e) { return u; } };
+  let list = null, kit = null; const ready = new Map();
+  const models = () => list || (list = fetch('pets/models.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => { list = null; return {}; }));
+  const loader = () => kit || (kit = window.GLB ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/glb-loader.min.js'; s.onload = ok; s.onerror = () => { kit = null; no(new Error('loader')); }; document.head.append(s); }));
+  /* a model becomes: feet at 0, one unit tall, centered, nose to the right like the drawings */
+  async function make(buf, turn = 0) {
+    await loader(); const g = await GLB.parse(buf), root = new THREE.Group(), box = new THREE.Box3(), v = new THREE.Vector3(); root.add(g.scene); root.rotation.y = (90 + turn) * Math.PI / 180; root.updateMatrixWorld(true); let skinned = false, tris = 0; g.scene.traverse(o => { if (o.isSkinnedMesh) skinned = true; if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }); box.setFromObject(root, true); const h = box.max.y - box.min.y; if (!(h > 0)) throw new Error('empty'); const s = 1 / h, mid = box.getCenter(v).clone(), fix = new THREE.Matrix4().makeScale(s, s, s).multiply(new THREE.Matrix4().makeTranslation(-mid.x, -box.min.y, -mid.z)), long = Math.max(box.max.x - box.min.x, box.max.z - box.min.z) * s, parts = [];
+    if (skinned) { const wrap = new THREE.Group(); wrap.add(root); root.applyMatrix4(fix); return { skinned: true, scene: wrap, clips: g.animations || [], long, tris }; }
+    g.scene.traverse(o => {
+      if (!o.isMesh) return; const a = o.geometry.attributes, n = a.position.count, M = fix.clone().multiply(o.matrixWorld), N = new THREE.Matrix3().getNormalMatrix(M), P = new Float32Array(n * 3), Q = new Float32Array(n * 3), geo = new THREE.BufferGeometry(), mat = [].concat(o.material)[0] || {}; if (!a.normal) o.geometry.computeVertexNormals(); const nor = o.geometry.attributes.normal;
+      for (let i = 0; i < n; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(M).toArray(P, i * 3); v.fromBufferAttribute(nor, i).applyMatrix3(N).normalize().toArray(Q, i * 3); } geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(Q, 3)); if (a.uv) { const U = new Float32Array(n * 2); for (let i = 0; i < n; i++) { U[i * 2] = a.uv.getX(i); U[i * 2 + 1] = a.uv.getY(i); } geo.setAttribute('uv', new THREE.BufferAttribute(U, 2)); }
+      // plain colors go into the model itself, so the game can still dim or brighten it
+      const c = mat.color || new THREE.Color('#fff'), plain = Math.min(c.r, c.g, c.b) < 0.98; if (a.color || plain) { const K = new Float32Array(n * 3); for (let i = 0; i < n; i++) { K[i * 3] = c.r * (a.color ? a.color.getX(i) : 1); K[i * 3 + 1] = c.g * (a.color ? a.color.getY(i) : 1); K[i * 3 + 2] = c.b * (a.color ? a.color.getZ(i) : 1); } geo.setAttribute('color', new THREE.BufferAttribute(K, 3)); }
+      if (o.geometry.index) { let ix = o.geometry.index; if (M.determinant() < 0) { ix = ix.clone(); for (let i = 0; i < ix.count; i += 3) { const k = ix.getX(i); ix.setX(i, ix.getX(i + 1)); ix.setX(i + 1, k); } } geo.setIndex(ix); } parts.push({ geo, mat });
+    }); if (!parts.length) throw new Error('empty'); return { parts, long, tris };
+  }
+  const LIVE = ['#include <common>\nuniform float pT,pW,pA,pL;', `#include <begin_vertex>
+    { float y=position.y,x=position.x,z=position.z,leg=pL*pA*(1.-smoothstep(.05,.34,y)),ph=pW+3.14*smoothstep(-.05,.05,x)+3.14*smoothstep(-.03,.03,z);
+      transformed.x+=sin(ph)*leg*.13;transformed.y+=max(0.,cos(ph))*leg*.1;
+      transformed.z*=1.+sin(pT*2.2)*.022;transformed.y+=sin(pT*2.2)*.008*smoothstep(.2,.7,y)+sin(pW*2.)*.014*pA*smoothstep(.35,.75,y);
+      transformed.z+=sin(pT*3.1+x*5.)*smoothstep(.22,.75,-x)*(.035+.04*pA)+sin(pW+x*6.)*.05*pA*(1.-pL); }`];
+  function coat(src, geo) { const o = { map: src.map || null, normalMap: src.normalMap || null, vertexColors: !!(geo && geo.attributes.color), side: src.side === undefined ? THREE.FrontSide : src.side, alphaTest: src.alphaTest || (src.transparent ? 0.4 : 0), emissive: 0xffffff, emissiveMap: src.map || null, emissiveIntensity: src.map ? 0.24 : 0 }; const m = new THREE.MeshLambertMaterial(o); if (!src.map) m.emissive.set(0x000000); return m; }
+  function build(t, relief, size, mirror) {
+    const N = relief.N; let hi = N, lo = 0; for (let i = 0; i < N * N; i++) if (relief.h[i] > 0.15) { const y = Math.floor(i / N); if (y < hi) hi = y; if (y > lo) lo = y; } const tall = Math.min(1.05, Math.max(0.35, (lo - hi + 1) / N)), k = Math.min(tall, 1.2 / t.long) * (t.size || 1), group = new THREE.Group(), body = new THREE.Group(), mats = [], anim = { t: { value: Math.random() * 9 }, walk: { value: 0 }, amt: { value: 0 } }; body.scale.setScalar(k); group.add(body); group.scale.set(mirror ? -size : size, size, size);
+    if (t.skinned) { const c = GLB.clone(t.scene); c.traverse(o => { if (o.isMesh) { const s = [].concat(o.material)[0]; o.material = coat(s, o.geometry); if (s.color && !s.map) o.material.color.copy(s.color); o.frustumCulled = false; mats.push(o.material); } }); body.add(c); if (t.clips.length) { const mix = new THREE.AnimationMixer(c), find = r => t.clips.find(a => r.test(a.name)), walk = find(/walk|run|trot|move/i), idle = find(/idle|stand|breath/i) || (walk ? null : t.clips[0]), A = idle && mix.clipAction(idle), W = walk && mix.clipAction(walk); [A, W].forEach(a => a && a.play()); let last = null, first = null; c.traverse(o => { if (o.isSkinnedMesh && !first) first = o; }); (first || c).onBeforeRender = () => { const n = anim.t.value, dt = last === null ? 0 : Math.max(0, Math.min(0.1, n - last)); last = n; if (!dt) return; const w = anim.amt.value; if (A) A.setEffectiveWeight(W ? 1 - w : 1); if (W) { W.setEffectiveWeight(A ? w : 1); W.timeScale = A ? 1 : w; } mix.update(dt); }; } }
+    else for (const p of t.parts) { const m = coat(p.mat, p.geo); m.onBeforeCompile = s => { Object.assign(s.uniforms, { pT: anim.t, pW: anim.walk, pA: anim.amt, pL: { value: t.legs === 0 ? 0 : relief.legs } }); s.vertexShader = s.vertexShader.replace('#include <common>', LIVE[0]).replace('#include <begin_vertex>', LIVE[1]); }; m.customProgramCacheKey = () => 'petmodel'; body.add(new THREE.Mesh(p.geo, m)); mats.push(m); }
+    return { group, mats, anim, real: true, legs: relief.legs, foot: relief.foot, free() { mats.forEach(m => m.dispose()); } };
+  }
+  const drop = t => { if (t.parts) t.parts.forEach(p => { p.geo.dispose(); ['map', 'normalMap'].forEach(k => p.mat[k] && p.mat[k].dispose()); }); };
+  const get = e => { if (!ready.has(e.file)) { ready.set(e.file, fetch(e.file).then(r => { if (!r.ok) throw new Error('model ' + r.status); return r.arrayBuffer(); }).then(b => make(b, e.turn || 0)).then(t => Object.assign(t, { size: e.size || 1, legs: e.legs })).catch(x => { console.warn('3D model not shown:', e.file, x.message); setTimeout(() => ready.delete(e.file), 60000); return null; })); if (ready.size > 30) { const [k, v] = ready.entries().next().value; ready.delete(k); v.then(t => t && drop(t)); } } return ready.get(e.file); };
+  window.PetModel = {
+    make, build, norm, models,
+    /* gives a picture its model. Waits a few seconds at most, then the rounded picture goes first */
+    async attach(img, url) { const e = (await models())[norm(url)]; if (!e || !e.file) return; if (e.file.includes('..') || /^(https?:)?\/\//.test(e.file)) return; let late = false; const got = get(e).then(t => { if (!t) return; img.__model = t; if (late) dispatchEvent(new CustomEvent('petmodel', { detail: norm(url) })); }); await Promise.race([got, new Promise(r => setTimeout(() => { late = true; r(); }, 6000))]); }
+  };
+})();

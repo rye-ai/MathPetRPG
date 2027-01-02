@@ -1,0 +1,260 @@
+[
+ {
+  "name": "Kittire",
+  "rarity": "common",
+  "element": "normal",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V2/1.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V2/2.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V2/3.png"
+   }
+  ]
+ },
+ {
+  "name": "CaidICE",
+  "rarity": "common",
+  "element": "ice",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/28.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/29.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/30.png"
+   }
+  ]
+ },
+ {
+  "name": "KatieDro",
+  "rarity": "common",
+  "element": "water",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/7.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/8.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/9.png"
+   }
+  ]
+ },
+ {
+  "name": "Royalion",
+  "rarity": "common",
+  "element": [
+   "fire",
+   "electric"
+  ],
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/19.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/20.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/21.png"
+   }
+  ]
+ },
+ {
+  "name": "KingBear",
+  "rarity": "common",
+  "element": [
+   "earth",
+   "normal"
+  ],
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/25.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/26.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/27.png"
+   }
+  ]
+ },
+ {
+  "name": "Kaifire",
+  "rarity": "common",
+  "element": [
+   "fire",
+   "shadow"
+  ],
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/13.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/14.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/15.png"
+   }
+  ]
+ },
+ {
+  "name": "Teviphant",
+  "rarity": "common",
+  "element": [
+   "fire",
+   "shadow"
+  ],
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/37.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/38.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/39.png"
+   }
+  ]
+ },
+ {
+  "name": "Augustur",
+  "rarity": "common",
+  "element": "ice",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/16.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/17.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/18.png"
+   }
+  ]
+ },
+ {
+  "name": "Luking",
+  "rarity": "common",
+  "element": [
+   "fire",
+   "water"
+  ],
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/4.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/5.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/6.png"
+   }
+  ]
+ },
+ {
+  "name": "Kaylight",
+  "rarity": "common",
+  "element": "light",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/10.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/11.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/12.png"
+   }
+  ]
+ },
+ {
+  "name": "Zyfir",
+  "rarity": "common",
+  "element": "fire",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/22.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/23.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/24.png"
+   }
+  ]
+ },
+ {
+  "name": "Malachice",
+  "rarity": "uncommon",
+  "element": "ice",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/40.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/41.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/42.png"
+   }
+  ]
+ },
+ {
+  "name": "CaraBrown",
+  "rarity": "rare",
+  "element": "earth",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/31.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/32.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/33.png"
+   }
+  ]
+ },
+ {
+  "name": "Ms.Mckenfish",
+  "rarity": "epic",
+  "element": "fire",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/1.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/2.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/3.png"
+   }
+  ]
+ },
+ {
+  "name": "Pilandoc",
+  "rarity": "legendary",
+  "element": [
+   "light",
+   "fire"
+  ],
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/34.png",
+  "evolutions": [
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/35.png"
+   },
+   {
+    "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/V1/36.png"
+   }
+  ]
+ },
+ {
+  "name": "Bugja",
+  "monster": 1,
+  "element": "grass",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/5.png"
+ },
+ {
+  "name": "Plup",
+  "monster": 1,
+  "element": "fire",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/3.png"
+ },
+ {
+  "name": "Emberwing",
+  "monster": 1,
+  "element": "wind",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/1.png"
+ },
+ {
+  "name": "Sap",
+  "monster": 1,
+  "element": "earth",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/4.png"
+ },
+ {
+  "name": "Slimax",
+  "monster": 1,
+  "element": "water",
+  "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/enemy/2.png"
+ }
+]

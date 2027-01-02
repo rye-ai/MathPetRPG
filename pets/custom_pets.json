@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "id": "family_c_pandabolt",
+    "base": {
+      "id": "c_pandabolt",
+      "name": "Pandabolt",
+      "rarity": "epic",
+      "element": "electric",
+      "baseHP": 80,
+      "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/custom/c_pandabolt_1.png",
+      "imageStyle": "blend-multiply",
+      "emoji": "🐾",
+      "powers": [
+        "claw_attack",
+        "thunder_strike"
+      ],
+      "home": "moon"
+    },
+    "evolutions": [
+      {
+        "name": "Pandabolt",
+        "level": 10,
+        "cost": 100,
+        "baseHP": 140,
+        "rarity": "epic",
+        "element": "electric",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/custom/c_pandabolt_2.png",
+        "imageStyle": "blend-multiply"
+      },
+      {
+        "name": "Pandabolt",
+        "level": 20,
+        "cost": 200,
+        "baseHP": 205,
+        "rarity": "legendary",
+        "element": "electric",
+        "image": "https://raw.githubusercontent.com/rye-ai/MathPetRPG/main/sprite/mons/custom/c_pandabolt_3.png",
+        "imageStyle": "blend-multiply"
+      }
+    ]
+  }
+]
