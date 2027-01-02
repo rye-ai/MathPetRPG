@@ -43,41 +43,41 @@
     g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
   }
 
-  /* Turns a flat drawing into a rounded shape: thick in the middle, thin at the outline. */
+  /* Turns a flat drawing into a solid body: round where it is wide, thin at the tail, wings and outline. */
   function inflate(img) {
-    const N = 72, c = document.createElement('canvas'); c.width = c.height = N;
+    const N = 96, c = document.createElement('canvas'); c.width = c.height = N;
     const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, N, N);
     const px = g.getImageData(0, 0, N, N).data; // throws if the image host forbids reading
-    const solid = new Float32Array(N * N), h = new Float32Array(N * N); let bottom = 0;
-    for (let i = 0; i < N * N; i++) if (px[i * 4 + 3] > 110) solid[i] = 1;
-    for (let y = 0; y < N; y++) { let n = 0; for (let x = 0; x < N; x++) n += solid[y * N + x]; if (n > 2) bottom = y; }
-    const at = (a, x, y) => x < 0 || y < 0 || x >= N || y >= N ? 0 : a[y * N + x];
-    let cur = solid.slice();
-    for (let pass = 0; pass < 9; pass++) { // wear the outline away; what survives longest is thickest
-      const nx = new Float32Array(N * N);
-      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (cur[y * N + x] && at(cur, x - 1, y) && at(cur, x + 1, y) && at(cur, x, y - 1) && at(cur, x, y + 1)) { nx[y * N + x] = 1; h[y * N + x] += 1; }
-      cur = nx;
-    }
-    let s = h.map(v => Math.sqrt(v / 9));
+    const d = new Float32Array(N * N); let bottom = 0;
+    for (let y = 0; y < N; y++) { let n = 0; for (let x = 0; x < N; x++) if (px[(y * N + x) * 4 + 3] > 110) { d[y * N + x] = 99; n++; } if (n > 2) bottom = y; }
+    const at = (a, x, y) => x < 0 || y < 0 || x >= N || y >= N ? 0 : a[y * N + x], R = Math.SQRT2; // steps to the nearest edge
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (d[y * N + x]) d[y * N + x] = Math.min(d[y * N + x], at(d, x - 1, y) + 1, at(d, x, y - 1) + 1, at(d, x - 1, y - 1) + R, at(d, x + 1, y - 1) + R);
+    for (let y = N - 1; y >= 0; y--) for (let x = N - 1; x >= 0; x--) if (d[y * N + x]) d[y * N + x] = Math.min(d[y * N + x], at(d, x + 1, y) + 1, at(d, x, y + 1) + 1, at(d, x + 1, y + 1) + R, at(d, x - 1, y + 1) + R);
+    let s = d.map(v => v ? Math.sqrt(Math.min(1, (v - 0.5) / 15)) : 0);
     for (let k = 0; k < 4; k++) { const o = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let t = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) t += at(s, x + i, y + j); o[y * N + x] = t / 9; } s = o; }
-    return { N, h: s, foot: 1 - (bottom + 1) / N };
+    let legs = 0; for (const up of [0.05, 0.08, 0.11, 0.14]) { const y = Math.round(bottom - up * N); let runs = 0, len = 0; for (let x = 0; x <= N; x++) { if (at(d, x, y)) len++; else { if (len > 2) runs++; len = 0; } } if (runs > 1) legs++; }
+    return { N, h: s, foot: 1 - (bottom + 1) / N, legs: legs > 1 ? 1 : 0 };
   }
-  function buildPet(img, size, mirror) {
-    const relief = inflate(img), seg = 56, tex = new THREE.Texture(img);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true;
-    const group = new THREE.Group(), mats = [], geos = [];
+  /* Near and far legs step in turn, tails sway, bodies breathe. Pets without legs wriggle instead. */
+  const LIVE = ['#include <common>\nuniform float pT,pW,pA,pL,pF,pS;', `#include <begin_vertex>
+    { float py=position.y+.5-pF,x=position.x,leg=pL*pA*(1.-smoothstep(.02,.3,py)),ph=pW+pS*1.57+3.14*smoothstep(-.07,.07,x);
+      transformed.x+=sin(ph)*leg*.1;transformed.y+=max(0.,cos(ph))*leg*.07;
+      transformed.z*=1.+sin(pT*2.2)*.035;transformed.y+=sin(pT*2.2)*.008*smoothstep(.2,.6,py)+sin(pW*2.)*.016*pA*smoothstep(.05,.3,x)*smoothstep(.3,.6,py);
+      transformed.z+=sin(pT*3.1+x*6.)*smoothstep(.12,.5,-x)*(.03+.035*pA)+sin(pW+x*7.)*.045*pA*(1.-pL); }`];
+  function buildPet(img, size, mirror, opt) {
+    const relief = inflate(img), seg = opt && opt.seg || 56, fat = opt && opt.fat || 0.15, tex = new THREE.Texture(img);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; tex.needsUpdate = true;
+    const group = new THREE.Group(), mats = [], geos = [], anim = { t: { value: Math.random() * 9 }, walk: { value: 0 }, amt: { value: 0 } };
     for (const side of [1, -1]) {
-      const geo = new THREE.PlaneGeometry(1, 1, seg, seg), p = geo.attributes.position, uv = geo.attributes.uv;
-      for (let i = 0; i < p.count; i++) {
-        const x = Math.min(relief.N - 1, Math.round(uv.getX(i) * (relief.N - 1))), y = Math.min(relief.N - 1, Math.round((1 - uv.getY(i)) * (relief.N - 1)));
-        p.setZ(i, side * relief.h[y * relief.N + x] * 0.13);
-      }
-      geo.computeVertexNormals();
-      const mat = new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.45, side: side > 0 ? THREE.FrontSide : THREE.BackSide, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.28 });
+      const geo = new THREE.PlaneGeometry(1, 1, seg, seg), p = geo.attributes.position, uv = geo.attributes.uv, N = relief.N;
+      for (let i = 0; i < p.count; i++) { const x = Math.min(N - 1, Math.round(uv.getX(i) * (N - 1))), y = Math.min(N - 1, Math.round((1 - uv.getY(i)) * (N - 1))); p.setZ(i, side * relief.h[y * N + x] * fat); }
+      if (side < 0) { const ix = geo.index.array; for (let i = 0; i < ix.length; i += 3) { const k = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = k; } } geo.computeVertexNormals();
+      const mat = new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.45, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.28 });
+      mat.onBeforeCompile = s => { Object.assign(s.uniforms, { pT: anim.t, pW: anim.walk, pA: anim.amt, pL: { value: relief.legs }, pF: { value: relief.foot }, pS: { value: side } }); s.vertexShader = s.vertexShader.replace('#include <common>', LIVE[0]).replace('#include <begin_vertex>', LIVE[1]); };
       const m = new THREE.Mesh(geo, mat); m.position.y = 0.5 - relief.foot; group.add(m); mats.push(mat); geos.push(geo);
     }
     group.scale.set(mirror ? -size : size, size, size);
-    return { group, mats, free() { geos.forEach(g => g.dispose()); mats.forEach(m => m.dispose()); tex.dispose(); } };
+    return { group, mats, anim, legs: relief.legs, free() { geos.forEach(g => g.dispose()); mats.forEach(m => m.dispose()); tex.dispose(); } };
   }
 
   window.PetMesh = { build: buildPet, load: loadImage, emoji: emojiImage }; // the 3D world uses the same rounded pets
@@ -183,7 +183,7 @@
       for (const s of [this.f.player, this.f.enemy]) {
         if (!s.pet) { s.shadow.visible = false; continue; } const S = s.size * s.fit, br = s.down || calm ? 0 : Math.sin(t * 2.3 + s.dir) * 0.022; s.sq *= Math.pow(0.0015, dt); s.glow *= Math.pow(0.002, dt); const q = s.sq * Math.cos(t * 26);
         s.root.position.set(s.x + s.ox, s.oy, s.z); s.root.scale.set(S * (1 - br + q * 0.5), S * (1 + br - q), S); s.root.rotation.set(0, s.dir * -0.3 + (calm ? 0 : Math.sin(t * 0.8 + s.dir) * 0.16), s.rz);
-        s.pet.mats.forEach(m => { m.emissiveIntensity = 0.28 + s.glow * 1.6; }); s.shadow.visible = true; s.shadow.position.set(s.x + s.ox, 0.02, s.z); const sh = S * (0.95 - Math.min(0.5, s.oy * 0.14)); s.shadow.scale.set(sh, sh * 0.5, 1);
+        if (!calm && !s.down) s.pet.anim.t.value += dt; s.pet.mats.forEach(m => { m.emissiveIntensity = 0.28 + s.glow * 1.6; }); s.shadow.visible = true; s.shadow.position.set(s.x + s.ox, 0.02, s.z); const sh = S * (0.95 - Math.min(0.5, s.oy * 0.14)); s.shadow.scale.set(sh, sh * 0.5, 1);
       }
       for (let i = 0; i < this.pn; i++) { const p = this.parts[i]; if (p.life <= 0) { this.pp[i * 3 + 1] = -99; continue; } p.life -= dt; p.vy -= 3.2 * dt; this.pp[i * 3] += p.vx * dt; this.pp[i * 3 + 1] += p.vy * dt; this.pp[i * 3 + 2] += p.vz * dt; const k = Math.max(0, p.life / p.max); this.pc[i * 3] = p.c.r * k; this.pc[i * 3 + 1] = p.c.g * k; this.pc[i * 3 + 2] = p.c.b * k; }
       if (this.fx) this.fx.step(dt);
