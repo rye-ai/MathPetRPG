@@ -37,7 +37,7 @@ ol{padding-left:24px;margin:0}ol li{margin-bottom:12px}.list{display:grid;gap:8p
 </aside>
 </main>
 <script>
-const $=id=>document.getElementById(id),LANDS={meadow:'Sunny Meadow',forest:'Whisper Forest',coast:'Coral Coast',frost:'Frost Peaks',ember:'Ember Crater',starlight:'Starlight Ruins'},TASKS={collect:'Find things on the ground',solve:'Solve math problems',beat:'Win battles',boss:'Beat the boss',talk:'Just talk'};
+const $=id=>document.getElementById(id),LANDS={meadow:'Sunny Meadow',forest:'Whisper Forest',coast:'Coral Coast',frost:'Frost Peaks',ember:'Ember Crater',starlight:'Starlight Ruins',candy:'Candy Kingdom',reef:'Coral Reef (underwater)',moon:'Moon Base',desert:'Golden Desert',jungle:'Lost Jungle',maple:'Maple Valley',blossom:'Blossom Garden',swamp:'Misty Swamp',pumpkin:'Pumpkin Hollow',cloud:'Cloud Kingdom'},TASKS={collect:'Find things on the ground',solve:'Solve math problems',beat:'Win battles',boss:'Beat the boss',talk:'Just talk'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let pets=['Kittire','CaidICE','KatieDro','Royalion','KingBear','Kaifire','Teviphant','Augustur','Luking','Kaylight','Zyfir','Malachice','CaraBrown','Ms.Mckenfish','Pilandoc'],events=[],cur=null;
 const fillPets=(el,none,v)=>{el.innerHTML=`<option value="">${none}</option>`+pets.map(p=>`<option>${esc(p)}</option>`).join('');if(v&&!pets.includes(v))el.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`);el.value=v||''};
 const fresh=()=>({id:'event_'+Date.now().toString(36),title:'',story:'',picture:'Pilandoc',steps:[{land:'meadow',who:{name:'Kaylight',pet:'Kaylight'},say:['Hello, explorer!','Can you help me find 5 stars?'],task:{type:'collect',count:5,item:'⭐',name:'stars'},thanks:'Thank you!'}],reward:{bp:200}});
